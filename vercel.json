@@ -8,6 +8,14 @@
     {
       "source": "/accelerators",
       "destination": "/index.html"
+    },
+    {
+      "source": "/professionals",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
     }
   ]
 }
