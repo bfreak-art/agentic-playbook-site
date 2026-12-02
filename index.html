@@ -121,10 +121,178 @@ body.is-welcome>header{display:none}
 .w-screen{padding-top:1.25rem}
 .w-q{margin-top:calc(clamp(1.1rem,4.2vh,2.6rem) + clamp(2rem,6vh,4rem))}
 @media(max-height:680px){.w-screen{padding-top:.75rem}.w-q{margin-top:calc(1.1rem + 2rem)}}
+/* ================= v3 visual system (Dec 2026) ================= */
+:root{--color-background:#0c1230;--background:#0c1230;--glass:rgba(24,34,86,.55);--glass-b:rgba(255,255,255,.1);--sky:#5aa6ec;--vio:#9b7bff}
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(109,79,216,.16),transparent 60%),#0c1230}
+.i3{width:.85rem;height:.85rem}.i4{width:1rem;height:1rem}.i5{width:1.25rem;height:1.25rem}
+.vh{position:relative;overflow:hidden;padding:6.5rem 1.25rem 1rem}
+.vh-inner{max-width:72rem;margin:0 auto;display:grid;gap:.5rem;align-items:center}
+.vh-h{margin-top:.9rem;font-family:var(--font-display);font-size:clamp(2.6rem,9.5vw,5.2rem);line-height:1.02;letter-spacing:-.015em}
+.vh-sub{margin-top:1rem;max-width:30rem;font-size:1.08rem;line-height:1.55;color:var(--color-muted-foreground)}
+.vh-cta{margin-top:1.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.25rem}
+.vh-note{font-size:.8rem;color:var(--color-muted-foreground)}
+.vh-art{position:relative;height:clamp(19rem,82vw,32rem)}
+.core{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chip-f{position:absolute;left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .8rem .45rem .45rem;border-radius:999px;background:rgba(18,27,72,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-b);font-size:.8rem;white-space:nowrap;box-shadow:0 14px 40px -16px rgba(0,0,0,.6);animation:chipf 7s ease-in-out infinite;animation-delay:var(--d)}
+.chip-ic{display:flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:999px;background-image:var(--blue-fill);color:#F4F6FF}
+@keyframes chipf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(min-width:900px){.vh{padding:8.5rem 1.25rem 2rem}.vh-inner{grid-template-columns:1.05fr 1fr;gap:2rem}.vh-art{height:32rem}}
+.vs{max-width:72rem;margin:0 auto;padding:3.5rem 1.25rem}
+@media(min-width:768px){.vs{padding:5.5rem 1.25rem}}
+.sh{max-width:44rem;margin-bottom:2rem}
+.sh-h{margin-top:.75rem;font-family:var(--font-display);font-size:clamp(2rem,6.5vw,3.4rem);line-height:1.06}
+.sh-sub{margin-top:.9rem;color:var(--color-muted-foreground);line-height:1.55}
+/* flip cards */
+.flip-row{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:.25rem 1.25rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.flip-row::-webkit-scrollbar{display:none}
+.flip{flex:0 0 78%;max-width:20rem;height:22rem;perspective:1200px;scroll-snap-align:center;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.flip-in{position:relative;display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:1.25rem 1.3rem;border-radius:1.5rem;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--glass-b);background:linear-gradient(165deg,rgba(44,62,140,.6),rgba(14,20,58,.85));box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.flip-front:after{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;background:radial-gradient(closest-side,rgba(90,166,236,.25),transparent);pointer-events:none}
+.flip-back{transform:rotateY(180deg);background-image:var(--blue-fill);color:#F4F6FF}
+.flip:hover .flip-face{border-color:rgba(90,166,236,.55)}
+.flip:focus-visible{outline:none}.flip:focus-visible .flip-face{outline:2px solid var(--sky);outline-offset:3px}
+.flip-n{font-family:var(--font-display);font-size:.95rem;color:var(--sky);letter-spacing:.08em}
+.flip-back .flip-n{color:rgba(244,246,255,.75)}
+.flip-art{display:block;height:8.5rem;margin:.4rem -.4rem .6rem}
+.flip-art svg{width:100%;height:100%}
+.flip-t{display:block;font-family:var(--font-display);font-size:1.45rem;line-height:1.15}
+.flip-r{display:block;margin-top:.45rem;font-size:.92rem;line-height:1.45;color:var(--color-muted-foreground)}
+.flip-hint{margin-top:auto;display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--sky);font-weight:500;position:relative;z-index:1}
+.flip-back .flip-hint{color:rgba(244,246,255,.8)}
+.flip-steps{display:flex;flex-direction:column;gap:.85rem;margin-top:1.1rem}
+.fs{display:flex;align-items:center;gap:.75rem;font-size:1rem;line-height:1.35}
+.fs b{display:flex;flex-shrink:0;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;border-radius:999px;background:rgba(244,246,255,.18);font-weight:500;font-size:.85rem}
+.swipe{margin-top:.25rem;text-align:center;font-size:.75rem;letter-spacing:.06em;color:var(--color-muted-foreground)}
+@media(min-width:900px){.flip-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;overflow:visible;margin:0;padding:0}.flip{max-width:none;height:23rem}.swipe{display:none}
+  .flip-row:has(.flip:nth-child(7)){grid-template-columns:repeat(4,1fr)}}
+/* svg mini art */
+.mv-card{fill:rgba(16,24,66,.9);stroke:url(#mvg);stroke-width:1.5}
+.mv-card.hi{stroke-width:2}
+.mv-s{fill:none;stroke:url(#mvg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mv-w{fill:none;stroke:#F4F6FF;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mv-f1{fill:rgba(90,166,236,.16);stroke:rgba(90,166,236,.45)}
+.mv-f2{fill:rgba(155,123,255,.14);stroke:rgba(155,123,255,.4)}
+.mv-on{fill:url(#mvg)}
+.mv-soft{fill:rgba(140,175,255,.28)}
+.mv-cell{fill:rgba(140,175,255,.09)}
+.mv-grid{fill:none;stroke:rgba(140,175,255,.22);stroke-width:1}
+.mv-area{fill:rgba(90,166,236,.25);stroke:url(#mvg);stroke-width:2}
+.mv-dot{fill:#bfe0ff}
+.mv-ring{fill:none;stroke:rgba(140,175,255,.25);stroke-width:2}
+.mv-tx{fill:#9fb2e8;font-size:12px;font-family:Jost,sans-serif}
+.mv-star{fill:#7cc4ff}.mv-starsoft{fill:rgba(140,175,255,.25)}
+.mv-float{animation:mvf 5s ease-in-out infinite}
+@keyframes mvf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.spin{transform-origin:100px 60px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 3.5s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleX(.55)}50%{transform:scaleX(1)}}
+.wv{transform-box:fill-box;transform-origin:center;animation:wv 1.6s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+/* rules */
+.r2{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.r2 li{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;padding:.9rem 1rem;border-radius:1.1rem;background:var(--glass);border:1px solid var(--glass-b)}
+.r2-ic{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.9rem;background-image:var(--blue-fill);color:#F4F6FF;box-shadow:0 10px 30px -10px #2A74C8}
+.r2-t{font-family:var(--font-display);font-size:1.15rem;line-height:1.2}
+.r2-d{font-size:.88rem;color:var(--color-muted-foreground)}
+@media(min-width:900px){.r2{grid-template-columns:repeat(5,1fr);gap:1rem}.r2 li{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.4rem}.r2-t{margin-top:.4rem}}
+/* 4 steps */
+.st4{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem;position:relative}
+.st4 li{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:center;position:relative}
+.st4-ic{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;border-radius:999px;background:rgba(24,34,86,.9);border:1px solid rgba(90,166,236,.5);color:var(--sky);box-shadow:0 0 0 6px rgba(90,166,236,.08);position:relative;z-index:1}
+.st4-t{font-family:var(--font-display);font-size:1.3rem}
+.st4-d{font-size:.88rem;color:var(--color-muted-foreground)}
+.st4:before{content:"";position:absolute;left:1.6rem;top:1.6rem;bottom:1.6rem;width:1px;background:linear-gradient(var(--sky),var(--vio))}
+@media(min-width:900px){.st4{grid-template-columns:repeat(4,1fr);gap:1rem}.st4 li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem}.st4-t{margin-top:.6rem}.st4:before{left:12.5%;right:12.5%;top:1.6rem;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--sky),var(--vio))}}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.chips.centre{justify-content:center}.chips.mt{margin-top:1.75rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .9rem;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);font-size:.88rem}
+.chip svg{color:var(--sky);flex-shrink:0}
+.chips.no .chip svg{color:#f08a8a}
+.fit{display:grid;gap:2rem}
+@media(min-width:768px){.fit{grid-template-columns:1fr 1fr}}
+/* rings */
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.ring{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ring-c{position:relative;width:100%;max-width:11rem;aspect-ratio:1}
+.ring-c svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(140,175,255,.14);stroke-width:9}
+.ring-fg{fill:none;stroke:url(#mvg);stroke-width:9;stroke-linecap:round;stroke-dasharray:326.7px;stroke-dashoffset:326.7px;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.is-visible .ring-fg{stroke-dashoffset:calc(326.7px * (1 - var(--p) / 100))}
+.ring-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:clamp(1.25rem,5.5vw,2.4rem)}
+.ring-l{margin-top:.75rem;font-size:.8rem;line-height:1.4;color:var(--color-muted-foreground);max-width:12rem}
+.cite{margin-top:1.5rem;text-align:center;font-size:.75rem;color:var(--color-muted-foreground)}
+/* tiles */
+.tiles{display:grid;gap:.75rem}
+.tiles.t3,.tiles.t4{grid-template-columns:1fr 1fr}
+.tiles.t3 .tile:last-child{grid-column:span 2}
+@media(min-width:900px){.tiles.t3{grid-template-columns:repeat(3,1fr)}.tiles.t3 .tile:last-child{grid-column:auto}.tiles.t4{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;gap:.45rem;padding:1.2rem;border-radius:1.25rem;background:var(--glass);border:1px solid var(--glass-b)}
+.tile-ic{display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:.85rem;background:rgba(90,166,236,.15);color:var(--sky);margin-bottom:.35rem}
+.tile-t{font-family:var(--font-display);font-size:1.2rem;line-height:1.2}
+.tile-d{font-size:.85rem;line-height:1.4;color:var(--color-muted-foreground)}
+/* master doc */
+.mdoc-wrap{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.mdoc-wrap{grid-template-columns:1fr 1fr;gap:4rem}}
+.mdoc{position:relative;padding:1.4rem;border-radius:1.5rem;background:linear-gradient(165deg,rgba(44,62,140,.65),rgba(14,20,58,.9));border:1px solid var(--glass-b);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(90,166,236,.15),0 0 80px -20px rgba(42,116,200,.5);transform:rotate(-2deg)}
+.mdoc-top{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.mdoc-ic{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.9rem;background-image:var(--blue-fill);color:#F4F6FF}
+.mdoc-t{display:block;font-family:var(--font-display);font-size:1.35rem}
+.mdoc-s{display:block;font-size:.78rem;color:var(--color-muted-foreground)}
+.mdoc-row{display:grid;grid-template-columns:5.5rem 1fr;align-items:center;gap:.75rem;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.06)}
+.mdoc-k{font-size:.85rem;color:var(--color-muted-foreground)}
+.mdoc-bar{height:.55rem;border-radius:999px;background:rgba(140,175,255,.12);position:relative;overflow:hidden}
+.mdoc-bar:after{content:"";position:absolute;inset:0;width:var(--w);border-radius:999px;background-image:linear-gradient(90deg,#5aa6ec,#9b7bff);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.is-visible .mdoc-bar:after{transform:scaleX(1)}
+/* paths */
+.paths{display:grid;gap:.75rem}
+@media(min-width:900px){.paths{grid-template-columns:repeat(3,1fr);gap:1rem}}
+.path{padding:1.2rem;border-radius:1.25rem;background:var(--glass);border:1px solid var(--glass-b)}
+.path-t{font-family:var(--font-display);font-size:1.2rem}
+.path-line{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.8rem}
+.path-c{padding:.35rem .7rem;border-radius:999px;background-image:var(--blue-fill);color:#F4F6FF;font-size:.8rem}
+.path-arr{color:var(--color-muted-foreground);display:flex}
+/* votes */
+.votes{display:grid;gap:.75rem}
+@media(min-width:900px){.votes{grid-template-columns:repeat(3,1fr);gap:1rem}}
+.vote{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;padding:1.1rem;border-radius:1.25rem;background:var(--glass);border:1px solid var(--glass-b);animation:pick 9s infinite;animation-delay:calc(var(--i) * 3s)}
+.vote-ic{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.9rem;background-image:var(--blue-fill);color:#F4F6FF}
+.vote-t{font-family:var(--font-display);font-size:1.2rem}
+.vote-d{font-size:.85rem;color:var(--color-muted-foreground)}
+.vote-b{position:absolute;top:-.6rem;right:.9rem;padding:.2rem .6rem;border-radius:999px;background-image:var(--blue-fill);color:#F4F6FF;font-size:.7rem;opacity:0;animation:pickb 9s infinite;animation-delay:calc(var(--i) * 3s)}
+@keyframes pick{0%,30%{border-color:#5aa6ec;box-shadow:0 0 0 1px #5aa6ec55,0 20px 50px -20px #2A74C8}34%,100%{border-color:var(--glass-b);box-shadow:none}}
+@keyframes pickb{0%,30%{opacity:1}34%,100%{opacity:0}}
+@media(min-width:900px){.vote{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.4rem}.vote-t{margin-top:.4rem}}
+/* timeline */
+.track{list-style:none;margin:0 -1.25rem;padding:1rem 1.25rem 1.25rem;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;position:relative}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:0 0 7.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;scroll-snap-align:start}
+.track li:before{content:"";position:absolute;top:1.6rem;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(90,166,236,.6),rgba(155,123,255,.6))}
+.track li:first-child:before{left:50%}.track li:last-child:before{right:50%}
+.tk-n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:3.2rem;height:3.2rem;border-radius:999px;background:#121a45;border:1.5px solid #5aa6ec;font-family:var(--font-display);font-size:1.2rem;color:#F4F6FF;box-shadow:0 0 0 6px rgba(90,166,236,.1)}
+.track li:first-child .tk-n{background-image:var(--blue-fill);border-color:transparent}
+.tk-t{margin-top:.75rem;font-family:var(--font-display);font-size:1.05rem}
+.tk-d{margin-top:.15rem;font-size:.78rem;color:var(--color-muted-foreground)}
+@media(min-width:900px){.track{margin:0;padding:1rem 0;overflow:visible}.track li{flex:1 1 0}.track+.swipe{display:none}}
+/* CTA band */
+.cta-band{display:grid;gap:1.5rem;align-items:center;padding:2rem 1.5rem;border-radius:1.75rem;background:radial-gradient(600px 300px at 100% 0,rgba(42,116,200,.35),transparent 70%),var(--glass);border:1px solid var(--glass-b)}
+.cta-btns{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(min-width:900px){.cta-band{grid-template-columns:1.3fr 1fr;padding:3rem}.cta-btns{justify-content:flex-end}}
+.window{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:reduce){.chip-f,.mv-float,.spin,.grow,.wv,.vote,.vote-b{animation:none}.vote-b{opacity:0}.flip-in{transition:none}}
+
+.li-corner{top:6.2rem}
+@media(min-width:768px){.li-corner{top:8.15rem}}
+@media(min-width:900px){.li-corner{top:8.2rem}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="min-h-screen">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="mvg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="120"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs></svg>
+
 
 <!-- Header -->
 <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4" style="padding-top:max(1rem, env(safe-area-inset-top))">
@@ -359,66 +527,32 @@ body.is-welcome>header{display:none}
 <!-- ======================= FOUNDERS ======================= -->
 <div data-view="founders" hidden>
 
-  <section class="relative overflow-hidden">
-    <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
-    <div class="relative mx-auto max-w-4xl px-5 pt-36 pb-16 text-center md:pt-44 md:pb-20">
-      <p class="eyebrow">For startup founders</p>
-      <h1 class="mt-5 text-5xl leading-[1.05] md:text-7xl hero-h">Get real work done <span class="text-primary">with AI agents.</span></h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Practical 1:1 help for founders who don't write code. We pick a job your business needs done, build it together on your real work and leave it sent, live or running. You learn the principles as you build, so you can repeat it alone.</p>
-      <a href="#apply" class="btn-hero mt-10">Request a free session <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <p class="mt-4 text-xs text-muted-foreground"><span data-left="founders">5</span> of <span data-total="founders">5</span> free places left · takes 2 minutes</p>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">What we build</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Pick a job. Leave with it done.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">Each of these is a ready-made build for a job founders already need done. Your free launch session starts with one of them, on your own business. Tap a job to see what we set up.</p>
-    </div>
-    <div class="acc-grid" data-modules></div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">The principles</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Five habits that make the output good enough to use.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">You learn them inside every build, not as separate lectures. They come from my research with UK startup teams: the teams that got reliable results shared these habits (Stadnik, 2026).</p>
-    </div>
-    <ol class="rules" data-rules="founders"></ol>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-12 max-w-3xl">
-      <p class="eyebrow mb-4">How it works</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Four simple steps.</h2>
-    </div>
-    <div class="grid gap-5 md:grid-cols-4">
-      <div class="reveal window p-7"><p class="font-display text-4xl text-primary">01</p><h3 class="mt-4 text-2xl">Apply</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">About 2 minutes. Tell me about your startup and the task that eats your week.</p></div>
-      <div class="reveal window p-7"><p class="font-display text-4xl text-primary">02</p><h3 class="mt-4 text-2xl">Pick the task</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">I reply within 24 hours and we agree the task before we meet.</p></div>
-      <div class="reveal window p-7"><p class="font-display text-4xl text-primary">03</p><h3 class="mt-4 text-2xl">Build it together</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Two hours, online or in London. You do the clicking, so you can do it again without me.</p></div>
-      <div class="reveal window p-7"><p class="font-display text-4xl text-primary">04</p><h3 class="mt-4 text-2xl">Check in</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">A week later we see how your agent is doing. Then I ask for your honest testimonial.</p></div>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="grid gap-5 md:grid-cols-2">
-      <div class="reveal window p-7 md:p-8">
-        <h3 class="text-2xl">This is for you if…</h3>
-        <ul class="mt-5 space-y-4">
-          <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="text-muted-foreground">You're a founder (or about to be) and you don't write code.</span></li>
-          <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="text-muted-foreground">You use AI chat tools, but nothing runs on its own yet — or it keeps breaking.</span></li>
-          <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="text-muted-foreground">You can bring two hours and one real, repetitive task.</span></li>
-        </ul>
+  <section class="vh">
+    <div class="vh-inner">
+      <div class="vh-copy">
+        <p class="eyebrow">For startup founders</p>
+        <h1 class="vh-h">Get real work done <span class="text-primary">with AI agents.</span></h1>
+        <p class="vh-sub">1:1 builds on your own business. Every session ends with something sent, live or running.</p>
+        <div class="vh-cta"><a href="#apply" class="btn-hero">Request a free session <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="vh-note"><span data-left="founders">5</span> of <span data-total="founders">5</span> free places left</span></div>
       </div>
-      <div class="reveal window p-7 md:p-8">
-        <h3 class="text-2xl">It's not for you if…</h3>
-        <ul class="mt-5 space-y-4">
-          <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="text-muted-foreground">You want someone to build and run agents for you. I teach you to do it yourself.</span></li>
-          <li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="text-muted-foreground">You're after a general AI course. This is one task, done properly.</span></li>
-        </ul>
-      </div>
+      <div class="vh-art"><canvas class="core" data-core="sphere" aria-hidden="true"></canvas><span class="chip-f" style="--x:4%;--y:10%;--d:0s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>200 emails drafted</span><span class="chip-f" style="--x:44%;--y:46%;--d:1.6s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg></span>Page live · A/B test</span><span class="chip-f" style="--x:8%;--y:80%;--d:3.1s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>Week one scheduled</span></div>
     </div>
+  </section>
+
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Six jobs, done</p><h2 class="sh-h">Pick a job. Leave with it done.</h2></div><div class="flip-row reveal"><button type="button" class="flip" aria-pressed="false" aria-label="Fill your pipeline: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">01</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="38" y="36" width="92" height="60" rx="9" class="mv-f2" transform="rotate(-9 84 66)"/><rect x="52" y="28" width="92" height="60" rx="9" class="mv-f1" transform="rotate(4 98 58)"/><g class="mv-float"><rect x="62" y="30" width="92" height="60" rx="9" class="mv-card"/><path d="M68 38l40 28 40-28" class="mv-s"/></g><circle cx="160" cy="28" r="12" class="mv-on"/><path d="M155 28l4 4 6-7" class="mv-w"/></svg></span><span class="flip-t">Fill your pipeline</span><span class="flip-r">200 personalised emails, ready to send</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">01</span><span class="flip-t">Fill your pipeline</span><span class="flip-steps"><span class="fs"><b>1</b>Pick who, and the one ask</span><span class="fs"><b>2</b>AI builds a researched list</span><span class="fs"><b>3</b>Test on 5, then run all 200</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Ship website changes: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">02</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="28" y="14" width="144" height="94" rx="11" class="mv-card"/><path d="M28 32h144" class="mv-grid"/><circle cx="40" cy="23" r="3" class="mv-soft"/><circle cx="50" cy="23" r="3" class="mv-soft"/><circle cx="60" cy="23" r="3" class="mv-soft"/><text x="44" y="61" class="mv-tx">A</text><rect x="58" y="51" width="64" height="12" rx="6" class="mv-soft"/><text x="44" y="87" class="mv-tx">B</text><rect x="58" y="77" width="98" height="12" rx="6" class="mv-on grow"/></svg></span><span class="flip-t">Ship website changes</span><span class="flip-r">A new page live, with an A/B test</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">02</span><span class="flip-t">Ship website changes</span><span class="flip-steps"><span class="fs"><b>1</b>One page, one number to move</span><span class="fs"><b>2</b>Write and pick two headlines</span><span class="fs"><b>3</b>Publish and track the winner</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="A month of marketing: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">03</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="37" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="56" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="75" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="94" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="113" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="132" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="151" y="20" width="14" height="14" rx="4" class="mv-on"/><rect x="37" y="41" width="14" height="14" rx="4" class="mv-cell"/><rect x="56" y="41" width="14" height="14" rx="4" class="mv-soft"/><rect x="75" y="41" width="14" height="14" rx="4" class="mv-cell"/><rect x="94" y="41" width="14" height="14" rx="4" class="mv-cell"/><rect x="113" y="41" width="14" height="14" rx="4" class="mv-soft"/><rect x="132" y="41" width="14" height="14" rx="4" class="mv-cell"/><rect x="151" y="41" width="14" height="14" rx="4" class="mv-cell"/><rect x="37" y="62" width="14" height="14" rx="4" class="mv-cell"/><rect x="56" y="62" width="14" height="14" rx="4" class="mv-cell"/><rect x="75" y="62" width="14" height="14" rx="4" class="mv-soft"/><rect x="94" y="62" width="14" height="14" rx="4" class="mv-cell"/><rect x="113" y="62" width="14" height="14" rx="4" class="mv-cell"/><rect x="132" y="62" width="14" height="14" rx="4" class="mv-soft"/><rect x="151" y="62" width="14" height="14" rx="4" class="mv-cell"/><rect x="37" y="83" width="14" height="14" rx="4" class="mv-soft"/><rect x="56" y="83" width="14" height="14" rx="4" class="mv-cell"/><rect x="75" y="83" width="14" height="14" rx="4" class="mv-cell"/><rect x="94" y="83" width="14" height="14" rx="4" class="mv-soft"/><rect x="113" y="83" width="14" height="14" rx="4" class="mv-cell"/><rect x="132" y="83" width="14" height="14" rx="4" class="mv-cell"/><rect x="151" y="83" width="14" height="14" rx="4" class="mv-soft"/></svg></span><span class="flip-t">A month of marketing</span><span class="flip-r">30-day plan, first week scheduled</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">03</span><span class="flip-t">A month of marketing</span><span class="flip-steps"><span class="fs"><b>1</b>Voice guide from your best writing</span><span class="fs"><b>2</b>One idea into many posts</span><span class="fs"><b>3</b>Schedule week one</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Research in a day: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">04</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="100.0,16.0 143.7,47.8 127.0,99.2 73.0,99.2 56.3,47.8" class="mv-grid"/><polygon points="100.0,31.0 129.5,52.4 118.2,87.1 81.8,87.1 70.5,52.4" class="mv-grid"/><polygon points="100.0,46.0 115.2,57.1 109.4,74.9 90.6,74.9 84.8,57.1" class="mv-grid"/><line x1="100" y1="62" x2="100.0" y2="16.0" class="mv-grid"/><line x1="100" y1="62" x2="143.7" y2="47.8" class="mv-grid"/><line x1="100" y1="62" x2="127.0" y2="99.2" class="mv-grid"/><line x1="100" y1="62" x2="73.0" y2="99.2" class="mv-grid"/><line x1="100" y1="62" x2="56.3" y2="47.8" class="mv-grid"/><polygon points="100.0,20.6 124.1,54.2 121.6,91.8 89.2,76.9 69.4,52.0" class="mv-area"/><circle cx="100.0" cy="20.6" r="3" class="mv-dot"/><circle cx="124.1" cy="54.2" r="3" class="mv-dot"/><circle cx="121.6" cy="91.8" r="3" class="mv-dot"/><circle cx="89.2" cy="76.9" r="3" class="mv-dot"/><circle cx="69.4" cy="52.0" r="3" class="mv-dot"/></svg></span><span class="flip-t">Research in a day</span><span class="flip-r">Sourced competitor map and insights</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">04</span><span class="flip-t">Research in a day</span><span class="flip-steps"><span class="fs"><b>1</b>Competitor teardown, every claim sourced</span><span class="fs"><b>2</b>Mine your customer interviews</span><span class="fs"><b>3</b>Three decisions to run</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Build your prototype: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">05</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="72" y="8" width="56" height="104" rx="12" class="mv-card"/><rect x="80" y="20" width="40" height="22" rx="5" class="mv-on"/><rect x="80" y="48" width="40" height="8" rx="4" class="mv-soft"/><rect x="80" y="61" width="28" height="8" rx="4" class="mv-soft"/><rect x="80" y="84" width="40" height="14" rx="7" class="mv-on"/><circle cx="46" cy="40" r="5" class="mv-soft mv-float"/><circle cx="154" cy="78" r="7" class="mv-soft mv-float"/></svg></span><span class="flip-t">Build your prototype</span><span class="flip-r">A working prototype at a link</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">05</span><span class="flip-t">Build your prototype</span><span class="flip-steps"><span class="fs"><b>1</b>One feature that proves it</span><span class="fs"><b>2</b>Build it with an AI app builder</span><span class="fs"><b>3</b>Share with five customers</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Get your hours back: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">06</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="spin"><circle cx="100" cy="60" r="36" class="mv-ring"/><path d="M100 24a36 36 0 0 1 34 24" class="mv-s"/><path d="M128 44l6 5 4-8" class="mv-s"/></g><circle cx="100" cy="60" r="18" class="mv-on"/><path d="M92 60l6 6 10-11" class="mv-w"/></svg></span><span class="flip-t">Get your hours back</span><span class="flip-r">One weekly task on autopilot</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">06</span><span class="flip-t">Get your hours back</span><span class="flip-steps"><span class="fs"><b>1</b>Pick last week’s repeat task</span><span class="fs"><b>2</b>Save it as a skill and schedule it</span><span class="fs"><b>3</b>Get a message if it fails</span></span><span class="flip-hint">Tap to flip back</span></span></span></button></div><p class="swipe">Swipe · tap a card to flip</p>
+  </section>
+
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">The principles</p><h2 class="sh-h">Five habits, learned by building.</h2></div><ol class="r2 reveal"><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="r2-t">Context first</span><span class="r2-d">Every build starts from your Master Doc.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span class="r2-t">5 before 500</span><span class="r2-d">Perfect five outputs, then scale.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><span class="r2-t">Show, don’t describe</span><span class="r2-d">Examples beat adjectives.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="r2-t">You press send</span><span class="r2-d">AI drafts. You approve.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="r2-t">Repeat, then automate</span><span class="r2-d">Automate only what already works.</span></li></ol>
+  </section>
+
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">How it works</p><h2 class="sh-h">Four simple steps.</h2></div><ol class="st4 reveal"><li><span class="st4-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="st4-t">Apply</span><span class="st4-d">2 minutes</span></li><li><span class="st4-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="st4-t">Pick the task</span><span class="st4-d">Agreed within 24 hours</span></li><li><span class="st4-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="st4-t">Build it together</span><span class="st4-d">2 hours, you do the clicks</span></li><li><span class="st4-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st4-t">Check in</span><span class="st4-d">A week later</span></li></ol>
+  </section>
+
+  <section class="vs ">
+    <div class="fit reveal"><div class="fit-col"><p class="eyebrow">For you if</p><div class="chips ok"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You don’t write code</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You use AI, but nothing runs on its own</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You can bring 2 hours and one real task</span></div></div><div class="fit-col"><p class="eyebrow">Not for you if</p><div class="chips no"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>You want it done for you</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>You want a general AI course</span></div></div></div>
   </section>
 
   <section id="apply" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 md:py-28">
@@ -527,117 +661,48 @@ body.is-welcome>header{display:none}
 
 <div data-view="professionals" hidden>
 
-  <section class="relative overflow-hidden">
-    <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
-    <div class="relative mx-auto max-w-4xl px-5 pt-36 pb-16 text-center md:pt-44 md:pb-20">
-      <p class="eyebrow">For professionals</p>
-      <h1 class="mt-5 text-5xl leading-[1.05] md:text-7xl hero-h">Build AI assistants <span class="text-primary">that give you hours back.</span></h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">1:1 build sessions for non-technical professionals. Together we set up AI helpers in your own accounts, test them on your real work and leave them running. No code and no tool tours.</p>
-      <a href="#" data-mailto-pro class="btn-hero mt-10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Ask about a session</a>
-      <p class="mt-4 text-xs text-muted-foreground">90 minutes · online or in London · price on request</p>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="grid gap-5 md:grid-cols-3">
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3 class="mt-6 text-2xl">AI that does real work</h3><p class="mt-2 text-muted-foreground">Helpers that sort, draft, research and remind, not just answer questions.</p></div>
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></div><h3 class="mt-6 text-2xl">Built in your accounts</h3><p class="mt-2 text-muted-foreground">You keep control of your data and your helpers, and you decide what each one can see.</p></div>
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div><h3 class="mt-6 text-2xl">The next one is yours</h3><p class="mt-2 text-muted-foreground">You learn a handful of principles by using them, so you can build the next helper yourself.</p></div>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal window-cyan grid gap-8 p-8 md:grid-cols-[1.2fr_1fr] md:p-12">
-      <div>
-        <p class="eyebrow">Start here</p>
-        <h2 class="mt-3 text-4xl leading-tight md:text-5xl">Your Master Doc.</h2>
-        <p class="mt-4 max-w-lg font-normal opacity-90">Every new chat with AI starts from zero. Your Master Doc fixes that: one document about you that every chat and project can draw on, so the answers fit your life from the first message. Every other build uses it.</p>
+  <section class="vh">
+    <div class="vh-inner">
+      <div class="vh-copy">
+        <p class="eyebrow">For professionals</p>
+        <h1 class="vh-h">Build AI assistants <span class="text-primary">that give you hours back.</span></h1>
+        <p class="vh-sub">1:1 build sessions in your own accounts. No code, no tool tours.</p>
+        <div class="vh-cta"><a href="#" data-mailto-pro class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Ask about a session</a><span class="vh-note">90 minutes · online or in London</span></div>
       </div>
-      <div>
-        <p class="eyebrow">You leave with</p>
-        <ul class="ticks ticks-light mt-3">
-          <li>A one-to-two-page Master Doc about you</li>
-          <li>The doc saved where your AI assistant reads it in every chat and project</li>
-          <li>A ten-minute monthly routine to keep it current</li>
-        </ul>
-      </div>
+      <div class="vh-art"><canvas class="core" data-core="torus" aria-hidden="true"></canvas><span class="chip-f" style="--x:2%;--y:12%;--d:0s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.8l.9 5.2a.5.5 0 0 1-.8.5l-4.6-2.4a2 2 0 0 0-1.9 0l-4.6 2.4a.5.5 0 0 1-.8-.5l.9-5.2a2 2 0 0 0-.6-1.8L2 9.8a.5.5 0 0 1 .3-.9l5.2-.8A2 2 0 0 0 9 7z"/></svg></span>Weekly digest ready</span><span class="chip-f" style="--x:48%;--y:44%;--d:1.6s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>Notes → actions</span><span class="chip-f" style="--x:6%;--y:80%;--d:3.1s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Top 3 priorities set</span></div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">The builds</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Then choose what to build.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">Pick your builds in any order, based on what would make the biggest difference to your week. Tap a build to see what we set up.</p>
-    </div>
-    <div class="acc-grid" data-builds></div>
-
-    <div class="reveal mt-14 mb-6 max-w-3xl">
-      <p class="eyebrow mb-3">Suggested paths</p>
-      <p class="leading-relaxed text-muted-foreground">After the foundation session, most people start with one of these.</p>
-    </div>
-    <div class="reveal grid gap-4 md:grid-cols-3">
-      <div class="mini"><p class="font-display text-xl">“I'm drowning”</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Personal AI coach, then Meetings to actions.</p></div>
-      <div class="mini"><p class="font-display text-xl">“I want to grow faster”</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Podcast and video condenser, then Personal tutor, then Board of advisors.</p></div>
-      <div class="mini"><p class="font-display text-xl">“I'm planning my next move”</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Career kit, then Opportunity curator, then Board of advisors.</p></div>
-    </div>
-    <p class="reveal mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">I run my own opportunity curator, knowledge condenser and meeting-notes agent, and the builds here work the same way.</p>
+  <section class="vs ">
+    <div class="mdoc-wrap reveal"><div class="mdoc"><div class="mdoc-top"><span class="mdoc-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span><span class="mdoc-t">Master Doc</span><span class="mdoc-s">read by every AI chat</span></span></div><span class="mdoc-row"><span class="mdoc-k">Goals</span><span class="mdoc-bar" style="--w:82%"></span></span><span class="mdoc-row"><span class="mdoc-k">Skills</span><span class="mdoc-bar" style="--w:64%"></span></span><span class="mdoc-row"><span class="mdoc-k">Values</span><span class="mdoc-bar" style="--w:72%"></span></span><span class="mdoc-row"><span class="mdoc-k">Projects</span><span class="mdoc-bar" style="--w:56%"></span></span><span class="mdoc-row"><span class="mdoc-k">Voice</span><span class="mdoc-bar" style="--w:90%"></span></span></div><div class="mdoc-copy"><p class="eyebrow">Start here</p><h2 class="sh-h">Your Master Doc.</h2><p class="sh-sub">Every new chat with AI starts from zero. One doc about you fixes that, and every build uses it.</p><div class="chips "><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1–2 pages about you</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Saved where your AI reads it</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10-minute monthly update</span></div></div></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">The principles</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Five rules behind every build.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">You learn them by building, not from lectures.</p>
-    </div>
-    <ol class="rules" data-rules="pros"></ol>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Seven builds</p><h2 class="sh-h">Then choose what to build.</h2><p class="sh-sub">Any order. Start with what would change your week most.</p></div><div class="flip-row reveal"><button type="button" class="flip" aria-pressed="false" aria-label="Opportunity curator: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">01</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="34" y="18" width="132" height="22" rx="8" class="mv-card hi"/><circle cx="48" cy="29" r="5" class="mv-on"/><rect x="60" y="25" width="70" height="8" rx="4" class="mv-soft"/><path d="M152 23l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" class="mv-star"/><rect x="34" y="48" width="132" height="22" rx="8" class="mv-card"/><circle cx="48" cy="59" r="5" class="mv-soft"/><rect x="60" y="55" width="56" height="8" rx="4" class="mv-soft"/><path d="M152 53l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" class="mv-star"/><rect x="34" y="78" width="132" height="22" rx="8" class="mv-card"/><circle cx="48" cy="89" r="5" class="mv-soft"/><rect x="60" y="85" width="42" height="8" rx="4" class="mv-soft"/><path d="M152 83l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" class="mv-starsoft"/></svg></span><span class="flip-t">Opportunity curator</span><span class="flip-r">A weekly digest of openings that fit you</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">01</span><span class="flip-t">Opportunity curator</span><span class="flip-steps"><span class="fs"><b>1</b>Define what fits, from your Master Doc</span><span class="fs"><b>2</b>Choose the sources</span><span class="fs"><b>3</b>Schedule it weekly</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Podcast condenser: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">02</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="26" y="57.0" width="4" height="10" rx="2" class="mv-on wv" style="animation-delay:0.00s"/><rect x="33" y="50.0" width="4" height="24" rx="2" class="mv-on wv" style="animation-delay:0.08s"/><rect x="40" y="42.0" width="4" height="40" rx="2" class="mv-on wv" style="animation-delay:0.16s"/><rect x="47" y="53.0" width="4" height="18" rx="2" class="mv-on wv" style="animation-delay:0.24s"/><rect x="54" y="47.0" width="4" height="30" rx="2" class="mv-on wv" style="animation-delay:0.32s"/><rect x="61" y="39.0" width="4" height="46" rx="2" class="mv-on wv" style="animation-delay:0.40s"/><rect x="68" y="51.0" width="4" height="22" rx="2" class="mv-on wv" style="animation-delay:0.48s"/><rect x="75" y="56.0" width="4" height="12" rx="2" class="mv-on wv" style="animation-delay:0.56s"/><rect x="82" y="45.0" width="4" height="34" rx="2" class="mv-on wv" style="animation-delay:0.64s"/><rect x="89" y="52.0" width="4" height="20" rx="2" class="mv-on wv" style="animation-delay:0.72s"/><path d="M102 62h16m-6-6 6 6-6 6" class="mv-s"/><rect x="128" y="26" width="48" height="70" rx="8" class="mv-card"/><rect x="136" y="38" width="32" height="5" rx="2.5" class="mv-soft"/><rect x="136" y="50" width="22" height="5" rx="2.5" class="mv-soft"/><rect x="136" y="62" width="32" height="5" rx="2.5" class="mv-soft"/><rect x="136" y="74" width="22" height="5" rx="2.5" class="mv-soft"/><rect x="136" y="86" width="32" height="5" rx="2.5" class="mv-soft"/></svg></span><span class="flip-t">Podcast condenser</span><span class="flip-r">Notes from every episode, organised</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">02</span><span class="flip-t">Podcast condenser</span><span class="flip-steps"><span class="fs"><b>1</b>Get the transcript</span><span class="fs"><b>2</b>Design your note template</span><span class="fs"><b>3</b>Build a searchable library</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Board of advisors: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">03</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="100" cy="62" r="18" class="mv-card"/><circle cx="100.0" cy="22.0" r="9" class="mv-on"/><circle cx="139.9" cy="49.6" r="9" class="mv-soft"/><circle cx="124.7" cy="94.4" r="9" class="mv-soft"/><circle cx="75.3" cy="94.4" r="9" class="mv-soft"/><circle cx="60.1" cy="49.6" r="9" class="mv-soft"/><line x1="100" y1="62" x2="100.0" y2="34.0" class="mv-grid"/><line x1="100" y1="62" x2="128.5" y2="53.3" class="mv-grid"/><line x1="100" y1="62" x2="117.6" y2="84.7" class="mv-grid"/><line x1="100" y1="62" x2="82.4" y2="84.7" class="mv-grid"/><line x1="100" y1="62" x2="71.5" y2="53.3" class="mv-grid"/></svg></span><span class="flip-t">Board of advisors</span><span class="flip-r">Your role models’ thinking, on call</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">03</span><span class="flip-t">Board of advisors</span><span class="flip-steps"><span class="fs"><b>1</b>Choose 3 to 5 advisors</span><span class="fs"><b>2</b>Build each from their work</span><span class="fs"><b>3</b>Run a real decision through it</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Personal tutor: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">04</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M30 100h28V80h28V60h28V40h28V20h28" class="mv-s"/><circle cx="44" cy="100" r="5" class="mv-on"/><circle cx="72" cy="80" r="5" class="mv-on"/><circle cx="100" cy="60" r="5" class="mv-on"/><circle cx="128" cy="40" r="5" class="mv-soft"/><circle cx="156" cy="20" r="5" class="mv-soft"/><path d="M170 20V6l12 5-12 5" class="mv-s"/></svg></span><span class="flip-t">Personal tutor</span><span class="flip-r">A curriculum and a tutor at your pace</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">04</span><span class="flip-t">Personal tutor</span><span class="flip-steps"><span class="fs"><b>1</b>Test your level</span><span class="fs"><b>2</b>Plan modules and practice</span><span class="fs"><b>3</b>Lesson one, together</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Meetings to actions: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">05</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="24" y="22" width="62" height="34" rx="12" class="mv-f1"/><rect x="40" y="62" width="56" height="30" rx="12" class="mv-f2"/><path d="M104 60h14m-6-6 6 6-6 6" class="mv-s"/><rect x="130" y="28" width="14" height="14" rx="4" class="mv-on"/><rect x="150" y="33" width="28" height="5" rx="2.5" class="mv-soft"/><rect x="130" y="50" width="14" height="14" rx="4" class="mv-on"/><rect x="150" y="55" width="28" height="5" rx="2.5" class="mv-soft"/><rect x="130" y="72" width="14" height="14" rx="4" class="mv-cell"/><rect x="150" y="77" width="28" height="5" rx="2.5" class="mv-soft"/><path d="M133 35l3 3 5-6M133 57l3 3 5-6" class="mv-w"/></svg></span><span class="flip-t">Meetings to actions</span><span class="flip-r">Summary, actions and follow-up, in minutes</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">05</span><span class="flip-t">Meetings to actions</span><span class="flip-steps"><span class="fs"><b>1</b>Record and transcribe</span><span class="fs"><b>2</b>Notes template in your voice</span><span class="fs"><b>3</b>Actions to your task list</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Career kit: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">06</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="58" y="10" width="84" height="100" rx="10" class="mv-card"/><circle cx="78" cy="32" r="9" class="mv-on"/><rect x="94" y="27" width="36" height="6" rx="3" class="mv-soft"/><rect x="70" y="52" width="60" height="5" rx="2.5" class="mv-soft"/><rect x="70" y="62" width="46" height="5" rx="2.5" class="mv-soft"/><rect x="70" y="72" width="60" height="5" rx="2.5" class="mv-soft"/><rect x="70" y="88" width="20" height="10" rx="5" class="mv-on"/><rect x="94" y="88" width="20" height="10" rx="5" class="mv-on"/><rect x="118" y="88" width="14" height="10" rx="5" class="mv-soft"/></svg></span><span class="flip-t">Career kit</span><span class="flip-r">Tailored CV, cover letter, mock interviews</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">06</span><span class="flip-t">Career kit</span><span class="flip-steps"><span class="fs"><b>1</b>Master CV in one place</span><span class="fs"><b>2</b>Tailor to each job advert</span><span class="fs"><b>3</b>Practise with feedback</span></span><span class="flip-hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false" aria-label="Personal AI coach: show how we build it"><span class="flip-in"><span class="flip-face flip-front"><span class="flip-n">07</span><span class="flip-art"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="100" cy="60" r="44" class="mv-ring"/><circle cx="100" cy="60" r="29" class="mv-ring"/><circle cx="100" cy="60" r="14" class="mv-on"/><g class="mv-float"><path d="M160 14 108 56" class="mv-s"/><path d="M160 14l-2 12m2-12-12 2" class="mv-s"/></g></svg></span><span class="flip-t">Personal AI coach</span><span class="flip-r">A clear plan and a weekly coach</span><span class="flip-hint">How we build it <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="flip-face flip-back"><span class="flip-n">07</span><span class="flip-t">Personal AI coach</span><span class="flip-steps"><span class="fs"><b>1</b>Clarity: vision and goals</span><span class="fs"><b>2</b>This quarter’s top three</span><span class="fs"><b>3</b>Weekly review, daily brief</span></span><span class="flip-hint">Tap to flip back</span></span></span></button></div><p class="swipe">Swipe · tap a card to flip</p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="grid gap-5 md:grid-cols-2">
-      <div class="reveal window p-7 md:p-8">
-        <h3 class="text-2xl">How it works</h3>
-        <ul class="ticks mt-5">
-          <li>1:1 sessions of 90 minutes, online or in London</li>
-          <li>Start with the foundation, then pick your builds</li>
-          <li>Built in your own accounts, so you keep control</li>
-          <li>An optional 15-minute check-in a week later, to tune each build after real use</li>
-          <li>Live builds in Claude. The methods work in other AI assistants too. Builds that run on a schedule or read your email need an assistant that supports this, and we set it up together.</li>
-        </ul>
-      </div>
-      <div class="reveal window p-7 md:p-8">
-        <h3 class="text-2xl">Results I track</h3>
-        <ul class="ticks mt-5">
-          <li><span class="font-normal">People trained:</span> clients who complete the foundation and at least one build</li>
-          <li><span class="font-normal">Helpers running reliably:</span> builds still in use 30 days later</li>
-          <li><span class="font-normal">Hours saved:</span> your own estimate per week, at the start and after 30 days</li>
-          <li><span class="font-normal">Testimonials earned:</span> in your own words, with written consent</li>
-        </ul>
-        <h3 class="mt-8 text-2xl">Your data</h3>
-        <p class="mt-3 text-muted-foreground">Everything is built in your own accounts, and you decide what each helper can see. Connect only what a build needs. Personal information is handled in line with UK GDPR.</p>
-      </div>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Suggested paths</p><h2 class="sh-h">Where most people start.</h2></div><div class="paths reveal"><div class="path"><p class="path-t">“I’m drowning”</p><div class="path-line"><span class="path-c">Coach</span><span class="path-arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="path-c">Meetings to actions</span></div></div><div class="path"><p class="path-t">“I want to grow faster”</p><div class="path-line"><span class="path-c">Condenser</span><span class="path-arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="path-c">Tutor</span><span class="path-arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="path-c">Advisors</span></div></div><div class="path"><p class="path-t">“I’m planning my next move”</p><div class="path-line"><span class="path-c">Career kit</span><span class="path-arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="path-c">Curator</span><span class="path-arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="path-c">Advisors</span></div></div></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 pt-0 md:py-28 md:pt-0">
-    <div class="reveal window grid gap-8 p-8 md:grid-cols-2 md:items-center md:p-12">
-      <div>
-        <p class="eyebrow mb-4">Book a session</p>
-        <h2 class="text-4xl leading-tight">Tell me what would help most.</h2>
-        <p class="mt-3 text-muted-foreground">Send me a line about your week and the build that interests you. I reply within 24 hours. Price on request.</p>
-      </div>
-      <div class="space-y-3">
-        <a href="#" data-mailto-pro class="btn-hero w-full"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email me about a session</a>
-        <a href="#" data-linkedin target="_blank" rel="noopener" class="btn-outline w-full"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>Message me on LinkedIn</a>
-      </div>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">The principles</p><h2 class="sh-h">Five rules behind every build.</h2></div><ol class="r2 reveal"><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="r2-t">Context first</span><span class="r2-d">Your Master Doc goes into every build.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="r2-t">Start small</span><span class="r2-d">One folder, one podcast, one week.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><span class="r2-t">Show what good looks like</span><span class="r2-d">One great example beats long instructions.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="r2-t">You stay in charge</span><span class="r2-d">AI drafts. You decide and send.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="r2-t">Share only what’s needed</span><span class="r2-d">Connect only what a build needs.</span></li></ol>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 pt-0 md:py-28 md:pt-0">
-    <div class="slot p-8 text-center">
-      <p class="eyebrow">Testimonials</p>
-      <p class="mt-3 text-muted-foreground">Client testimonials will appear here once they are earned.</p>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Results I track</p><h2 class="sh-h">Measured, not promised.</h2></div><div class="tiles t4 reveal"><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tile-t">People trained</span><span class="tile-d">Foundation plus one build</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tile-t">Helpers running</span><span class="tile-d">Still in use after 30 days</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="tile-t">Hours saved</span><span class="tile-d">Your own estimate, before and after</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.8l.9 5.2a.5.5 0 0 1-.8.5l-4.6-2.4a2 2 0 0 0-1.9 0l-4.6 2.4a.5.5 0 0 1-.8-.5l.9-5.2a2 2 0 0 0-.6-1.8L2 9.8a.5.5 0 0 1 .3-.9l5.2-.8A2 2 0 0 0 9 7z"/></svg></span><span class="tile-t">Testimonials</span><span class="tile-d">Your words, with consent</span></div></div>
+  </section>
+
+  <section class="vs ">
+    <div class="chips centre"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>1:1 · 90 minutes</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Online or London</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Built in your accounts</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Optional 15-min check-in</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>UK GDPR</span></div>
+  </section>
+
+  <section class="vs ">
+    <div class="cta-band reveal"><div><p class="eyebrow">Book a session</p><h2 class="sh-h">Tell me what would help most.</h2><p class="sh-sub">I reply within 24 hours. Price on request.</p></div><div class="cta-btns"><a href="#" data-mailto-pro class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email me</a><a href="#" data-linkedin target="_blank" rel="noopener" class="btn-outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div></div>
+  </section>
+
+  <section class="vs ">
+    <div class="slot p-8 text-center"><p class="eyebrow">Testimonials</p><p class="mt-3 text-muted-foreground">Client testimonials will appear here once they are earned.</p></div>
   </section>
 
 </div>
@@ -645,136 +710,40 @@ body.is-welcome>header{display:none}
 <!-- ======================= ACCELERATORS ======================= -->
 <div data-view="accelerators" hidden>
 
-  <section class="relative overflow-hidden">
-    <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
-    <div class="relative mx-auto max-w-6xl px-5 pt-36 pb-16 md:pt-44 md:pb-20">
-      <div class="max-w-4xl">
+  <section class="vh">
+    <div class="vh-inner">
+      <div class="vh-copy">
         <p class="eyebrow">For accelerators &amp; incubators</p>
-        <h1 class="mt-5 text-5xl leading-[1.05] md:text-7xl hero-h">AI skills your founders <span class="text-primary">use straight away.</span></h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">A pilot workshop and six practical modules that fit a 12 to 14-week cohort. Founders build real work on their own business, and you get results you can report.</p>
-        <a href="#" data-linkedin target="_blank" rel="noopener" class="btn-hero mt-10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>Message me on LinkedIn</a>
+        <h1 class="vh-h">AI skills your founders <span class="text-primary">use straight away.</span></h1>
+        <p class="vh-sub">A pilot workshop and six practical modules for a 12 to 14-week cohort.</p>
+        <div class="vh-cta"><a href="#" data-linkedin target="_blank" rel="noopener" class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>Message me on LinkedIn</a><span class="vh-note"><span data-left="workshops">2</span> free pilot workshops left</span></div>
       </div>
+      <div class="vh-art"><canvas class="core" data-core="cluster" aria-hidden="true"></canvas><span class="chip-f" style="--x:4%;--y:10%;--d:0s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Pilot · 3 hours</span><span class="chip-f" style="--x:62%;--y:44%;--d:1.6s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>6 modules</span><span class="chip-f" style="--x:8%;--y:80%;--d:3.1s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Up to 20 founders</span></div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-12 max-w-3xl">
-      <p class="eyebrow mb-4">Why your cohort needs it</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Founders need this, but rarely buy it themselves.</h2>
-    </div>
-    <div class="grid gap-5 md:grid-cols-3">
-      <div class="reveal window p-7"><p class="font-display text-5xl text-primary md:text-6xl" data-count="72.5" data-suffix="%" data-dec="1">72.5%</p><p class="mt-3 text-sm text-muted-foreground">of startup survey respondents learned agents by trial and error (Stadnik, 2026)</p></div>
-      <div class="reveal window p-7"><p class="font-display text-5xl text-primary md:text-6xl" data-count="7.5" data-suffix="%" data-dec="1">7.5%</p><p class="mt-3 text-sm text-muted-foreground">had ever paid for outside help (Stadnik, 2026)</p></div>
-      <div class="reveal window p-7"><p class="font-display text-5xl text-primary md:text-6xl" data-count="67" data-suffix="%">67%</p><p class="mt-3 text-sm text-muted-foreground">of UK firms using AI say limited AI skills hold them back (DBIST, 2026, cited in Stadnik, 2026)</p></div>
-    </div>
-    <p class="reveal mt-8 max-w-3xl leading-relaxed text-muted-foreground">The need is real, but founders are short of time and cash, so they keep improvising. A programme is the natural place to fix that. <a href="https://docs.google.com/document/d/1ae2ty2Lm314wJy-f9fYJEayZvd91vp1-5fABTXkvQgs/view" target="_blank" rel="noopener" class="text-primary underline">Read the full report</a>.</p>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Why your cohort needs it</p><h2 class="sh-h">Founders need this, but rarely buy it.</h2></div><div class="rings reveal"><div class="ring" style="--p:72.5"><div class="ring-c"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg"/></svg><span class="ring-v">72.5%</span></div><p class="ring-l">learned agents by trial and error</p></div><div class="ring" style="--p:7.5"><div class="ring-c"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg"/></svg><span class="ring-v">7.5%</span></div><p class="ring-l">ever paid for outside help</p></div><div class="ring" style="--p:67"><div class="ring-c"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg"/></svg><span class="ring-v">67%</span></div><p class="ring-l">of UK firms using AI say skills hold them back</p></div></div><p class="cite reveal">Stadnik (2026); DBIST (2026), cited in Stadnik (2026). <a href="#about" class="text-primary underline">About the research</a></p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">The programme</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">A pilot workshop, then six builds.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">Start with a 3-hour pilot workshop. Continue with six 90-minute modules, one every two weeks. Each cohort also picks electives in its survey. Every session has a short live demo, then hands-on building on the founder's own business, plus a ready-made template so they can repeat it alone.</p>
-    </div>
-
-    <div class="reveal window p-7 md:p-10">
-      <p class="eyebrow">Pilot workshop</p>
-      <h3 class="mt-3 text-3xl md:text-4xl">AI Launchpad</h3>
-      <p class="mt-3 max-w-3xl text-muted-foreground">Three hours, in person or online, for up to 20 founders. Ten minutes of context, then building. The room votes on what to build, and everyone builds it on their own business.</p>
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <div class="mini"><p class="font-display text-xl">Outreach engine</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Turn a list of 20 to 50 people you want to reach into personalised emails, drafted in your inbox and ready to send.</p></div>
-        <div class="mini"><p class="font-display text-xl">Content engine</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Turn one idea and your best writing into a week of posts in your voice.</p></div>
-        <div class="mini"><p class="font-display text-xl">Market radar</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">An agent that scans competitors and industry news and sends you a summary every Monday.</p></div>
-      </div>
-      <p class="eyebrow mt-8">Founders leave with</p>
-      <ul class="ticks mt-3">
-        <li>Their business Master Doc in an AI project, so every chat starts knowing the business</li>
-        <li>One working workflow, built on their own business and producing real output</li>
-        <li>Templates for the two builds the room didn't pick, so they can do them at home</li>
-      </ul>
-      <details class="acc mt-8">
-        <summary><span class="acc-main"><span class="acc-t">See the run of show</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="acc-chev h-5 w-5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="acc-body">
-          <dl class="ros">
-            <div><dt>0:00–0:10</dt><dd>Welcome: my own builds as a non-technical founder, and the research in two minutes</dd></div>
-            <div><dt>0:10–0:20</dt><dd>The three builds, one minute each, then the room votes</dd></div>
-            <div><dt>0:20–0:45</dt><dd>Master Doc express: the AI interviews each founder about their business, customers, offer and voice</dd></div>
-            <div><dt>0:45–1:00</dt><dd>Live demo of the chosen build, start to finish</dd></div>
-            <div><dt>1:00–1:40</dt><dd>Build, part 1: set it up and get the first five outputs right</dd></div>
-            <div><dt>1:40–1:50</dt><dd>Break</dd></div>
-            <div><dt>1:50–2:30</dt><dd>Build, part 2: scale it up or put it on a schedule, then swap and review with a partner</dd></div>
-            <div><dt>2:30–2:50</dt><dd>Show and tell: three founders share their results and what they fixed along the way</dd></div>
-            <div><dt>2:50–3:00</dt><dd>Next steps: pick your next build and your first module</dd></div>
-          </dl>
-          <p class="mt-4 text-sm text-muted-foreground">A short survey a week before fits the session to the room and includes the vote. I collect only what the session needs, say how answers are used and delete individual responses after the programme, in line with UK GDPR.</p>
-        </div>
-      </details>
-    </div>
-
-    <div class="reveal mt-14 mb-6 max-w-3xl">
-      <p class="eyebrow mb-3">Six core modules</p>
-      <p class="leading-relaxed text-muted-foreground">Tap a module to see what founders build.</p>
-    </div>
-    <div class="acc-grid" data-modules></div>
-
-    <div class="reveal mt-14 max-w-3xl">
-      <p class="eyebrow mb-3">Electives</p>
-      <p class="leading-relaxed text-muted-foreground">Each cohort picks from these in its survey. Same format: 90 minutes, a live build and a template to take home.</p>
-    </div>
-    <div class="reveal mt-6 grid gap-4 sm:grid-cols-2">
-      <div class="mini"><p class="font-display text-xl">Fundraising kit</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">An investor list matched to your stage and sector, the first 20 tailored intro emails, and your deck stress-tested with the questions investors will ask.</p></div>
-      <div class="mini"><p class="font-display text-xl">Hiring</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">A job description, scorecard, sourcing messages and structured interview questions, ready to post.</p></div>
-      <div class="mini"><p class="font-display text-xl">Customer support assistant</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">An assistant that drafts replies to your 20 most common questions, for you to approve.</p></div>
-      <div class="mini"><p class="font-display text-xl">Finance and admin</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Invoices, expense sorting and a monthly numbers summary you can produce in minutes.</p></div>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Pilot workshop · 3 hours</p><h2 class="sh-h">AI Launchpad: the room votes, then everyone builds.</h2></div><div class="votes reveal"><div class="vote" style="--i:0"><span class="vote-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="vote-t">Outreach engine</span><span class="vote-d">Personalised emails, drafted</span><span class="vote-b">Room’s pick</span></div><div class="vote" style="--i:1"><span class="vote-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><span class="vote-t">Content engine</span><span class="vote-d">A week of posts, in your voice</span><span class="vote-b">Room’s pick</span></div><div class="vote" style="--i:2"><span class="vote-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="vote-t">Market radar</span><span class="vote-d">A Monday summary of your market</span><span class="vote-b">Room’s pick</span></div></div><div class="chips centre"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Master Doc for each founder</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>One working workflow</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Templates for the other two builds</span></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-10 max-w-3xl">
-      <p class="eyebrow mb-4">The principles</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Five habits taught inside every build.</h2>
-      <p class="mt-5 leading-relaxed text-muted-foreground">Founders don’t need a lecture on AI. They need a few habits that make the output good enough to use. They come from my research with UK startup teams (Stadnik, 2026): they are the habits of the teams that got reliable results.</p>
-    </div>
-    <ol class="rules" data-rules="founders"></ol>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">The programme</p><h2 class="sh-h">Six builds, one every two weeks.</h2></div><ol class="track reveal"><li><span class="tk-n">P</span><span class="tk-t">Launchpad</span><span class="tk-d">3h pilot</span></li><li><span class="tk-n">1</span><span class="tk-t">Pipeline</span><span class="tk-d">200 emails</span></li><li><span class="tk-n">2</span><span class="tk-t">Website</span><span class="tk-d">Page live</span></li><li><span class="tk-n">3</span><span class="tk-t">Marketing</span><span class="tk-d">30-day plan</span></li><li><span class="tk-n">4</span><span class="tk-t">Research</span><span class="tk-d">Insight report</span></li><li><span class="tk-n">5</span><span class="tk-t">Prototype</span><span class="tk-d">Live link</span></li><li><span class="tk-n">6</span><span class="tk-t">Autopilot</span><span class="tk-d">Task running</span></li></ol><p class="swipe">Swipe the timeline</p><p class="eyebrow mt-10 text-center">Electives, picked by each cohort</p><div class="chips centre"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Fundraising kit</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Hiring</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Customer support assistant</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Finance and admin</span></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-      <div class="reveal">
-        <p class="eyebrow mb-4">Results you can report</p>
-        <h2 class="text-4xl leading-tight md:text-5xl">Every cohort is measured on three things.</h2>
-        <ol class="mt-8 space-y-3">
-          <li class="window flex items-center gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-primary">1</span><span><span class="font-normal">Founders trained.</span> <span class="text-muted-foreground">Founders who complete the programme.</span></span></li>
-          <li class="window flex items-center gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-primary">2</span><span><span class="font-normal">Agents running reliably.</span> <span class="text-muted-foreground">Builds still in use 30 days after the session.</span></span></li>
-          <li class="window flex items-center gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-primary">3</span><span><span class="font-normal">Testimonials earned.</span> <span class="text-muted-foreground">In the founder's own words, collected with written consent.</span></span></li>
-        </ol>
-        <p class="mt-6 leading-relaxed text-muted-foreground">Each founder notes what they've built and roughly how many hours a week it saves, at the start and at the end, so results can be reported to programme funders.</p>
-      </div>
-      <div class="reveal window self-start p-7 lg:mt-24">
-        <p class="eyebrow">Format</p>
-        <dl class="mt-4 divide-y divide-border">
-          <div class="flex justify-between gap-6 py-4"><dt class="text-muted-foreground">Pilot</dt><dd class="text-right">3 hours, up to 20 founders</dd></div>
-          <div class="flex justify-between gap-6 py-4"><dt class="text-muted-foreground">Modules</dt><dd class="text-right">90 minutes each, one every two weeks</dd></div>
-          <div class="flex justify-between gap-6 py-4"><dt class="text-muted-foreground">Where</dt><dd class="text-right">In person in London, or online</dd></div>
-          <div class="flex justify-between gap-6 py-4"><dt class="text-muted-foreground">Outcome</dt><dd class="text-right">Each founder leaves every session with something sent, live or running</dd></div>
-          <div class="flex justify-between gap-6 py-4"><dt class="text-muted-foreground">Shape</dt><dd class="text-right">Pilot only, or pilot plus modules and electives</dd></div>
-        </dl>
-      </div>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">Results you can report</p><h2 class="sh-h">Every cohort, measured on three things.</h2></div><div class="tiles t3 reveal"><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tile-t">Founders trained</span><span class="tile-d">Who complete the programme</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tile-t">Agents running</span><span class="tile-d">Still in use after 30 days</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.8l.9 5.2a.5.5 0 0 1-.8.5l-4.6-2.4a2 2 0 0 0-1.9 0l-4.6 2.4a.5.5 0 0 1-.8-.5l.9-5.2a2 2 0 0 0-.6-1.8L2 9.8a.5.5 0 0 1 .3-.9l5.2-.8A2 2 0 0 0 9 7z"/></svg></span><span class="tile-t">Testimonials</span><span class="tile-d">In founders’ own words</span></div></div><div class="chips centre mt"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3h pilot · 90-min modules</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 20 founders</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>London or online</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>Hours saved, before and after</span></div>
   </section>
 
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">The principles</p><h2 class="sh-h">Five habits taught inside every build.</h2></div><ol class="r2 reveal"><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="r2-t">Context first</span><span class="r2-d">Every build starts from your Master Doc.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span class="r2-t">5 before 500</span><span class="r2-d">Perfect five outputs, then scale.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><span class="r2-t">Show, don’t describe</span><span class="r2-d">Examples beat adjectives.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="r2-t">You press send</span><span class="r2-d">AI drafts. You approve.</span></li><li><span class="r2-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="r2-t">Repeat, then automate</span><span class="r2-d">Automate only what already works.</span></li></ol>
+  </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <div class="reveal mb-12 max-w-3xl">
-      <p class="eyebrow mb-4">What your programme gets</p>
-      <h2 class="text-4xl leading-tight md:text-5xl">Designed to make your programme stronger.</h2>
-    </div>
-    <div class="grid gap-5 sm:grid-cols-2">
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div><h3 class="mt-6 text-2xl">Better cohort results</h3><p class="mt-2 text-muted-foreground">Founders set up useful agents sooner and drop dead ends faster, while they're still with you.</p></div>
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12Z" transform="translate(4 -1) scale(.85)"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg></div><h3 class="mt-6 text-2xl">A reason to apply</h3><p class="mt-2 text-muted-foreground">A structured AI track stands out when most programmes offer a single talk.</p></div>
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div><h3 class="mt-6 text-2xl">Something to report</h3><p class="mt-2 text-muted-foreground">A documented programme with measured results you can show the funders who renew your budget.</p></div>
-      <div class="reveal window p-7"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></svg></div><h3 class="mt-6 text-2xl">No new hire</h3><p class="mt-2 text-muted-foreground">You book an agreed engagement, not a fixed salary.</p></div>
-    </div>
+  <section class="vs ">
+    <div class="sh reveal"><p class="eyebrow">What your programme gets</p><h2 class="sh-h">Stronger cohorts, no new hire.</h2></div><div class="tiles t4 reveal"><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></span><span class="tile-t">Better results</span><span class="tile-d">Useful agents, sooner</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.8l.9 5.2a.5.5 0 0 1-.8.5l-4.6-2.4a2 2 0 0 0-1.9 0l-4.6 2.4a.5.5 0 0 1-.8-.5l.9-5.2a2 2 0 0 0-.6-1.8L2 9.8a.5.5 0 0 1 .3-.9l5.2-.8A2 2 0 0 0 9 7z"/></svg></span><span class="tile-t">A reason to apply</span><span class="tile-d">A real AI track</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="tile-t">Something to report</span><span class="tile-d">Measured outcomes</span></div><div class="tile"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="tile-t">No new hire</span><span class="tile-d">An agreed engagement</span></div></div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
@@ -942,82 +911,55 @@ const CONFIG = {
     $$('[data-segs="' + k + '"]').forEach(box => { box.innerHTML = ''; for (let i = 0; i < p.total; i++) { const s = document.createElement('span'); s.className = 'seg' + (i >= p.left ? ' taken' : ''); box.appendChild(s); } });
   }
 
-  // ---- Curriculum content (rendered into the Founders, Accelerators and Professionals pages) ----
-  const MODULES = [
-    { t: 'Fill your pipeline', f: 'For customer discovery calls, sales, pilots, partnerships and investor meetings.', g: '200 personalised emails ready to send, with follow-ups and a reply tracker',
-      leave: ['A target list of 200 contacts in a spreadsheet, each with a reason to contact them', '200 personalised emails in your voice, ready to review and send', 'A two-step follow-up and a simple reply tracker'],
-      steps: ['Define who you are writing to and the one action you want: a call, a pilot or a meeting.', 'Build the list: AI researches companies and roles that fit, straight into a spreadsheet.', 'Personalise: for each contact, AI reads their website or recent news and writes a first line that proves you did your homework.', 'Write the core email once, test it on five contacts, fix it, then run it across all 200.', 'Load the emails as drafts in your inbox or a mail-merge tool, with the follow-ups ready to go.'] },
-    { t: 'Ship website changes without a developer', f: 'For your home page, pricing page, sign-up page or a new landing page.', g: 'A new page or section live, with an A/B test running',
-      leave: ['A new page or section live on your site', 'Two versions of your headline or offer running as an A/B test', 'A way to make future changes yourself in minutes'],
-      steps: ['Pick the page that matters most and the one number to move: sign-ups, bookings or replies.', 'AI reviews the page against your Master Doc: is it clear who it is for, what they get and what to do next?', 'Write three headline and call-to-action options in your voice, and pick two to test.', 'Make the change with AI help in your site builder, or build a fresh landing page with an AI app builder and publish it.', 'Set up the test and tracking so you know which version wins.'] },
-    { t: 'A month of marketing in one session', f: 'For LinkedIn, newsletters, short videos and ads.', g: 'A voice guide, a 30-day content plan and the first week of posts scheduled',
-      leave: ['A brand voice guide built from your best writing', 'A 30-day content plan across your main channels', 'The first week of posts written, with visuals, and scheduled'],
-      steps: ['Turn your best posts, emails or pitch into a voice guide, with the words you use and the words you never use.', 'Mine your Master Doc, customer conversations and wins for ten content ideas.', 'Turn one idea into many: a LinkedIn post, a newsletter section, a short video script and an ad.', 'Create simple visuals and schedule the first week.', 'Add a review step: a second AI pass checks every post against your voice guide before you approve it.'] },
-    { t: 'Research in a day', f: 'For competitor analysis, customer interviews, surveys and market sizing.', g: 'A sourced competitor map and an insight report from your customer conversations',
-      leave: ['A competitor map covering pricing, positioning and gaps, with every claim linked to its source', 'An insight report from your customer interviews or survey: the jobs, the pains and the exact words customers use', 'Three decisions or experiments to run this month'],
-      steps: ['Write a research brief: what you need to know and which decision it will inform.', 'Run a competitor teardown with AI web research, straight into a sourced table.', 'Upload interview notes or transcripts. AI pulls out jobs to be done, pains and exact customer phrases.', 'Draft your next interview script and check it against the Mom Test.', 'Turn the findings into three decisions or experiments.'] },
-    { t: 'Build your prototype', f: 'For a clickable app, calculator, booking flow, dashboard or internal tool.', g: 'A working prototype at a link you can put in front of customers',
-      leave: ['A working prototype at a link you can share', 'A test plan: who sees it this week and what you want to learn'],
-      steps: ['Pick the one feature that proves your idea, and cut everything else.', 'Write a one-page brief: who it is for, the problem, the screens and what “done” looks like.', 'Build it with an AI app builder, one feature at a time, testing as you go.', 'Add your branding and sample data, then publish it to a link.', 'Book five customer conversations to put it in front of people.'] },
-    { t: 'Get your hours back', f: 'For weekly reports, competitor scans, inbox triage, meeting notes and follow-ups.', g: 'One weekly task running on autopilot, with a message if it fails',
-      leave: ['One recurring task running on a schedule', 'A message after each run that tells you whether it worked', 'Your next three tasks to automate'],
-      steps: ['List the tasks you repeated last week and pick the one with the clearest win.', 'Do it once with AI, then save the instructions as a reusable skill.', 'Put it on a schedule and decide where the output lands: a doc, a sheet or your drafts folder.', 'Add a success-or-failure message, so nothing breaks without you knowing.', 'Review the first run together and tighten it.'] }
-  ];
-
-  const BUILDS = [
-    { t: 'Opportunity curator', f: 'The problem: missing the events, jobs and openings that fit you.', g: 'A weekly digest of the best opportunities, ranked for you',
-      leave: ['A weekly digest of events, jobs, grants, competitions, courses and calls for speakers that match you', 'Each one ranked, with why it fits, the deadline and the link', 'Optionally, opportunities pulled from your newsletters and email'],
-      steps: ['Define what counts: interests, priorities, location, budget and deal-breakers, from your Master Doc.', 'Choose the sources: event sites, job boards, funders and newsletters.', 'Write the curator’s scoring: fit, value, effort and deadline.', 'Run it live and check every link and date.', 'Schedule it weekly, delivered to your inbox or a doc.'] },
-    { t: 'Podcast and video condenser', f: 'The problem: hours of listening, little retained.', g: 'Organised notes from every episode, ready for you and your AI',
-      leave: ['A condenser that turns any episode, lecture or tutorial into structured notes: summary, key insights, tools and frameworks, stories and action points', 'A tidy, searchable library organised by theme', 'Notes your other AI helpers can learn from, such as your tutor and your board of advisors'],
-      steps: ['Get the transcript from the platform, a transcription tool or the recording.', 'Design your note template around your own themes and goals.', 'Run it on one episode, compare it with what you remember and tune it.', 'Set up your library: folders, file names and an index.', 'Connect the library to your AI projects.'] },
-    { t: 'Board of advisors', f: 'The problem: no one to sense-check big decisions.', g: 'Your role models’ thinking, on call for any project',
-      leave: ['Three to five advisor profiles capturing how each role model thinks, decides and what they would ask you', 'A board meeting format: each advisor responds, they challenge each other, then a summary of agreement, disagreement and next step', 'A decision log'],
-      steps: ['Choose advisors with different strengths, such as a strategist, a creative and a sceptic.', 'Build each profile from their books, talks and interviews. Notes from your condenser are ideal.', 'Write the meeting format.', 'Run a real decision through it.', 'Save the board as a project you can open any time.'] },
-    { t: 'Personal tutor', f: 'The problem: wanting a skill but having no plan or time.', g: 'A personal curriculum and a tutor that matches your pace',
-      leave: ['A personal curriculum matched to your level, goals, schedule and the way you learn best', 'A tutor that teaches one lesson at a time, quizzes you and adjusts the pace', 'A simple progress tracker'],
-      steps: ['Diagnose: the tutor tests your current level and asks how you like to learn.', 'Plan: modules, milestones, practice tasks and resources.', 'Set the tutor’s rules: explain simply, quiz before moving on, revisit weak spots and role-play real situations.', 'Run the first lesson together.', 'Set the schedule and the tracker.'] },
-    { t: 'Meetings to actions', f: 'The problem: meetings that end without follow-through.', g: 'Summaries, decisions and follow-up emails minutes after each call',
-      leave: ['A flow from recording to summary, decisions, actions with owners and dates, and a follow-up email draft', 'Every set of notes filed in one searchable place', 'Actions sent to your task list or calendar'],
-      steps: ['Choose how you record and transcribe.', 'Write your notes template.', 'Set up follow-up emails drafted in your voice.', 'Send actions to your task list or calendar.', 'Test it on a real recent meeting.'] },
-    { t: 'Career kit', f: 'The problem: every application needs tailoring and preparation.', g: 'A tailored CV, cover letter and mock interviews for each role',
-      leave: ['A master CV and LinkedIn profile written from your Master Doc', 'A tailoring assistant: paste a job advert and get a tailored CV, cover letter and the questions you are likely to face', 'Mock interviews with feedback on your answers'],
-      steps: ['Build a master CV with every role, achievement and result in one place.', 'Set up tailoring: match each job’s requirements to your real evidence.', 'Write cover letters in your voice.', 'Practise interviews with feedback, using the STAR method (situation, task, action, result).', 'Optionally, connect it to your opportunity curator for job alerts.'] },
-    { t: 'Personal AI coach', f: 'The problem: busy weeks without a clear direction.', g: 'A clear plan for your goals, weekly coaching and the best sources to learn from',
-      leave: ['A clear picture of what you want: your vision, your goals for the next 12 months and this quarter’s top three priorities', 'A weekly coaching session that reviews last week, plans the next and picks the three actions that matter most', 'A short daily brief that turns your plan into action and sorts emails and tasks into do today, schedule, hand off or drop', 'Personal recommendations of books, podcasts, courses and people to learn from, matched to your goals'],
-      steps: ['Clarity session: the coach asks about your values, strengths and what you want from work and life, then drafts your vision and goals.', 'Plan: break each goal into milestones and this quarter’s top three priorities, and save them in your Master Doc.', 'Set the coaching style: how direct it should be, the questions it asks and how it holds you to account.', 'Schedule a weekly review that looks at your calendar and to-do list, and your email if you choose.', 'Build your learning list: the best books, podcasts and courses for each goal, with links you check.'],
-      note: 'A coach, not a therapist or adviser. For health, legal or money decisions, speak to a qualified professional.' }
-  ];
-
-  const RULES = {
-    founders: [
-      ['Context first', 'AI is only as good as what it knows about your business, so every build starts from your Master Doc.'],
-      ['Do 5 before 500', 'Get five great outputs, fix the instructions, then scale.'],
-      ['Show, don’t describe', 'Three real examples beat a paragraph of adjectives.'],
-      ['You press send', 'AI drafts. Anything that reaches a customer, investor or the public gets your eyes first.'],
-      ['Repeat, then automate', 'Put on autopilot only what already works by hand, and make sure it tells you when it breaks.']
-    ],
-    pros: [
-      ['Context first', 'Your Master Doc goes into every project, so the AI’s answers fit your life, not anyone’s.'],
-      ['Start small', 'One inbox folder, one podcast, one week. Expand once it works.'],
-      ['Show it what good looks like', 'One example of a great result beats a long instruction.'],
-      ['You stay in charge', 'AI drafts, sorts and suggests. You decide, send and sign.'],
-      ['Share only what’s needed', 'Connect only the accounts a build needs, and keep sensitive details about health, money and other people out unless you’re comfortable.']
-    ]
-  };
-
-  const CHEV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="acc-chev h-5 w-5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  const li = a => a.map(x => '<li>' + x + '</li>').join('');
-  function accItem(it, i, withFor) {
-    return '<details class="acc"><summary><span class="acc-n">' + (i + 1) + '</span><span class="acc-main"><span class="acc-t">' + it.t + '</span><span class="acc-g">' + it.g + '</span></span>' + CHEV + '</summary>' +
-      '<div class="acc-body"><p class="acc-for">' + it.f + '</p><p class="acc-h">You leave with</p><ul>' + li(it.leave) + '</ul><p class="acc-h">What we build</p><ol>' + li(it.steps) + '</ol>' +
-      (it.note ? '<p class="mt-4 text-xs text-muted-foreground">' + it.note + '</p>' : '') + '</div></details>';
-  }
-  $$('[data-modules]').forEach(box => { box.innerHTML = MODULES.map((m, i) => accItem(m, i)).join(''); });
-  $$('[data-builds]').forEach(box => { box.innerHTML = BUILDS.map((m, i) => accItem(m, i)).join(''); });
-  $$('[data-rules]').forEach(ol => { ol.innerHTML = RULES[ol.dataset.rules].map((r, i) => '<li class="rule"><p class="rule-n">' + (i + 1) + '</p><p class="rule-t">' + r[0] + '</p><p class="rule-d">' + r[1] + '</p></li>').join(''); });
+  // Flip cards
+  $$('.flip').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
   $$('[data-mailto-pro]').forEach(a => a.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Session enquiry (professionals)'));
 
+  // ---- Hero "cores": rotating 3D particle networks ----
+  (() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cores = $$('canvas[data-core]').map(cv => {
+      const kind = cv.dataset.core, P = [], E = [];
+      const fib = (n, cx, cy, cz, R, jit) => { for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), th = i * 2.39996, k = 1 + (Math.random() - .5) * jit; P.push([cx + Math.cos(th) * r * R * k, cy + y * R * k, cz + Math.sin(th) * r * R * k]); } };
+      if (kind === 'torus') { for (let i = 0; i < 340; i++) { const u = Math.random() * 6.283, v = Math.random() * 6.283, R = .82, r = .3; P.push([(R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)]); } }
+      else if (kind === 'cluster') { [[0, 0, 0, .4], [.78, .32, .15, .24], [-.72, .28, -.3, .26], [.18, -.72, .38, .22], [-.4, -.55, -.5, .2], [.55, -.18, -.72, .19], [-.15, .7, .55, .18]].forEach(c => fib(Math.round(c[3] * 190), c[0], c[1], c[2], c[3], .08)); }
+      else fib(260, 0, 0, 0, 1, .1);
+      const D = kind === 'cluster' ? .17 : kind === 'torus' ? .2 : .25;
+      for (let i = 0; i < P.length; i++) { let c = 0; for (let j = i + 1; j < P.length && c < 3; j++) { const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], dz = P[i][2] - P[j][2]; if (dx * dx + dy * dy + dz * dz < D * D) { E.push(i, j); c++; } } }
+      if (kind === 'cluster') { const hubs = [0]; let acc = Math.round(.4 * 190); [.24, .26, .22, .2, .19, .18].forEach(r => { hubs.push(acc); acc += Math.round(r * 190); }); for (let k = 1; k < hubs.length; k++) { E.push(hubs[0], hubs[k]); if (k > 1) E.push(hubs[k - 1], hubs[k]); } }
+      return { cv, ctx: cv.getContext('2d'), P, E, kind, W: 0, H: 0, rot: Math.random() * 6, vis: false, px: 0, py: 0, tx: 0, ty: 0, pulses: [], Q: new Float32Array(P.length * 3) };
+    });
+    if (!cores.length) return;
+    function size(c) { const r = c.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width) return; c.W = r.width; c.H = r.height; c.cv.width = r.width * d; c.cv.height = r.height * d; c.ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function draw(c, t, dt) {
+      const { ctx, W, H, P, E, Q } = c; if (!W) return;
+      c.px += (c.tx - c.px) * .05; c.py += (c.ty - c.py) * .05;
+      c.rot += dt * .00022;
+      const ry = c.rot + c.px * .6, rx = .38 + c.py * .4 + (c.kind === 'torus' ? .35 : 0);
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), S = Math.min(W, H) * (c.kind === 'cluster' ? .4 : .37), cam = 3.2;
+      ctx.clearRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, S * 1.35); g.addColorStop(0, 'rgba(42,116,200,.28)'); g.addColorStop(.6, 'rgba(109,79,216,.08)'); g.addColorStop(1, 'rgba(12,18,48,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < P.length; i++) { const [x, y, z] = P[i]; const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx, f = cam / (cam - z2); Q[i * 3] = W / 2 + x1 * S * f; Q[i * 3 + 1] = H / 2 + y1 * S * f; Q[i * 3 + 2] = (z2 + 1.1) / 2.2; }
+      ctx.lineWidth = 1;
+      for (let k = 0; k < E.length; k += 2) { const a = E[k] * 3, b = E[k + 1] * 3, dp = (Q[a + 2] + Q[b + 2]) / 2; ctx.strokeStyle = 'rgba(120,175,255,' + (.05 + .32 * dp * dp).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(Q[a], Q[a + 1]); ctx.lineTo(Q[b], Q[b + 1]); ctx.stroke(); }
+      for (let i = 0; i < P.length; i++) { const dp = Q[i * 3 + 2], m = (P[i][1] + 1) / 2; const r = Math.round(90 + 65 * m), gg = Math.round(166 - 30 * m), bb = Math.round(236 + 9 * m); ctx.fillStyle = 'rgba(' + r + ',' + gg + ',' + bb + ',' + (.25 + .75 * dp).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(Q[i * 3], Q[i * 3 + 1], .6 + 1.9 * dp, 0, 6.283); ctx.fill(); }
+      if (!still && c.pulses.length < 10 && Math.random() < .12) { const k = (Math.random() * E.length / 2 | 0) * 2; c.pulses.push({ a: E[k], b: E[k + 1], k: 0, s: .012 + Math.random() * .015 }); }
+      c.pulses = c.pulses.filter(p => { p.k += p.s * dt / 16; if (p.k >= 1) return false; const a = p.a * 3, b = p.b * 3, x = Q[a] + (Q[b] - Q[a]) * p.k, y = Q[a + 1] + (Q[b + 1] - Q[a + 1]) * p.k; const gr = ctx.createRadialGradient(x, y, 0, x, y, 7); gr.addColorStop(0, 'rgba(225,240,255,.95)'); gr.addColorStop(1, 'rgba(90,166,236,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill(); return true; });
+    }
+    let last = 0, raf = 0;
+    function loop(t) { const dt = Math.min(50, t - (last || t)); last = t; let any = false; for (const c of cores) if (c.vis) { draw(c, t, dt); any = true; } raf = any && !still ? requestAnimationFrame(loop) : 0; }
+    function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+    const io = new IntersectionObserver(es => es.forEach(e => { const c = cores.find(x => x.cv === e.target); c.vis = e.isIntersecting; if (c.vis) { size(c); if (still) draw(c, 0, 16); else kick(); } }), { threshold: 0 });
+    cores.forEach(c => {
+      io.observe(c.cv);
+      const host = c.cv.parentElement;
+      host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); c.tx = (e.clientX - r.left) / r.width - .5; c.ty = (e.clientY - r.top) / r.height - .5; });
+      host.addEventListener('pointerleave', () => { c.tx = 0; c.ty = 0; });
+    });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => cores.forEach(c => { if (c.vis) { size(c); if (still) draw(c, 0, 16); } }), 150); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (cores.some(c => c.vis)) kick(); });
+  })();
 
   // ---- Welcome background: agent network animation ----
   const NET = (() => {
