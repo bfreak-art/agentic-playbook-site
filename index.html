@@ -308,6 +308,12 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
 .dp-tag rect{fill:rgba(16,24,66,.92);stroke:rgba(124,196,255,.55);stroke-width:1}
 .dp-tag text{fill:#EEF2FF;font:500 12px Jost,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.dp-scan,.dp-n,.dp-link{animation:none}}
+
+/* mind visual */
+.mind{position:relative;width:100%;aspect-ratio:4/3}
+.mind canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mind-tag{position:absolute;transform:translate(-50%,-50%);padding:.3rem .7rem;border-radius:999px;background:rgba(14,22,64,.85);border:1px solid rgba(124,196,255,.45);color:#EEF2FF;font-size:.72rem;font-weight:500;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 18px -6px rgba(90,166,236,.7)}
+@media(min-width:900px){.mind-tag{font-size:.82rem;padding:.4rem .85rem}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -701,11 +707,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
         <h2 class="sh-h">Your digital profile.</h2>
         <p class="sh-sub">Every new chat with AI starts from zero. Your Master Doc gives agents everything they need to know about you, and every build uses it.</p>
       </div>
-      <div class="dp-art"><svg class="dp-svg" viewBox="0 0 400 300" role="img" aria-label="An abstract portrait linked to goals, values, interests, skills, projects and voice">
-<defs><clipPath id="dpclip"><path d="M200 40C236 40 254 70 253 104C252 134 240 156 224 168L226 186C270 196 308 214 320 260L322 300H78L80 260C92 214 130 196 174 186L176 168C160 156 148 134 147 104C146 70 164 40 200 40Z"/></clipPath><radialGradient id="dpglow" cx="50%" cy="38%" r="45%"><stop offset="0" stop-color="#2A74C8" stop-opacity=".55"/><stop offset="1" stop-color="#2A74C8" stop-opacity="0"/></radialGradient><linearGradient id="dpscan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></linearGradient></defs>
-<ellipse cx="200" cy="130" rx="170" ry="130" fill="url(#dpglow)"/>
-<g clip-path="url(#dpclip)"><path d="M200 40C236 40 254 70 253 104C252 134 240 156 224 168L226 186C270 196 308 214 320 260L322 300H78L80 260C92 214 130 196 174 186L176 168C160 156 148 134 147 104C146 70 164 40 200 40Z" class="dp-fill"/><g class="dp-lines"><line x1="60" y1="44" x2="340" y2="44"/><line x1="60" y1="53" x2="340" y2="53"/><line x1="60" y1="62" x2="340" y2="62"/><line x1="60" y1="71" x2="340" y2="71"/><line x1="60" y1="80" x2="340" y2="80"/><line x1="60" y1="89" x2="340" y2="89"/><line x1="60" y1="98" x2="340" y2="98"/><line x1="60" y1="107" x2="340" y2="107"/><line x1="60" y1="116" x2="340" y2="116"/><line x1="60" y1="125" x2="340" y2="125"/><line x1="60" y1="134" x2="340" y2="134"/><line x1="60" y1="143" x2="340" y2="143"/><line x1="60" y1="152" x2="340" y2="152"/><line x1="60" y1="161" x2="340" y2="161"/><line x1="60" y1="170" x2="340" y2="170"/><line x1="60" y1="179" x2="340" y2="179"/><line x1="60" y1="188" x2="340" y2="188"/><line x1="60" y1="197" x2="340" y2="197"/><line x1="60" y1="206" x2="340" y2="206"/><line x1="60" y1="215" x2="340" y2="215"/><line x1="60" y1="224" x2="340" y2="224"/><line x1="60" y1="233" x2="340" y2="233"/><line x1="60" y1="242" x2="340" y2="242"/><line x1="60" y1="251" x2="340" y2="251"/><line x1="60" y1="260" x2="340" y2="260"/><line x1="60" y1="269" x2="340" y2="269"/><line x1="60" y1="278" x2="340" y2="278"/><line x1="60" y1="287" x2="340" y2="287"/><line x1="60" y1="296" x2="340" y2="296"/></g><rect x="60" y="0" width="280" height="46" fill="url(#dpscan)" class="dp-scan"/></g>
-<path d="M200 40C236 40 254 70 253 104C252 134 240 156 224 168L226 186C270 196 308 214 320 260L322 300H78L80 260C92 214 130 196 174 186L176 168C160 156 148 134 147 104C146 70 164 40 200 40Z" class="dp-edge"/><path d="M184 78L214 70L200 98L184 78M200 98L176 112L198 132L226 110L200 98M198 132L212 150" class="dp-net"/><circle cx="184" cy="78" r="2.2" class="dp-n" style="animation-delay:0.0s"/><circle cx="214" cy="70" r="2.2" class="dp-n" style="animation-delay:0.4s"/><circle cx="200" cy="98" r="2.2" class="dp-n" style="animation-delay:0.8s"/><circle cx="176" cy="112" r="2.2" class="dp-n" style="animation-delay:1.2s"/><circle cx="226" cy="110" r="2.2" class="dp-n" style="animation-delay:1.6s"/><circle cx="198" cy="132" r="2.2" class="dp-n" style="animation-delay:2.0s"/><circle cx="212" cy="150" r="2.2" class="dp-n" style="animation-delay:2.4s"/><path d="M92 53C124 53 124 88 155 88" class="dp-link"/><circle cx="155" cy="88" r="3" class="dp-node"/><g class="dp-tag"><rect x="14" y="40" width="78" height="26" rx="13"/><text x="53" y="57" text-anchor="middle">Goals</text></g><path d="M92 133C121 133 121 128 150 128" class="dp-link"/><circle cx="150" cy="128" r="3" class="dp-node"/><g class="dp-tag"><rect x="14" y="120" width="78" height="26" rx="13"/><text x="53" y="137" text-anchor="middle">Values</text></g><path d="M92 213C105 213 105 240 118 240" class="dp-link"/><circle cx="118" cy="240" r="3" class="dp-node"/><g class="dp-tag"><rect x="14" y="200" width="78" height="26" rx="13"/><text x="53" y="217" text-anchor="middle">Interests</text></g><path d="M308 53C276 53 276 88 245 88" class="dp-link"/><circle cx="245" cy="88" r="3" class="dp-node"/><g class="dp-tag"><rect x="308" y="40" width="78" height="26" rx="13"/><text x="347" y="57" text-anchor="middle">Skills</text></g><path d="M308 133C279 133 279 128 250 128" class="dp-link"/><circle cx="250" cy="128" r="3" class="dp-node"/><g class="dp-tag"><rect x="308" y="120" width="78" height="26" rx="13"/><text x="347" y="137" text-anchor="middle">Projects</text></g><path d="M308 213C295 213 295 240 282 240" class="dp-link"/><circle cx="282" cy="240" r="3" class="dp-node"/><g class="dp-tag"><rect x="308" y="200" width="78" height="26" rx="13"/><text x="347" y="217" text-anchor="middle">Voice</text></g></svg></div>
+      <div class="dp-art"><div class="mind" data-mind role="img" aria-label="An abstract head with a glowing neural network, fed by goals, values, interests, skills, projects and voice"><canvas aria-hidden="true"></canvas><span class="mind-tag" data-x="58" data-y="58" data-to="178,84">Goals</span><span class="mind-tag" data-x="46" data-y="138" data-to="160,118">Values</span><span class="mind-tag" data-x="62" data-y="222" data-to="158,152">Interests</span><span class="mind-tag" data-x="348" data-y="34" data-to="246,74">Skills</span><span class="mind-tag" data-x="360" data-y="100" data-to="270,112">Projects</span><span class="mind-tag" data-x="352" data-y="272" data-to="318,220">Voice</span></div></div>
       <div class="chips dp-chips"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1–2 pages about you</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Read by every AI chat</span><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10-minute monthly update</span></div>
     </div>
   </section>
@@ -992,6 +994,51 @@ const CONFIG = {
     });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => cores.forEach(c => { if (c.vis) { size(c); if (still) draw(c, 0, 16); } }), 150); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (cores.some(c => c.vis)) kick(); });
+  })();
+
+
+  // ---- Digital profile: particle head with a neural "mind" ----
+  (() => {
+    const box = $('[data-mind]'); if (!box) return;
+    const cv = $('canvas', box), ctx = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HEAD = 'M140 300L146 252C122 232 110 194 112 152C114 92 160 46 214 46C268 46 300 82 305 126C307 140 305 149 309 157C314 168 323 181 331 191C335 197 331 202 323 203C319 206 320 210 322 214C326 220 323 224 318 226C322 232 320 238 314 240C312 252 300 259 286 259C276 259 268 256 262 263L258 300Z';
+    const head = new Path2D(HEAD);
+    const tctx = document.createElement('canvas').getContext('2d');
+    const inBrain = (x, y) => ((x - 212) / 74) ** 2 + ((y - 106) / 47) ** 2 < 1 || ((x - 162) / 24) ** 2 + ((y - 150) / 15) ** 2 < 1;
+    const dots = [], brain = [], edge = [];
+    for (let i = 0; i < 4000 && dots.length < 380; i++) { const x = 100 + Math.random() * 240, y = 40 + Math.random() * 262; if (tctx.isPointInPath(head, x, y) && !inBrain(x, y)) dots.push([x, y, Math.random()]); }
+    for (let i = 0; i < 3000 && brain.length < 120; i++) { const x = 130 + Math.random() * 160, y = 55 + Math.random() * 115; if (inBrain(x, y)) brain.push([x, y, Math.random() * 6.28]); }
+    const sp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); sp.setAttribute('d', HEAD);
+    try { const L = sp.getTotalLength(); for (let i = 0; i < 170; i++) { const q = sp.getPointAtLength(L * i / 170); if (q.y < 298) edge.push([q.x, q.y]); } } catch (e) {}
+    const E = [];
+    for (let i = 0; i < brain.length; i++) { const nb = brain.map((b, j) => [j, (b[0] - brain[i][0]) ** 2 + (b[1] - brain[i][1]) ** 2]).filter(v => v[0] !== i && v[1] < 1300).sort((a, b) => a[1] - b[1]).slice(0, 3); nb.forEach(v => { if (v[0] > i) E.push(i, v[0]); }); }
+    const tags = $$('.mind-tag', box).map(t => { const x = +t.dataset.x, y = +t.dataset.y, to = t.dataset.to.split(',').map(Number); t.style.left = x / 4 + '%'; t.style.top = y / 3 + '%'; return { el: t, x, y, to }; });
+    let W = 0, k = 1, pulses = [], raf = 0, last = 0, vis = false;
+    function size() { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width) return; W = r.width; k = W / 400; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d * k, 0, 0, d * k, 0, 0); }
+    function anchor(t) { const r = t.el.getBoundingClientRect(), b = box.getBoundingClientRect(); const hw = r.width / 2 / k; return [t.x + (t.to[0] > t.x ? hw : -hw), t.y]; }
+    function frame(t) {
+      const dt = Math.min(50, t - (last || t)); last = t;
+      ctx.clearRect(0, 0, 400, 300);
+      const g = ctx.createRadialGradient(212, 106, 0, 212, 106, 120); g.addColorStop(0, 'rgba(90,166,236,.35)'); g.addColorStop(.5, 'rgba(155,123,255,.12)'); g.addColorStop(1, 'rgba(12,18,48,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 300);
+      ctx.save(); ctx.fillStyle = 'rgba(30,48,120,.35)'; ctx.fill(head); ctx.restore();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(124,196,255,.35)'; ctx.stroke(head);
+      for (const d of dots) { ctx.fillStyle = 'rgba(140,180,255,' + (.18 + .3 * d[2]).toFixed(2) + ')'; ctx.fillRect(d[0], d[1], 1.1, 1.1); }
+      for (const e of edge) { ctx.fillStyle = 'rgba(170,210,255,.8)'; ctx.beginPath(); ctx.arc(e[0], e[1], .9, 0, 6.283); ctx.fill(); }
+      // links from tags
+      ctx.setLineDash([3, 4]); ctx.lineDashOffset = -(t / 60) % 14; ctx.lineWidth = 1;
+      for (const tg of tags) { const [ax, ay] = anchor(tg), [bx, by] = tg.to, mx = (ax + bx) / 2; tg.a = [ax, ay]; ctx.strokeStyle = 'rgba(124,196,255,.55)'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo(mx, ay, mx, by, bx, by); ctx.stroke(); }
+      ctx.setLineDash([]);
+      for (let i = 0; i < E.length; i += 2) { const a = brain[E[i]], b = brain[E[i + 1]]; ctx.strokeStyle = 'rgba(150,200,255,.28)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      for (const b of brain) { const f = .55 + .45 * Math.sin(t / 700 + b[2]); const m = (b[0] - 140) / 150; ctx.fillStyle = 'rgba(' + Math.round(150 + 60 * m) + ',' + Math.round(205 - 40 * m) + ',255,' + (.45 + .55 * f).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(b[0], b[1], 1.2 + 1.1 * f, 0, 6.283); ctx.fill(); }
+      for (const tg of tags) { ctx.fillStyle = '#7cc4ff'; ctx.beginPath(); ctx.arc(tg.to[0], tg.to[1], 2.6, 0, 6.283); ctx.fill(); }
+      if (!still && pulses.length < 14 && Math.random() < .14) { if (Math.random() < .35) { const tg = tags[Math.random() * tags.length | 0]; pulses.push({ tag: tg, k: 0, s: .012 }); } else { const i = (Math.random() * E.length / 2 | 0) * 2; pulses.push({ a: brain[E[i]], b: brain[E[i + 1]], k: 0, s: .03 + Math.random() * .03 }); } }
+      pulses = pulses.filter(p => { p.k += p.s * dt / 16; if (p.k >= 1) return false; let x, y; if (p.tag) { const [ax, ay] = p.tag.a, [bx, by] = p.tag.to, mx = (ax + bx) / 2, u = p.k, v = 1 - u; x = v * v * v * ax + 3 * v * v * u * mx + 3 * v * u * u * mx + u * u * u * bx; y = v * v * v * ay + 3 * v * v * u * ay + 3 * v * u * u * by + u * u * u * by; } else { x = p.a[0] + (p.b[0] - p.a[0]) * p.k; y = p.a[1] + (p.b[1] - p.a[1]) * p.k; } const gr = ctx.createRadialGradient(x, y, 0, x, y, 6); gr.addColorStop(0, 'rgba(235,245,255,.95)'); gr.addColorStop(1, 'rgba(124,196,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.283); ctx.fill(); return true; });
+      if (vis && !still) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) { size(); last = 0; raf = requestAnimationFrame(frame); } })).observe(box);
+    addEventListener('resize', () => { if (vis) { size(); if (still) frame(0); } });
   })();
 
   // ---- Welcome background: agent network animation ----
