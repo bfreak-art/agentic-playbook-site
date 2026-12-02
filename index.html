@@ -115,6 +115,12 @@ body.is-welcome .li-corner{top:auto;bottom:1.1rem;position:fixed}
 header img{flex-shrink:0}
 @media(max-width:374px){.navlink{padding-left:.45rem;padding-right:.45rem;font-size:.75rem}}
 @media(max-width:339px){.navlink{padding-left:.3rem;padding-right:.3rem;font-size:.7rem}header>div{padding-left:.5rem}}
+
+/* welcome: no header bar, top block higher, question stays */
+body.is-welcome>header{display:none}
+.w-screen{padding-top:1.25rem}
+.w-q{margin-top:calc(clamp(1.1rem,4.2vh,2.6rem) + clamp(2rem,6vh,4rem))}
+@media(max-height:680px){.w-screen{padding-top:.75rem}.w-q{margin-top:calc(1.1rem + 2rem)}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
