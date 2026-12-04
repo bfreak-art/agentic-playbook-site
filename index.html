@@ -571,7 +571,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
             <div data-bstep="1" class="space-y-5" hidden>
               <div><label for="fb-useful" class="mb-2 block text-sm font-medium">What was the most useful part?</label><textarea id="fb-useful" rows="3" class="field resize-y" placeholder="The moment it clicked, a tool, a habit…" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
               <div><label for="fb-results" class="mb-2 block text-sm font-medium">What results did you get?</label><textarea id="fb-results" rows="3" class="field resize-y" placeholder="Something sent, live or running, or hours saved" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="fb-improve" class="mb-2 block text-sm font-medium">What could be improved?</label><textarea id="fb-improve" rows="3" class="field resize-y" placeholder="Be blunt, it helps" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
+              <div><label for="fb-improve" class="mb-2 block text-sm font-medium">What could be improved about my help?</label><textarea id="fb-improve" rows="3" class="field resize-y" placeholder="Be blunt, it helps" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
             </div>
             <div data-bstep="2" class="space-y-6" hidden>
               <div><label for="fb-testimonial" class="mb-2 block text-sm font-medium">Your testimonial, in a sentence or two <span class="text-muted-foreground">(optional)</span></label><textarea id="fb-testimonial" rows="3" class="field resize-y" maxlength="1000"></textarea></div>
@@ -1023,12 +1023,15 @@ const CONFIG = {
       }
     },
     professionals: {
-      action: "",
-      entries: { name: "", email: "", role: "", week: "", build: "", ai_level: "", meet: "" }
+      action: "https://docs.google.com/forms/d/e/1FAIpQLSfpS0eX8lvvAsOuFPGD18u1_gE1oFgV6aKokVWqBp1vK1Ui4A/formResponse",
+      // role: leave "" until the Google Form has a "Your role" question; until then the role is added to the name
+      entries: { name: "entry.965330676", email: "entry.427903399", role: "", week: "entry.1564317107", build: "entry.37741843", ai_level: "entry.72722875", meet: "entry.1055000553" }
     },
     feedback: {
-      action: "",
-      entries: { name: "", email: "", session: "", rating: "", useful: "", results: "", improve: "", testimonial: "", share: "", shown_as: "" }
+      action: "https://docs.google.com/forms/d/e/1FAIpQLSeGiDNPJQITXHt_YAsMkBzK3SqHI9D4lsAG1-g8B9ed_TlauA/formResponse",
+      entries: { name: "entry.1003390290", email: "entry.2003035756", session: "entry.1964934602", rating: "entry.600546924", useful: "entry.431442274", results: "entry.883510583", improve: "entry.522875492", testimonial: "entry.439843222", share: "entry.1609243389", shown_as: "entry.1970242864" },
+      // answers not in this list go to the question's "Other" box
+      options: { session: ["Founder 1:1 session", "Professional 1:1 session", "Accelerator workshop"] }
     },
     workshops: {
       action: "https://docs.google.com/forms/d/e/1FAIpQLSduqVSaG9J9GNEjpxm4EDADnPVoFSsV6iR3yxFXxf71Nt-oJw/formResponse",
@@ -1273,7 +1276,7 @@ const CONFIG = {
     const g = CONFIG.googleForms[kind];
     if (!g.action) throw new Error('not-connected');
     const body = new URLSearchParams();
-    for (const [k, v] of Object.entries(data)) { const id = g.entries[k]; if (id && v) body.append(id, v); }
+    for (const [k, v] of Object.entries(data)) { const id = g.entries[k]; if (!id || !v) continue; const o = g.options && g.options[k]; if (o && !o.includes(v)) { body.append(id, '__other_option__'); body.append(id + '.other_option_response', v); } else body.append(id, v); }
     await fetch(g.action, { method: 'POST', mode: 'no-cors', body });
   }
   function failMsg(form, err) {
@@ -1363,6 +1366,7 @@ const CONFIG = {
       $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false;
       return;
     }
+    if (!CONFIG.googleForms.professionals.entries.role) data.name = data.name + ' — ' + data.role;
     pNext.disabled = true; pNext.textContent = 'Sending…';
     try { await send('professionals', data); $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false; }
     catch (e) { failMsg(pf, e); pNext.disabled = false; pShow(2); }
