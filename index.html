@@ -650,7 +650,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
             </div>
 
             <div data-fstep="2" class="space-y-5" hidden>
-              <div><label for="f-pay" class="mb-2 block text-sm font-medium">What would you be happy to pay for a session like this?</label><input id="f-pay" name="pay" class="field" placeholder="e.g. £100, or “depends on…”" maxlength="500"><span class="mt-1.5 block text-xs text-muted-foreground">Optional. Your session is free — this just helps me set fair prices later.</span></div>
+              <div><p class="mb-3 text-sm font-medium" id="f-meet-label">How would you like to meet?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="f-meet-label" data-opts="f-meet"><button type="button" class="opt" aria-pressed="false" data-val="Online">Online</button><button type="button" class="opt" aria-pressed="false" data-val="In person in London">In person in London</button><button type="button" class="opt" aria-pressed="false" data-val="Either">Either</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="f-meet"></span></div>
               <label class="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" id="f-waitlist" class="h-4 w-4 accent-[var(--primary)]">Add me to the waitlist for future in-person workshops</label>
               <div>
                 <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="f-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
@@ -705,7 +705,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
         <p class="eyebrow">For professionals</p>
         <h1 class="vh-h">Build AI assistants <span class="text-primary">that give you hours back.</span></h1>
         <p class="vh-sub">1:1 build sessions in your own accounts. No code, no tool tours.</p>
-        <div class="vh-cta"><a href="#" data-mailto-pro class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Ask about a session</a><span class="vh-note">90 minutes · online or in London</span></div>
+        <div class="vh-cta"><a href="#enquire" class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Ask about a session</a><span class="vh-note">90 minutes · online or in London</span></div>
       </div>
       <div class="vh-art"><canvas class="core" data-core="torus" aria-hidden="true"></canvas><span class="chip-f" style="--x:2%;--y:12%;--d:0s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7a2 2 0 0 0 1.5 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.8l.9 5.2a.5.5 0 0 1-.8.5l-4.6-2.4a2 2 0 0 0-1.9 0l-4.6 2.4a.5.5 0 0 1-.8-.5l.9-5.2a2 2 0 0 0-.6-1.8L2 9.8a.5.5 0 0 1 .3-.9l5.2-.8A2 2 0 0 0 9 7z"/></svg></span>Weekly digest ready</span><span class="chip-f" style="--x:48%;--y:44%;--d:1.6s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>Notes → actions</span><span class="chip-f" style="--x:6%;--y:80%;--d:3.1s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Top 3 priorities set</span></div>
     </div>
@@ -744,7 +744,45 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
   </section>
 
   <section class="vs ">
-    <div class="cta-band reveal"><div><p class="eyebrow">Book a session</p><h2 class="sh-h">Tell me what would help most.</h2><p class="sh-sub">I reply within 24 hours. Price on request.</p></div><div class="cta-btns"><a href="#" data-mailto-pro class="btn-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email me</a><a href="#" data-linkedin target="_blank" rel="noopener" class="btn-outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div></div>
+    <div id="enquire" class="window reveal scroll-mt-24 p-7 md:p-9" style="max-width:48rem;margin:0 auto">
+      <div data-form-wrap="professionals">
+        <p class="eyebrow">Book a session</p>
+        <h2 class="sh-h">Tell me what would help most.</h2>
+        <p class="sh-sub">I reply within 24 hours. Price on request.</p>
+        <div class="mt-6 grid grid-cols-3 gap-3" aria-hidden="true"><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="0" class="h-full rounded-full bg-primary transition-all duration-500" style="width:100%"></div></div><p class="mt-2 text-xs text-muted-foreground">1. About you</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="1" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">2. Your week</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="2" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">3. Last bits</p></div></div>
+        <form id="pro-form" class="mt-8" novalidate>
+          <div data-pstep="0" class="space-y-5">
+            <div class="grid gap-5 md:grid-cols-2">
+              <div><label for="p-name" class="mb-2 block text-sm font-medium">Your name</label><input id="p-name" class="field" autocomplete="name" maxlength="120"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
+              <div><label for="p-email" class="mb-2 block text-sm font-medium">Email</label><input id="p-email" type="email" class="field" autocomplete="email" maxlength="255"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
+            </div>
+            <div><label for="p-role" class="mb-2 block text-sm font-medium">Your role, in one line</label><input id="p-role" class="field" placeholder="e.g. Marketing manager at a charity" maxlength="300"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
+          </div>
+          <div data-pstep="1" class="space-y-6" hidden>
+            <div><label for="p-week" class="mb-2 block text-sm font-medium">What would make the biggest difference to your week?</label><textarea id="p-week" rows="3" class="field resize-y" placeholder="Describe it in your own words" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
+            <div><p class="mb-3 text-sm font-medium" id="p-build-label">Which build interests you most?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="p-build-label" data-opts="p-build"><button type="button" class="opt" aria-pressed="false" data-val="Opportunity curator">Opportunity curator</button><button type="button" class="opt" aria-pressed="false" data-val="Podcast and video condenser">Podcast and video condenser</button><button type="button" class="opt" aria-pressed="false" data-val="Board of advisors">Board of advisors</button><button type="button" class="opt" aria-pressed="false" data-val="Personal tutor">Personal tutor</button><button type="button" class="opt" aria-pressed="false" data-val="Meetings to actions">Meetings to actions</button><button type="button" class="opt" aria-pressed="false" data-val="Career kit">Career kit</button><button type="button" class="opt" aria-pressed="false" data-val="Personal AI coach">Personal AI coach</button><button type="button" class="opt" aria-pressed="false" data-val="Not sure yet">Not sure yet</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-build"></span></div>
+          </div>
+          <div data-pstep="2" class="space-y-6" hidden>
+            <div><p class="mb-3 text-sm font-medium" id="p-ai-label">How do you use AI today?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="p-ai-label" data-opts="p-ai"><button type="button" class="opt" aria-pressed="false" data-val="Not yet">Not yet</button><button type="button" class="opt" aria-pressed="false" data-val="Now and then, in chat">Now and then, in chat</button><button type="button" class="opt" aria-pressed="false" data-val="Most days">Most days</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-ai"></span></div>
+            <div><p class="mb-3 text-sm font-medium" id="p-meet-label">How would you like to meet?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="p-meet-label" data-opts="p-meet"><button type="button" class="opt" aria-pressed="false" data-val="Online">Online</button><button type="button" class="opt" aria-pressed="false" data-val="In person in London">In person in London</button><button type="button" class="opt" aria-pressed="false" data-val="Either">Either</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-meet"></span></div>
+            <div>
+              <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="p-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
+              <span class="err mt-1.5 hidden text-xs text-destructive"></span>
+            </div>
+          </div>
+          <p class="form-error mt-4 hidden text-sm text-destructive"></p>
+          <div class="mt-8 flex items-center justify-between gap-3">
+            <button type="button" class="btn-outline invisible" data-pback>Back</button>
+            <button type="button" class="btn-hero" data-pnext>Next</button>
+          </div>
+        </form>
+        <p class="mt-6 text-xs text-muted-foreground">Prefer to write? <a href="#" data-mailto-pro class="underline hover:text-primary">Email me</a> or <a href="#" data-linkedin target="_blank" rel="noopener" class="underline hover:text-primary">message me on LinkedIn</a>.</p>
+      </div>
+      <div data-done="professionals" class="py-10 text-center" hidden>
+        <h3 class="text-3xl">Thanks, it’s on its way</h3>
+        <p class="mx-auto mt-3 max-w-md text-muted-foreground">I read every message myself and will reply within 24 hours.</p>
+      </div>
+    </div>
   </section>
 
   <section class="vs ">
@@ -912,10 +950,14 @@ const CONFIG = {
         startup: "entry.1878534588",
         task: "entry.806269231",
         experience: "entry.939944519",
-        pay: "",
+        meet: "entry.1756351118",
         waitlist: "entry.481692174",
         consent: ""
       }
+    },
+    professionals: {
+      action: "",
+      entries: { name: "", email: "", role: "", week: "", build: "", ai_use: "", meet: "" }
     },
     workshops: {
       action: "https://docs.google.com/forms/d/e/1FAIpQLSduqVSaG9J9GNEjpxm4EDADnPVoFSsV6iR3yxFXxf71Nt-oJw/formResponse",
@@ -1074,7 +1116,7 @@ const CONFIG = {
 
   // Views (hash, or /founders path on your own domain)
   const views = ['welcome', 'founders', 'professionals', 'accelerators', 'about'];
-  const owner = { apply: 'founders', request: 'accelerators', home: 'welcome', research: 'about', choose: 'welcome' };
+  const owner = { apply: 'founders', request: 'accelerators', enquire: 'professionals', home: 'welcome', research: 'about', choose: 'welcome' };
   let current = null;
   function route() {
     const h = location.hash.replace('#', '');
@@ -1171,6 +1213,11 @@ const CONFIG = {
     p.classList.remove('hidden');
   }
 
+  // Option buttons (single choice) used by the forms
+  const OPT = {};
+  $$('[data-opts]').forEach(g => $$('.opt', g).forEach(o => o.addEventListener('click', () => { OPT[g.dataset.opts] = o.dataset.val; $$('.opt', g).forEach(x => x.setAttribute('aria-pressed', x === o)); const e = $('[data-err-opt="' + g.dataset.opts + '"]'); if (e) e.classList.add('hidden'); })));
+  function needOpt(k) { const ok = !!OPT[k], e = $('[data-err-opt="' + k + '"]'); if (e) { e.textContent = ok ? '' : 'Pick one'; e.classList.toggle('hidden', ok); e.classList.toggle('block', !ok); } return ok; }
+
   // Founder form (3 steps)
   const ff = $('#founder-form'); let step = 0; let exp = '';
   const backB = $('[data-back]', ff), nextB = $('[data-next]', ff);
@@ -1196,7 +1243,8 @@ const CONFIG = {
       const e = $('[data-err-exp]'); const b = !!exp; e.textContent = b ? '' : 'Pick one'; e.classList.toggle('hidden', b); e.classList.toggle('block', !b);
       return a && b;
     }
-    return setErr($('#f-consent'), $('#f-consent').checked ? '' : 'Please tick to continue');
+    const m = needOpt('f-meet');
+    return setErr($('#f-consent'), $('#f-consent').checked ? '' : 'Please tick to continue') && m;
   }
   backB.addEventListener('click', () => showStep(Math.max(0, step - 1)));
   nextB.addEventListener('click', async () => {
@@ -1207,13 +1255,48 @@ const CONFIG = {
     try {
       await send('founders', {
         name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), startup: $('#f-startup').value.trim(),
-        task: $('#f-task').value.trim(), experience: exp, pay: $('#f-pay').value.trim(),
+        task: $('#f-task').value.trim(), experience: exp, meet: OPT['f-meet'] || '',
         waitlist: $('#f-waitlist').checked ? WAITLIST : '', consent: CONSENT
       });
       $('[data-form-wrap="founders"]').hidden = true; $('[data-done="founders"]').hidden = false;
     } catch (e) { failMsg(ff, e); nextB.disabled = false; showStep(2); }
   });
   showStep(0);
+
+
+  // Professionals form (3 steps)
+  const pf = $('#pro-form'); let pstep = 0;
+  const pBack = $('[data-pback]', pf), pNext = $('[data-pnext]', pf);
+  function pShow(i) {
+    pstep = i;
+    $$('[data-pstep]', pf).forEach(s => s.hidden = +s.dataset.pstep !== i);
+    $$('[data-pbar]').forEach(b => b.style.width = (+b.dataset.pbar <= i ? 100 : 0) + '%');
+    pBack.classList.toggle('invisible', i === 0);
+    pNext.innerHTML = i < 2 ? 'Next ' + ARROW : 'Send';
+  }
+  function pValid(i) {
+    if (i === 0) return [setErr($('#p-name'), $('#p-name').value.trim() ? '' : 'Please add your name'), setErr($('#p-email'), isEmail($('#p-email').value.trim()) ? '' : 'Please enter a valid email'), setErr($('#p-role'), $('#p-role').value.trim() ? '' : 'One line is plenty')].every(Boolean);
+    if (i === 1) return [setErr($('#p-week'), $('#p-week').value.trim().length >= 3 ? '' : 'A sentence is enough'), needOpt('p-build')].every(Boolean);
+    return [needOpt('p-ai'), needOpt('p-meet'), setErr($('#p-consent'), $('#p-consent').checked ? '' : 'Please tick to continue')].every(Boolean);
+  }
+  pBack.addEventListener('click', () => pShow(Math.max(0, pstep - 1)));
+  pNext.addEventListener('click', async () => {
+    if (!pValid(pstep)) return;
+    if (pstep < 2) return pShow(pstep + 1);
+    const data = { name: $('#p-name').value.trim(), email: $('#p-email').value.trim(), role: $('#p-role').value.trim(), week: $('#p-week').value.trim(), build: OPT['p-build'], ai_use: OPT['p-ai'], meet: OPT['p-meet'], consent: CONSENT };
+    $('.form-error', pf).classList.add('hidden');
+    if (!CONFIG.googleForms.professionals.action) {
+      // Not connected to a Google Form yet: open a pre-filled email instead
+      const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Role: ' + data.role, 'Biggest difference to my week: ' + data.week, 'Build: ' + data.build, 'AI today: ' + data.ai_use, 'Meet: ' + data.meet].join('\n');
+      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Session enquiry (professionals)') + '&body=' + encodeURIComponent(body);
+      $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false;
+      return;
+    }
+    pNext.disabled = true; pNext.textContent = 'Sending…';
+    try { await send('professionals', data); $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false; }
+    catch (e) { failMsg(pf, e); pNext.disabled = false; pShow(2); }
+  });
+  pShow(0);
 
   // Workshop form
   const wf = $('#workshop-form');
