@@ -337,6 +337,11 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
 @media(max-width:430px){.navlink{padding-left:.45rem;padding-right:.45rem;font-size:.74rem}header nav{gap:0}}
 @media(max-width:374px){.navlink{padding-left:.3rem;padding-right:.3rem;font-size:.68rem}header>div{gap:.4rem;padding-left:.4rem;padding-right:.4rem}}
 .fb-side .slot{padding:1.25rem 1.5rem}
+
+/* 5-item nav: menu sits next to the logo on phones */
+@media(max-width:639px){header>div{justify-content:flex-start;gap:.35rem;padding-left:.45rem;padding-right:.3rem}header nav{gap:0;flex:1;justify-content:space-between;min-width:0}.navlink{padding-left:.26rem!important;padding-right:.26rem!important;font-size:.665rem!important;white-space:nowrap}header a img{width:1.75rem;height:1.75rem}}
+@media(max-width:384px){.navlink{padding-left:.2rem!important;padding-right:.2rem!important;font-size:.62rem!important}header>div{gap:.2rem}}
+@media(max-width:339px){.navlink{padding-left:.12rem!important;padding-right:.12rem!important;font-size:.56rem!important}header{padding-left:.5rem;padding-right:.5rem}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -355,6 +360,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
       <a href="#founders" data-nav="founders" class="navlink rounded-full px-3.5 py-2 text-muted-foreground transition-colors hover:text-foreground sm:px-4">Founders</a>
       <a href="#professionals" data-nav="professionals" class="navlink rounded-full px-3.5 py-2 text-muted-foreground transition-colors hover:text-foreground sm:px-4">Professionals</a>
       <a href="#accelerators" data-nav="accelerators" class="navlink rounded-full px-3.5 py-2 text-muted-foreground transition-colors hover:text-foreground sm:px-4">Accelerators</a>
+      <a href="#research" data-nav="research" class="navlink rounded-full px-3.5 py-2 text-muted-foreground transition-colors hover:text-foreground sm:px-4">Research</a>
       <a href="#about" data-nav="about" class="navlink rounded-full px-3.5 py-2 text-muted-foreground transition-colors hover:text-foreground sm:px-4">About</a>
     </nav>
   </div>
