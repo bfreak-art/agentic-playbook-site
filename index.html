@@ -444,7 +444,14 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
   .pt-view:not(.is-full) .pt-tap{display:flex;position:absolute;z-index:3;inset:0;width:100%;align-items:flex-end;justify-content:center;padding-bottom:20px;border:0;background:linear-gradient(to top,rgba(12,18,48,.8),rgba(12,18,48,0) 40%)}
   .pt-tap span{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;background-image:var(--blue-fill);color:#F4F6FF;font-weight:500;font-size:.95rem;box-shadow:0 12px 30px -10px #2A74C8}
 }
-@media(max-width:359px){.btn-hero,.btn-outline{white-space:normal;height:auto;min-height:3rem;padding-top:.6rem;padding-bottom:.6rem;text-align:center}}
+@media(max-width:359px){.btn-hero,.btn-outline,.btn-dark{white-space:normal;height:auto;min-height:3rem;padding-top:.6rem;padding-bottom:.6rem;text-align:center}}
+
+/* Form link cards (Dec 2026: forms moved to Google Forms) */
+.flink-k{margin:1.4rem 0 .6rem;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--color-muted-foreground)}
+.flink-list{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.flink-list li{padding:.4rem .8rem;border-radius:999px;font-size:.85rem;background:rgba(124,196,255,.1);border:1px solid rgba(124,196,255,.28)}
+.flink-btn{margin-top:1.75rem;display:inline-flex;align-items:center;gap:.5rem}
+.flink-note{margin-top:1rem;font-size:.78rem;line-height:1.5;color:var(--color-muted-foreground)}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -665,44 +672,7 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
         <div class="slot mt-4 p-6 text-center"><p class="eyebrow">Testimonials</p><p class="mt-2 text-sm text-muted-foreground">Testimonials will appear here once they are earned, in clients’ own words and with their consent.</p></div>
       </div>
       <div class="window reveal p-7 md:p-9">
-        <div data-form-wrap="feedback">
-          <h3 class="text-3xl">Leave feedback</h3>
-          <p class="mt-2 text-sm text-muted-foreground">Three short steps. Honest answers help most, good or bad.</p>
-          <div class="mt-6 grid grid-cols-3 gap-3" aria-hidden="true"><div><div class="h-1.5 rounded-full bg-secondary"><div data-bbar="0" class="h-full rounded-full bg-primary transition-all duration-500" style="width:100%"></div></div><p class="mt-2 text-xs text-muted-foreground">1. Your session</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-bbar="1" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">2. What worked</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-bbar="2" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">3. Testimonial</p></div></div>
-          <form id="fb-form" class="mt-8" novalidate>
-            <div data-bstep="0" class="space-y-6">
-              <div class="grid gap-5 md:grid-cols-2">
-                <div><label for="fb-name" class="mb-2 block text-sm font-medium">Your name</label><input id="fb-name" class="field" autocomplete="name" maxlength="120"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-                <div><label for="fb-email" class="mb-2 block text-sm font-medium">Email</label><input id="fb-email" type="email" class="field" autocomplete="email" maxlength="255"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              </div>
-              <div><p class="mb-3 text-sm font-medium" id="fb-session-label">Which session did you have?</p><div class="flex flex-wrap gap-2 " role="group" aria-labelledby="fb-session-label" data-opts="fb-session"><button type="button" class="opt" aria-pressed="false" data-val="Founder 1:1 session">Founder 1:1 session</button><button type="button" class="opt" aria-pressed="false" data-val="Professional 1:1 session">Professional 1:1 session</button><button type="button" class="opt" aria-pressed="false" data-val="Accelerator workshop">Accelerator workshop</button><button type="button" class="opt" aria-pressed="false" data-val="Other">Other</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="fb-session"></span></div>
-              <div><p class="mb-3 text-sm font-medium" id="fb-rate-label">How would you rate it, from 0 to 10?</p><div class="rate" role="group" aria-labelledby="fb-rate-label" data-opts="fb-rate"><button type="button" class="opt rate-b" aria-pressed="false" data-val="0">0</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="1">1</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="2">2</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="3">3</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="4">4</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="5">5</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="6">6</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="7">7</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="8">8</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="9">9</button><button type="button" class="opt rate-b" aria-pressed="false" data-val="10">10</button></div><div class="rate-ends"><span>Not useful</span><span>Excellent</span></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="fb-rate"></span></div>
-            </div>
-            <div data-bstep="1" class="space-y-5" hidden>
-              <div><label for="fb-useful" class="mb-2 block text-sm font-medium">What was the most useful part?</label><textarea id="fb-useful" rows="3" class="field resize-y" placeholder="The moment it clicked, a tool, a habit…" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="fb-results" class="mb-2 block text-sm font-medium">What results did you get?</label><textarea id="fb-results" rows="3" class="field resize-y" placeholder="Something sent, live or running, or hours saved" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="fb-improve" class="mb-2 block text-sm font-medium">What could be improved about my help?</label><textarea id="fb-improve" rows="3" class="field resize-y" placeholder="Be blunt, it helps" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            </div>
-            <div data-bstep="2" class="space-y-6" hidden>
-              <div><label for="fb-testimonial" class="mb-2 block text-sm font-medium">Your testimonial, in a sentence or two <span class="text-muted-foreground">(optional)</span></label><textarea id="fb-testimonial" rows="3" class="field resize-y" maxlength="1000"></textarea></div>
-              <div><p class="mb-3 text-sm font-medium" id="fb-share-label">Can I share it on my website and LinkedIn?</p><div class="flex flex-wrap gap-2 " role="group" aria-labelledby="fb-share-label" data-opts="fb-share"><button type="button" class="opt" aria-pressed="false" data-val="Yes, with my name and role">Yes, with my name and role</button><button type="button" class="opt" aria-pressed="false" data-val="Yes, with my first name only">Yes, with my first name only</button><button type="button" class="opt" aria-pressed="false" data-val="No, keep it private">No, keep it private</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="fb-share"></span></div>
-              <div><label for="fb-shown" class="mb-2 block text-sm font-medium">Your name and role, as you’d like them shown <span class="text-muted-foreground">(optional)</span></label><input id="fb-shown" class="field" placeholder="e.g. Anna K., founder of a ceramics shop" maxlength="200"></div>
-              <div>
-                <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="fb-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store this feedback, and use it as I chose above. I can ask for it to be changed or deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
-                <span class="err mt-1.5 hidden text-xs text-destructive"></span>
-              </div>
-            </div>
-            <p class="form-error mt-4 hidden text-sm text-destructive"></p>
-            <div class="mt-8 flex items-center justify-between gap-3">
-              <button type="button" class="btn-outline invisible" data-bback>Back</button>
-              <button type="button" class="btn-hero" data-bnext>Next</button>
-            </div>
-          </form>
-        </div>
-        <div data-done="feedback" class="py-10 text-center" hidden>
-          <h3 class="text-3xl">Thank you!</h3>
-          <p class="mx-auto mt-3 max-w-md text-muted-foreground">I read every piece of feedback myself. It helps me make the next session better.</p>
-        </div>
+        <div class="flink" data-form-card="feedback"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span><h3 class="mt-4 text-3xl">Leave feedback</h3><p class="mt-2 text-muted-foreground">About 3 minutes. Honest answers help most, good or bad.</p><p class="flink-k">It asks</p><ul class="flink-list"><li>Which session you had</li><li>A rating from 0 to 10</li><li>The most useful part</li><li>What results you got</li><li>What I could do better</li><li>A testimonial, only if you want</li></ul><a class="btn-hero flink-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeGiDNPJQITXHt_YAsMkBzK3SqHI9D4lsAG1-g8B9ed_TlauA/viewform" data-form-link="feedback" target="_blank" rel="noopener">Open the feedback form <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><p class="flink-note">Opens Google Forms in a new tab. I read every answer myself. Your answers go straight to my Google Form. I use them only to reply to you, and I delete them if you ask.</p></div>
       </div>
     </div>
   </section>
@@ -785,68 +755,7 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
       </div>
 
       <div class="reveal window p-7 md:p-9">
-        <div data-form-wrap="founders">
-          <h3 class="text-3xl">Request a free session</h3>
-          <div class="mt-6 grid grid-cols-3 gap-3" aria-hidden="true">
-            <div><div class="h-1.5 rounded-full bg-secondary"><div data-bar="0" class="h-full rounded-full bg-primary transition-all duration-500" style="width:100%"></div></div><p class="mt-2 text-xs text-muted-foreground">1. About you</p></div>
-            <div><div class="h-1.5 rounded-full bg-secondary"><div data-bar="1" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">2. Your task</p></div>
-            <div><div class="h-1.5 rounded-full bg-secondary"><div data-bar="2" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">3. Last bits</p></div>
-          </div>
-
-          <form id="founder-form" class="mt-8" novalidate>
-            <div data-fstep="0" class="space-y-5">
-              <div class="grid gap-5 md:grid-cols-2">
-                <div><label for="f-name" class="mb-2 block text-sm font-medium">Your name</label><input id="f-name" name="name" class="field" autocomplete="name" maxlength="120"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-                <div><label for="f-email" class="mb-2 block text-sm font-medium">Email</label><input id="f-email" name="email" type="email" class="field" autocomplete="email" maxlength="255"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              </div>
-              <div><label for="f-startup" class="mb-2 block text-sm font-medium">Your startup, in one line</label><input id="f-startup" name="startup" class="field" placeholder="e.g. Online shop for handmade ceramics" maxlength="300"><span class="mt-1.5 block text-xs text-muted-foreground">Or write “not started yet” - that's fine too.</span><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            </div>
-
-            <div data-fstep="1" class="space-y-6" hidden>
-              <div>
-                <label for="f-task" class="mb-2 block text-sm font-medium">Which task eats most of your week?</label>
-                <textarea id="f-task" name="task" rows="4" class="field resize-y" placeholder="Describe it in your own words" maxlength="2000"></textarea>
-                <span class="err mt-1.5 hidden text-xs text-destructive"></span>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  <button type="button" class="chip" data-chip>+ Answering customer emails</button>
-                  <button type="button" class="chip" data-chip>+ Lead research</button>
-                  <button type="button" class="chip" data-chip>+ Writing social posts</button>
-                  <button type="button" class="chip" data-chip>+ Invoices &amp; admin</button>
-                  <button type="button" class="chip" data-chip>+ Meeting notes &amp; follow-ups</button>
-                </div>
-              </div>
-              <div>
-                <p class="mb-3 text-sm font-medium" id="f-exp-label">Have you built an AI agent before?</p>
-                <div class="flex flex-wrap gap-2" role="group" aria-labelledby="f-exp-label" data-exp>
-                  <button type="button" class="opt" aria-pressed="false" data-val="No, never">No, never</button>
-                  <button type="button" class="opt" aria-pressed="false" data-val="Tried, it didn't stick">Tried, it didn't stick</button>
-                  <button type="button" class="opt" aria-pressed="false" data-val="Yes, one is running">Yes, one is running</button>
-                </div>
-                <span class="err mt-1.5 hidden text-xs text-destructive" data-err-exp></span>
-              </div>
-            </div>
-
-            <div data-fstep="2" class="space-y-5" hidden>
-              <div><p class="mb-3 text-sm font-medium" id="f-meet-label">How would you like to meet?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="f-meet-label" data-opts="f-meet"><button type="button" class="opt" aria-pressed="false" data-val="Online">Online</button><button type="button" class="opt" aria-pressed="false" data-val="In person in London">In person in London</button><button type="button" class="opt" aria-pressed="false" data-val="Either">Either</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="f-meet"></span></div>
-              <label class="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" id="f-waitlist" class="h-4 w-4 accent-[var(--primary)]">Add me to the waitlist for future in-person workshops</label>
-              <div>
-                <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="f-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
-                <span class="err mt-1.5 hidden text-xs text-destructive"></span>
-              </div>
-            </div>
-
-            <p class="form-error mt-4 hidden text-sm text-destructive"></p>
-            <div class="mt-8 flex items-center justify-between gap-3">
-              <button type="button" class="btn-outline invisible" data-back>Back</button>
-              <button type="button" class="btn-hero" data-next>Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-            </div>
-          </form>
-        </div>
-        <div data-done="founders" class="rise py-10 text-center" hidden>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-14 w-14 text-primary" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3 class="mt-5 text-3xl">Application received</h3>
-          <p class="mx-auto mt-3 max-w-md text-muted-foreground">Thank you! I read every application myself and will reply within 24 hours to agree the task we'll build.</p>
-        </div>
+        <div class="flink" data-form-card="founders"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span><h3 class="mt-4 text-3xl">Request a free session</h3><p class="mt-2 text-muted-foreground">Six short questions. It takes about 2 minutes.</p><p class="flink-k">It asks</p><ul class="flink-list"><li>Your name and email</li><li>Your startup, in one line</li><li>The task that eats your week</li><li>Whether you have built an agent before</li><li>How you would like to meet</li></ul><a class="btn-hero flink-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScuRoI6nuQMH3z09Mt-EZqj97YDctQiTu8ZjcqhKCMkToQBwQ/viewform" data-form-link="founders" target="_blank" rel="noopener">Open the application form <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><p class="flink-note">Opens Google Forms in a new tab. I read every application myself and reply within 24 hours. Your answers go straight to my Google Form. I use them only to reply to you, and I delete them if you ask.</p></div>
       </div>
     </div>
   </section>
@@ -922,43 +831,7 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
 
   <section class="vs ">
     <div id="enquire" class="window reveal scroll-mt-24 p-7 md:p-9" style="max-width:48rem;margin:0 auto">
-      <div data-form-wrap="professionals">
-        <p class="eyebrow">Book a session</p>
-        <h2 class="sh-h">Tell me what would help most.</h2>
-        <p class="sh-sub">I reply within 24 hours. Price on request.</p>
-        <div class="mt-6 grid grid-cols-3 gap-3" aria-hidden="true"><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="0" class="h-full rounded-full bg-primary transition-all duration-500" style="width:100%"></div></div><p class="mt-2 text-xs text-muted-foreground">1. About you</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="1" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">2. Your week</p></div><div><div class="h-1.5 rounded-full bg-secondary"><div data-pbar="2" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div></div><p class="mt-2 text-xs text-muted-foreground">3. Last bits</p></div></div>
-        <form id="pro-form" class="mt-8" novalidate>
-          <div data-pstep="0" class="space-y-5">
-            <div class="grid gap-5 md:grid-cols-2">
-              <div><label for="p-name" class="mb-2 block text-sm font-medium">Your name</label><input id="p-name" class="field" autocomplete="name" maxlength="120"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="p-email" class="mb-2 block text-sm font-medium">Email</label><input id="p-email" type="email" class="field" autocomplete="email" maxlength="255"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            </div>
-            <div><label for="p-role" class="mb-2 block text-sm font-medium">Your role, in one line</label><input id="p-role" class="field" placeholder="e.g. Marketing manager at a charity" maxlength="300"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-          </div>
-          <div data-pstep="1" class="space-y-6" hidden>
-            <div><label for="p-week" class="mb-2 block text-sm font-medium">What would make the biggest difference to your week?</label><textarea id="p-week" rows="3" class="field resize-y" placeholder="Describe it in your own words" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            <div><p class="mb-3 text-sm font-medium" id="p-build-label">Which build interests you most?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="p-build-label" data-opts="p-build"><button type="button" class="opt" aria-pressed="false" data-val="Opportunity curator">Opportunity curator</button><button type="button" class="opt" aria-pressed="false" data-val="Podcast and video condenser">Podcast and video condenser</button><button type="button" class="opt" aria-pressed="false" data-val="Board of advisors">Board of advisors</button><button type="button" class="opt" aria-pressed="false" data-val="Personal tutor">Personal tutor</button><button type="button" class="opt" aria-pressed="false" data-val="Meetings to actions">Meetings to actions</button><button type="button" class="opt" aria-pressed="false" data-val="Career kit">Career kit</button><button type="button" class="opt" aria-pressed="false" data-val="Personal AI coach">Personal AI coach</button><button type="button" class="opt" aria-pressed="false" data-val="Not sure yet">Not sure yet</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-build"></span></div>
-          </div>
-          <div data-pstep="2" class="space-y-6" hidden>
-            <div><p class="mb-3 text-sm font-medium" id="p-ai-label">How confident are you with AI?</p><div class="flex flex-wrap gap-2 " role="group" aria-labelledby="p-ai-label" data-opts="p-ai"><button type="button" class="opt" aria-pressed="false" data-val="Just starting out">Just starting out</button><button type="button" class="opt" aria-pressed="false" data-val="I know the basics">I know the basics</button><button type="button" class="opt" aria-pressed="false" data-val="I use it most days">I use it most days</button><button type="button" class="opt" aria-pressed="false" data-val="I've built my own assistants">I've built my own assistants</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-ai"></span></div>
-            <div><p class="mb-3 text-sm font-medium" id="p-meet-label">How would you like to meet?</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="p-meet-label" data-opts="p-meet"><button type="button" class="opt" aria-pressed="false" data-val="Online">Online</button><button type="button" class="opt" aria-pressed="false" data-val="In person in London">In person in London</button><button type="button" class="opt" aria-pressed="false" data-val="Either">Either</button></div><span class="err mt-1.5 hidden text-xs text-destructive" data-err-opt="p-meet"></span></div>
-            <div>
-              <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="p-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
-              <span class="err mt-1.5 hidden text-xs text-destructive"></span>
-            </div>
-          </div>
-          <p class="form-error mt-4 hidden text-sm text-destructive"></p>
-          <div class="mt-8 flex items-center justify-between gap-3">
-            <button type="button" class="btn-outline invisible" data-pback>Back</button>
-            <button type="button" class="btn-hero" data-pnext>Next</button>
-          </div>
-        </form>
-        <p class="mt-6 text-xs text-muted-foreground">Prefer to write? <a href="#" data-mailto-pro class="underline hover:text-primary">Email me</a> or <a href="#" data-linkedin target="_blank" rel="noopener" class="underline hover:text-primary">message me on LinkedIn</a>.</p>
-      </div>
-      <div data-done="professionals" class="py-10 text-center" hidden>
-        <h3 class="text-3xl">Thanks, it’s on its way</h3>
-        <p class="mx-auto mt-3 max-w-md text-muted-foreground">I read every message myself and will reply within 24 hours.</p>
-      </div>
+      <div class="flink" data-form-card="professionals"><p class="eyebrow">Book a session</p><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span><h3 class="mt-4 text-3xl">Tell me what would help most.</h3><p class="mt-2 text-muted-foreground">I reply within 24 hours. Price on request.</p><p class="flink-k">It asks</p><ul class="flink-list"><li>Your name and email</li><li>What would change your week most</li><li>Which build interests you</li><li>How confident you are with AI</li><li>How you would like to meet</li></ul><a class="btn-hero flink-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfpS0eX8lvvAsOuFPGD18u1_gE1oFgV6aKokVWqBp1vK1Ui4A/viewform" data-form-link="professionals" target="_blank" rel="noopener">Open the booking form <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><p class="flink-note">Opens Google Forms in a new tab. Your answers go straight to my Google Form. I use them only to reply to you, and I delete them if you ask.</p></div><p class="mt-4 text-xs text-muted-foreground">Prefer to write? <a href="#" data-mailto-pro class="underline hover:text-primary">Email me</a> or <a href="#" data-linkedin target="_blank" rel="noopener" class="underline hover:text-primary">message me on LinkedIn</a>.</p>
     </div>
   </section>
 
@@ -1031,31 +904,7 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
     <div class="mx-auto max-w-3xl">
       <p class="eyebrow mb-4">Prefer to write a brief?</p>
       <div class="reveal window p-7 md:p-9">
-        <div data-form-wrap="workshops">
-          <h3 class="text-3xl">Send a workshop request</h3>
-          <form id="workshop-form" class="mt-8 space-y-5" novalidate>
-            <div class="grid gap-5 md:grid-cols-2">
-              <div><label for="w-name" class="mb-2 block text-sm font-medium">Your name and role</label><input id="w-name" name="name_role" class="field" placeholder="e.g. Alex Chen, Programme Lead" maxlength="200"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="w-prog" class="mb-2 block text-sm font-medium">Programme name</label><input id="w-prog" name="programme" class="field" maxlength="200"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            </div>
-            <div class="grid gap-5 md:grid-cols-2">
-              <div><label for="w-email" class="mb-2 block text-sm font-medium">Work email</label><input id="w-email" name="email" type="email" class="field" autocomplete="email" maxlength="255"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-              <div><label for="w-cohort" class="mb-2 block text-sm font-medium">Cohort size and next start date</label><input id="w-cohort" name="cohort" class="field" placeholder="e.g. 15 founders, starting March" maxlength="300"><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            </div>
-            <div><label for="w-goals" class="mb-2 block text-sm font-medium">What should founders leave the workshop able to do?</label><textarea id="w-goals" name="goals" rows="4" class="field resize-y" maxlength="2000"></textarea><span class="err mt-1.5 hidden text-xs text-destructive"></span></div>
-            <div>
-              <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground"><input type="checkbox" id="w-consent" class="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"><span>I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time. <a href="#privacy" class="underline hover:text-primary">Privacy note</a></span></label>
-              <span class="err mt-1.5 hidden text-xs text-destructive"></span>
-            </div>
-            <p class="form-error hidden text-sm text-destructive"></p>
-            <button type="submit" class="btn-hero">Send workshop request</button>
-          </form>
-        </div>
-        <div data-done="workshops" class="rise py-10 text-center" hidden>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-14 w-14 text-primary" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3 class="mt-5 text-3xl">Request received</h3>
-          <p class="mx-auto mt-3 max-w-md text-muted-foreground">Thanks - I'll be in touch within 24 hours to talk about your cohort.</p>
-        </div>
+        <div class="flink" data-form-card="workshops"><span class="tile-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i5" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span><h3 class="mt-4 text-3xl">Send a workshop request</h3><p class="mt-2 text-muted-foreground">Five short questions about your cohort.</p><p class="flink-k">It asks</p><ul class="flink-list"><li>Your name and role</li><li>Programme name and work email</li><li>Cohort size and next start date</li><li>What founders should leave able to do</li></ul><a class="btn-hero flink-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSduqVSaG9J9GNEjpxm4EDADnPVoFSsV6iR3yxFXxf71Nt-oJw/viewform" data-form-link="workshops" target="_blank" rel="noopener">Open the workshop form <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i4" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><p class="flink-note">Opens Google Forms in a new tab. I reply within 24 hours. Your answers go straight to my Google Form. I use them only to reply to you, and I delete them if you ask.</p></div>
       </div>
     </div>
   </section>
@@ -1406,45 +1255,12 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/jakub-stadnik-artist",
   // Research page video: paste the EMBED url (YouTube: https://www.youtube.com/embed/XXXX). Leave "" to show the placeholder.
   video: "",
-  // Google Forms: paste each form's /formResponse address and the entry IDs from a pre-filled link.
-  googleForms: {
-    founders: {
-      action: "https://docs.google.com/forms/d/e/1FAIpQLScuRoI6nuQMH3z09Mt-EZqj97YDctQiTu8ZjcqhKCMkToQBwQ/formResponse",
-      entries: {
-        name: "entry.1618979514",
-        email: "entry.1336961389",
-        startup: "entry.1878534588",
-        task: "entry.806269231",
-        experience: "entry.939944519",
-        meet: "entry.1756351118",
-        waitlist: "entry.481692174",
-        consent: ""
-      }
-    },
-    professionals: {
-      action: "https://docs.google.com/forms/d/e/1FAIpQLSfpS0eX8lvvAsOuFPGD18u1_gE1oFgV6aKokVWqBp1vK1Ui4A/formResponse",
-      // role: leave "" until the Google Form has a "Your role" question; until then the role is added to the name
-      entries: { name: "entry.965330676", email: "entry.427903399", role: "", week: "entry.1564317107", build: "entry.37741843", ai_level: "entry.72722875", meet: "entry.1055000553" }
-    },
-    feedback: {
-      action: "https://docs.google.com/forms/d/e/1FAIpQLSeGiDNPJQITXHt_YAsMkBzK3SqHI9D4lsAG1-g8B9ed_TlauA/formResponse",
-      entries: { name: "entry.1003390290", email: "entry.2003035756", session: "entry.1964934602", rating: "entry.600546924", useful: "entry.431442274", results: "", improve: "entry.522875492", testimonial: "entry.439843222", share: "entry.1609243389", shown_as: "entry.1970242864" },
-      // results: set back to "entry.883510583" once "What results did you get?" is a Paragraph question in the Google Form.
-      // While it is "", the results answer is added to the "most useful" answer, so no response is rejected.
-      // answers not in this list go to the question's "Other" box
-      options: { session: ["Founder 1:1 session", "Professional 1:1 session", "Accelerator workshop"] }
-    },
-    workshops: {
-      action: "https://docs.google.com/forms/d/e/1FAIpQLSduqVSaG9J9GNEjpxm4EDADnPVoFSsV6iR3yxFXxf71Nt-oJw/formResponse",
-      entries: {
-        name_role: "entry.255378055",
-        programme: "entry.32817378",
-        email: "entry.1280739512",
-        cohort: "entry.1097486138",
-        goals: "entry.1822320933",
-        consent: ""
-      }
-    }
+  // Google Forms: the public link of each form (the "Send" link). The site only links to them, so nothing can get lost.
+  forms: {
+    founders: "https://docs.google.com/forms/d/e/1FAIpQLScuRoI6nuQMH3z09Mt-EZqj97YDctQiTu8ZjcqhKCMkToQBwQ/viewform",
+    professionals: "https://docs.google.com/forms/d/e/1FAIpQLSfpS0eX8lvvAsOuFPGD18u1_gE1oFgV6aKokVWqBp1vK1Ui4A/viewform",
+    feedback: "https://docs.google.com/forms/d/e/1FAIpQLSeGiDNPJQITXHt_YAsMkBzK3SqHI9D4lsAG1-g8B9ed_TlauA/viewform",
+    workshops: "https://docs.google.com/forms/d/e/1FAIpQLSduqVSaG9J9GNEjpxm4EDADnPVoFSsV6iR3yxFXxf71Nt-oJw/viewform"
   }
 };
 /* =================================== */
@@ -1452,8 +1268,6 @@ const CONFIG = {
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const CONSENT = "I agree that Jakub Stadnik can store these details to reply to me about The Agentic Playbook. I can ask for them to be deleted at any time.";
-  const WAITLIST = "Add me to the waitlist for future in-person workshops";
 
   // Contact details
   $$('[data-linkedin]').forEach(a => a.href = CONFIG.linkedin);
@@ -1665,172 +1479,9 @@ const CONFIG = {
     if (open) { b.setAttribute('aria-expanded', 'true'); b.nextElementSibling.classList.remove('hidden'); $('svg', b).style.transform = 'rotate(180deg)'; }
   }));
 
-  // Validation helpers
-  function setErr(input, msg) {
-    const wrap = input.closest('div'); const err = wrap && $('.err', wrap);
-    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (err) { err.textContent = msg || ''; err.classList.toggle('hidden', !msg); err.classList.toggle('block', !!msg); }
-    return !msg;
-  }
-  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
-  async function send(kind, data) {
-    const g = CONFIG.googleForms[kind];
-    if (!g.action) throw new Error('not-connected');
-    const body = new URLSearchParams();
-    for (const [k, v] of Object.entries(data)) { const id = g.entries[k]; if (!id || !v) continue; const o = g.options && g.options[k]; if (o && !o.includes(v)) { body.append(id, '__other_option__'); body.append(id + '.other_option_response', v); } else body.append(id, v); }
-    await fetch(g.action, { method: 'POST', mode: 'no-cors', body });
-  }
-  function failMsg(form, err) {
-    const p = $('.form-error', form);
-    p.textContent = err && err.message === 'not-connected'
-      ? 'The form isn’t connected yet. Please email ' + CONFIG.email + ' instead.'
-      : 'Something went wrong sending this. Please try again, or email ' + CONFIG.email + '.';
-    p.classList.remove('hidden');
-  }
-
-  // Option buttons (single choice) used by the forms
-  const OPT = {};
-  $$('[data-opts]').forEach(g => $$('.opt', g).forEach(o => o.addEventListener('click', () => { OPT[g.dataset.opts] = o.dataset.val; $$('.opt', g).forEach(x => x.setAttribute('aria-pressed', x === o)); const e = $('[data-err-opt="' + g.dataset.opts + '"]'); if (e) e.classList.add('hidden'); })));
-  function needOpt(k) { const ok = !!OPT[k], e = $('[data-err-opt="' + k + '"]'); if (e) { e.textContent = ok ? '' : 'Pick one'; e.classList.toggle('hidden', ok); e.classList.toggle('block', !ok); } return ok; }
-
-  // Founder form (3 steps)
-  const ff = $('#founder-form'); let step = 0; let exp = '';
-  const backB = $('[data-back]', ff), nextB = $('[data-next]', ff);
-  $$('[data-chip]').forEach(c => c.addEventListener('click', () => { const t = $('#f-task'); const v = c.textContent.replace(/^\+\s*/, ''); t.value = t.value.trim() ? t.value.trim() + ', ' + v : v; setErr(t, ''); }));
-  $$('[data-exp] .opt').forEach(o => o.addEventListener('click', () => { exp = o.dataset.val; $$('[data-exp] .opt').forEach(x => x.setAttribute('aria-pressed', x === o)); const e = $('[data-err-exp]'); e.classList.add('hidden'); }));
-  function showStep(i) {
-    step = i;
-    $$('[data-fstep]', ff).forEach(s => s.hidden = +s.dataset.fstep !== i);
-    $$('[data-bar]').forEach(b => b.style.width = (+b.dataset.bar <= i ? 100 : 0) + '%');
-    backB.classList.toggle('invisible', i === 0);
-    nextB.innerHTML = i < 2 ? 'Next ' + ARROW : (CONFIG.places.founders.left > 0 ? 'Send application' : 'Join the waitlist');
-  }
-  const ARROW = nextB.innerHTML.replace(/^Next\s*/, '');
-  function validStep(i) {
-    if (i === 0) {
-      const a = setErr($('#f-name'), $('#f-name').value.trim() ? '' : 'Please add your name');
-      const b = setErr($('#f-email'), isEmail($('#f-email').value.trim()) ? '' : 'Please enter a valid email');
-      const c = setErr($('#f-startup'), $('#f-startup').value.trim() ? '' : 'One line is plenty');
-      return a && b && c;
-    }
-    if (i === 1) {
-      const a = setErr($('#f-task'), $('#f-task').value.trim().length >= 3 ? '' : 'Tell me a little about the task');
-      const e = $('[data-err-exp]'); const b = !!exp; e.textContent = b ? '' : 'Pick one'; e.classList.toggle('hidden', b); e.classList.toggle('block', !b);
-      return a && b;
-    }
-    const m = needOpt('f-meet');
-    return setErr($('#f-consent'), $('#f-consent').checked ? '' : 'Please tick to continue') && m;
-  }
-  backB.addEventListener('click', () => showStep(Math.max(0, step - 1)));
-  nextB.addEventListener('click', async () => {
-    if (!validStep(step)) return;
-    if (step < 2) return showStep(step + 1);
-    $('.form-error', ff).classList.add('hidden');
-    nextB.disabled = true; nextB.textContent = 'Sending…';
-    try {
-      await send('founders', {
-        name: $('#f-name').value.trim(), email: $('#f-email').value.trim(), startup: $('#f-startup').value.trim(),
-        task: $('#f-task').value.trim(), experience: exp, meet: OPT['f-meet'] || '',
-        waitlist: $('#f-waitlist').checked ? WAITLIST : '', consent: CONSENT
-      });
-      $('[data-form-wrap="founders"]').hidden = true; $('[data-done="founders"]').hidden = false;
-    } catch (e) { failMsg(ff, e); nextB.disabled = false; showStep(2); }
-  });
-  showStep(0);
-
-
-  // Professionals form (3 steps)
-  const pf = $('#pro-form'); let pstep = 0;
-  const pBack = $('[data-pback]', pf), pNext = $('[data-pnext]', pf);
-  function pShow(i) {
-    pstep = i;
-    $$('[data-pstep]', pf).forEach(s => s.hidden = +s.dataset.pstep !== i);
-    $$('[data-pbar]').forEach(b => b.style.width = (+b.dataset.pbar <= i ? 100 : 0) + '%');
-    pBack.classList.toggle('invisible', i === 0);
-    pNext.innerHTML = i < 2 ? 'Next ' + ARROW : 'Send';
-  }
-  function pValid(i) {
-    if (i === 0) return [setErr($('#p-name'), $('#p-name').value.trim() ? '' : 'Please add your name'), setErr($('#p-email'), isEmail($('#p-email').value.trim()) ? '' : 'Please enter a valid email'), setErr($('#p-role'), $('#p-role').value.trim() ? '' : 'One line is plenty')].every(Boolean);
-    if (i === 1) return [setErr($('#p-week'), $('#p-week').value.trim().length >= 3 ? '' : 'A sentence is enough'), needOpt('p-build')].every(Boolean);
-    return [needOpt('p-ai'), needOpt('p-meet'), setErr($('#p-consent'), $('#p-consent').checked ? '' : 'Please tick to continue')].every(Boolean);
-  }
-  pBack.addEventListener('click', () => pShow(Math.max(0, pstep - 1)));
-  pNext.addEventListener('click', async () => {
-    if (!pValid(pstep)) return;
-    if (pstep < 2) return pShow(pstep + 1);
-    const data = { name: $('#p-name').value.trim(), email: $('#p-email').value.trim(), role: $('#p-role').value.trim(), week: $('#p-week').value.trim(), build: OPT['p-build'], ai_level: OPT['p-ai'], meet: OPT['p-meet'], consent: CONSENT };
-    $('.form-error', pf).classList.add('hidden');
-    if (!CONFIG.googleForms.professionals.action) {
-      // Not connected to a Google Form yet: open a pre-filled email instead
-      const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Role: ' + data.role, 'Biggest difference to my week: ' + data.week, 'Build: ' + data.build, 'Confidence with AI: ' + data.ai_level, 'Meet: ' + data.meet].join('\n');
-      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Session enquiry (professionals)') + '&body=' + encodeURIComponent(body);
-      $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false;
-      return;
-    }
-    if (!CONFIG.googleForms.professionals.entries.role) data.name = data.name + ' - ' + data.role;
-    pNext.disabled = true; pNext.textContent = 'Sending…';
-    try { await send('professionals', data); $('[data-form-wrap="professionals"]').hidden = true; $('[data-done="professionals"]').hidden = false; }
-    catch (e) { failMsg(pf, e); pNext.disabled = false; pShow(2); }
-  });
-  pShow(0);
-
-
-  // Feedback form (3 steps)
+  // Form links (the forms themselves live on Google Forms)
+  $$('[data-form-link]').forEach(a => { const u = CONFIG.forms && CONFIG.forms[a.dataset.formLink]; if (u) a.href = u; });
   $$('[data-email-link-btn]').forEach(a => a.href = 'mailto:' + CONFIG.email);
-  const bf = $('#fb-form'); let bstep = 0;
-  const bBack = $('[data-bback]', bf), bNext = $('[data-bnext]', bf);
-  function bShow(i) {
-    bstep = i;
-    $$('[data-bstep]', bf).forEach(s => s.hidden = +s.dataset.bstep !== i);
-    $$('[data-bbar]').forEach(b => b.style.width = (+b.dataset.bbar <= i ? 100 : 0) + '%');
-    bBack.classList.toggle('invisible', i === 0);
-    bNext.innerHTML = i < 2 ? 'Next ' + ARROW : 'Send feedback';
-  }
-  function bValid(i) {
-    if (i === 0) return [setErr($('#fb-name'), $('#fb-name').value.trim() ? '' : 'Please add your name'), setErr($('#fb-email'), isEmail($('#fb-email').value.trim()) ? '' : 'Please enter a valid email'), needOpt('fb-session'), needOpt('fb-rate')].every(Boolean);
-    if (i === 1) return [setErr($('#fb-useful'), $('#fb-useful').value.trim() ? '' : 'A few words is enough'), setErr($('#fb-results'), $('#fb-results').value.trim() ? '' : 'Even “nothing yet” helps'), setErr($('#fb-improve'), $('#fb-improve').value.trim() ? '' : 'Anything at all? “Nothing” is fine too')].every(Boolean);
-    return [needOpt('fb-share'), setErr($('#fb-consent'), $('#fb-consent').checked ? '' : 'Please tick to continue')].every(Boolean);
-  }
-  bBack.addEventListener('click', () => bShow(Math.max(0, bstep - 1)));
-  bNext.addEventListener('click', async () => {
-    if (!bValid(bstep)) return;
-    if (bstep < 2) return bShow(bstep + 1);
-    const data = { name: $('#fb-name').value.trim(), email: $('#fb-email').value.trim(), session: OPT['fb-session'], rating: OPT['fb-rate'], useful: $('#fb-useful').value.trim(), results: $('#fb-results').value.trim(), improve: $('#fb-improve').value.trim(), testimonial: $('#fb-testimonial').value.trim(), share: OPT['fb-share'], shown_as: $('#fb-shown').value.trim() };
-    $('.form-error', bf).classList.add('hidden');
-    if (!CONFIG.googleForms.feedback.action) {
-      const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Session: ' + data.session, 'Rating (0-10): ' + data.rating, 'Most useful: ' + data.useful, 'Results: ' + data.results, 'Could be improved: ' + data.improve, 'Testimonial: ' + data.testimonial, 'Can share: ' + data.share, 'Shown as: ' + data.shown_as].join('\n');
-      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Feedback on my session') + '&body=' + encodeURIComponent(body);
-      $('[data-form-wrap="feedback"]').hidden = true; $('[data-done="feedback"]').hidden = false;
-      return;
-    }
-    if (!CONFIG.googleForms.feedback.entries.results && data.results) data.useful += '\n\nResults: ' + data.results;
-    bNext.disabled = true; bNext.textContent = 'Sending…';
-    try { await send('feedback', data); $('[data-form-wrap="feedback"]').hidden = true; $('[data-done="feedback"]').hidden = false; }
-    catch (e) { failMsg(bf, e); bNext.disabled = false; bShow(2); }
-  });
-  bShow(0);
-
-  // Workshop form
-  const wf = $('#workshop-form');
-  wf.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const ok = [
-      setErr($('#w-name'), $('#w-name').value.trim() ? '' : 'Please add your name and role'),
-      setErr($('#w-prog'), $('#w-prog').value.trim() ? '' : 'Please add the programme name'),
-      setErr($('#w-email'), isEmail($('#w-email').value.trim()) ? '' : 'Please enter a valid email'),
-      setErr($('#w-cohort'), $('#w-cohort').value.trim() ? '' : 'Rough numbers are fine'),
-      setErr($('#w-goals'), $('#w-goals').value.trim().length >= 3 ? '' : 'A sentence or two is enough'),
-      setErr($('#w-consent'), $('#w-consent').checked ? '' : 'Please tick to continue')
-    ].every(Boolean);
-    if (!ok) return;
-    const btn = $('button[type=submit]', wf); btn.disabled = true; btn.textContent = 'Sending…';
-    $('.form-error', wf).classList.add('hidden');
-    try {
-      await send('workshops', { name_role: $('#w-name').value.trim(), programme: $('#w-prog').value.trim(), email: $('#w-email').value.trim(), cohort: $('#w-cohort').value.trim(), goals: $('#w-goals').value.trim(), consent: CONSENT });
-      $('[data-form-wrap="workshops"]').hidden = true; $('[data-done="workshops"]').hidden = false;
-    } catch (e) { failMsg(wf, e); btn.disabled = false; btn.textContent = 'Send workshop request'; }
-  });
 
 
   // --- Video embed (set CONFIG.video to a YouTube/Vimeo/Loom EMBED url) ---
