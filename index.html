@@ -1428,7 +1428,9 @@ const CONFIG = {
     },
     feedback: {
       action: "https://docs.google.com/forms/d/e/1FAIpQLSeGiDNPJQITXHt_YAsMkBzK3SqHI9D4lsAG1-g8B9ed_TlauA/formResponse",
-      entries: { name: "entry.1003390290", email: "entry.2003035756", session: "entry.1964934602", rating: "entry.600546924", useful: "entry.431442274", results: "entry.883510583", improve: "entry.522875492", testimonial: "entry.439843222", share: "entry.1609243389", shown_as: "entry.1970242864" },
+      entries: { name: "entry.1003390290", email: "entry.2003035756", session: "entry.1964934602", rating: "entry.600546924", useful: "entry.431442274", results: "", improve: "entry.522875492", testimonial: "entry.439843222", share: "entry.1609243389", shown_as: "entry.1970242864" },
+      // results: set back to "entry.883510583" once "What results did you get?" is a Paragraph question in the Google Form.
+      // While it is "", the results answer is added to the "most useful" answer, so no response is rejected.
       // answers not in this list go to the question's "Other" box
       options: { session: ["Founder 1:1 session", "Professional 1:1 session", "Accelerator workshop"] }
     },
@@ -1802,6 +1804,7 @@ const CONFIG = {
       $('[data-form-wrap="feedback"]').hidden = true; $('[data-done="feedback"]').hidden = false;
       return;
     }
+    if (!CONFIG.googleForms.feedback.entries.results && data.results) data.useful += '\n\nResults: ' + data.results;
     bNext.disabled = true; bNext.textContent = 'Sending…';
     try { await send('feedback', data); $('[data-form-wrap="feedback"]').hidden = true; $('[data-done="feedback"]').hidden = false; }
     catch (e) { failMsg(bf, e); bNext.disabled = false; bShow(2); }
