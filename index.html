@@ -357,6 +357,94 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(42,116,200,.22),tr
 @media(max-width:384px){.navlink{padding-left:.2rem!important;padding-right:.2rem!important;font-size:.62rem!important}header>div{gap:.2rem}}
 @media(max-width:339px){.navlink{padding-left:.12rem!important;padding-right:.12rem!important;font-size:.56rem!important}header{padding-left:.5rem;padding-right:.5rem}}
 body.is-research #contact{display:none}
+
+/* Problem tree explorer (Dec 2026) */
+.pt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+.pt-switch{display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b)}
+.pt-switch button{padding:.45rem 1.15rem;border-radius:999px;font-size:.875rem;color:var(--color-muted-foreground);transition:color .2s}
+.pt-switch button[aria-selected="true"]{background-image:var(--blue-fill);color:#F4F6FF}
+.pt-how{margin:0;font-size:.8rem;color:var(--color-muted-foreground)}
+.pt-touch{display:none}
+.pt-view{position:relative;overflow:hidden;height:clamp(520px,80vh,880px);padding:0;border-radius:1.5rem}
+.pt-stage{position:absolute;inset:0;overflow:hidden;cursor:grab;outline:none}
+.pt-stage:focus-visible{box-shadow:inset 0 0 0 2px #7cc4ff;border-radius:inherit}
+.pt-stage.is-drag{cursor:grabbing}
+.pt-canvas{position:absolute;left:0;top:0;transform-origin:0 0;-webkit-user-select:none;user-select:none}
+.pt-canvas.pt-anim{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pt-wires{position:absolute;left:0;top:0;overflow:visible}
+.pt-ln path{fill:none;stroke:rgba(160,190,255,.6);stroke-width:2;stroke-linejoin:round}
+.pt-wires marker path{fill:rgba(170,198,255,.9);stroke:none}
+.pt-dot circle{fill:#9fc2ff}
+.pt-rail{fill:none;stroke:rgba(244,246,255,.4);stroke-width:1.5}
+.pt-wires text{fill:rgba(244,246,255,.72);font:500 15px var(--font-sans);letter-spacing:.22em;text-anchor:middle;dominant-baseline:middle}
+.pt-n{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.32;font-weight:500;color:#F4F6FF;background:rgba(42,116,200,.22);border:1px solid rgba(124,196,255,.45);box-shadow:0 12px 26px -16px rgba(0,0,0,.7)}
+.pt-band{position:absolute;border:1.5px solid rgba(94,224,200,.55);background:rgba(94,224,200,.06);border-radius:18px}
+.pt-band span{position:absolute;top:14px;right:20px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7fe8d4}
+.pt-core{font-family:var(--font-display);font-size:21px;font-weight:400;line-height:1.3;padding:12px 34px;background-image:var(--blue-fill);border-color:rgba(124,196,255,.65);border-radius:16px;box-shadow:0 0 0 4px rgba(124,196,255,.12),0 22px 50px -18px rgba(42,116,200,.95)}
+.pt-col{position:absolute;display:flex;flex-direction:column;gap:11px;padding:14px 13px;border:1.5px solid rgba(94,224,200,.5);background:rgba(94,224,200,.045);border-radius:16px}
+.pt-col h3{display:flex;align-items:center;justify-content:center;min-height:36px;margin:0 0 1px;text-align:center;font-family:var(--font-sans);font-size:12.5px;line-height:1.35;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#F4F6FF}
+.pt-col em{align-self:center;margin:-5px 0 1px;padding:2px 10px;border-radius:999px;border:1px dashed rgba(244,246,255,.38);font-style:normal;font-size:11.5px;color:rgba(244,246,255,.78)}
+.pt-i{display:flex;align-items:center;justify-content:center;min-height:82px;padding:10px 12px;border-radius:12px;text-align:center;font-size:15px;line-height:1.32;font-weight:500;color:#F4F6FF;background:rgba(42,116,200,.22);border:1px solid rgba(124,196,255,.45)}
+.pt-gap{border-style:dashed;border-color:rgba(244,246,255,.34);background:rgba(244,246,255,.025)}
+.pt-gap .pt-i{background:rgba(244,246,255,.07);border-color:rgba(244,246,255,.24)}
+.pt-r{background:rgba(184,158,255,.15);border-color:rgba(184,158,255,.55)}
+.pt-jump{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
+.pt-jump::-webkit-scrollbar{display:none}
+.pt-jump button{pointer-events:auto;flex:none;padding:.42rem .85rem;border-radius:999px;font-size:.8rem;white-space:nowrap;color:rgba(244,246,255,.85);background:rgba(12,18,48,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);transition:border-color .2s}
+.pt-jump button:hover{border-color:rgba(124,196,255,.55)}
+.pt-jump button[aria-pressed="true"]{background-image:var(--blue-fill);color:#F4F6FF;border-color:#2A74C8}
+.pt-zoom{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(12,18,48,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12)}
+.pt-zoom button,.pt-close{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;color:#F4F6FF;transition:background .2s}
+.pt-zoom button:hover,.pt-close:hover{background:rgba(124,196,255,.18)}
+.pt-zoom button:disabled{opacity:.35;cursor:default;background:none}
+.pt-zoom span{min-width:44px;text-align:center;font-size:.75rem;font-variant-numeric:tabular-nums;color:rgba(244,246,255,.8)}
+.pt-zoom i{width:1px;height:20px;margin:0 3px;background:rgba(255,255,255,.15)}
+.pt-mini{position:absolute;z-index:2;left:12px;bottom:12px;width:100px;height:123px;overflow:hidden;border-radius:10px;background:rgba(12,18,48,.72);border:1px solid rgba(255,255,255,.14);opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;touch-action:none}
+.pt-view.has-mini .pt-mini{opacity:1;pointer-events:auto}
+.pt-mini-c,.pt-mini-c b{position:absolute}
+.pt-mini-c{inset:0}
+.pt-mini-c b{border-radius:2px;background:rgba(124,196,255,.38)}
+.pt-mini-c b.c{background:#2A74C8}
+.pt-mini-c b.o{background:none;border:1px solid rgba(94,224,200,.55)}
+.pt-mini-r{position:absolute;border:1.5px solid #7cc4ff;background:rgba(124,196,255,.14);border-radius:3px}
+.pt-close,.pt-tap{display:none}
+.pt-tip{position:absolute;z-index:3;left:50%;bottom:72px;transform:translateX(-50%);margin:0;padding:.5rem .9rem;border-radius:999px;background:rgba(12,18,48,.88);border:1px solid rgba(255,255,255,.12);font-size:.8rem;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.pt-view.show-tip .pt-tip{opacity:1}
+.pt-view.is-full{position:fixed;inset:0;z-index:100;height:auto;border:0;border-radius:0;background:var(--color-background);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.pt-view.is-full .pt-stage{touch-action:none;border-radius:0}
+.pt-view.is-full .pt-jump{top:max(12px,env(safe-area-inset-top));right:60px}
+.pt-view.is-full .pt-close{display:flex;position:absolute;z-index:3;top:max(10px,env(safe-area-inset-top));right:10px;width:40px;height:40px;background:rgba(12,18,48,.8);border:1px solid rgba(255,255,255,.14)}
+.pt-view.is-full .pt-zoom{bottom:max(12px,env(safe-area-inset-bottom))}
+.pt-view.is-full .pt-mini{bottom:max(12px,env(safe-area-inset-bottom))}
+html.pt-lock,html.pt-lock body{overflow:hidden}
+.pt-list{display:flex;flex-direction:column;gap:4px}
+.pt-lg{padding:1.25rem 1.35rem;border-radius:1.25rem;background:var(--glass);border:1px solid var(--glass-b)}
+.pt-lg>.eyebrow{margin:0 0 .75rem}
+.pt-lg ul{display:grid;gap:8px;margin:0;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.pt-lg li{padding:.65rem .9rem;border-radius:12px;font-size:.95rem;line-height:1.4;background:rgba(42,116,200,.18);border:1px solid rgba(124,196,255,.3)}
+.pt-roots li{background:rgba(184,158,255,.12);border-color:rgba(184,158,255,.4)}
+.pt-roots li span{display:block;margin-top:.25rem;font-size:.8rem;color:var(--color-muted-foreground)}
+.pt-lcs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.pt-lc{padding:.9rem;border-radius:14px;border:1.5px solid rgba(94,224,200,.45);background:rgba(94,224,200,.04)}
+.pt-lc h4{margin:0 0 .65rem;font-family:var(--font-sans);font-size:.78rem;line-height:1.35;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pt-lc h4 em{display:block;margin-top:.2rem;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;font-size:.78rem;color:var(--color-muted-foreground)}
+.pt-lc ul{grid-template-columns:1fr}
+.pt-lc.pt-gap{border-style:dashed;border-color:rgba(244,246,255,.3);background:rgba(244,246,255,.02)}
+.pt-lc.pt-gap li{background:rgba(244,246,255,.06);border-color:rgba(244,246,255,.2)}
+.pt-lcore{background-image:var(--blue-fill);border-color:#2A74C8}
+.pt-lcore>.eyebrow{color:rgba(244,246,255,.8)}
+.pt-lcore>p:last-child{margin:0;font-family:var(--font-display);font-size:1.35rem;line-height:1.3;color:#F4F6FF}
+.pt-ltrust{border-color:rgba(94,224,200,.45);background:rgba(94,224,200,.05)}
+.pt-la{display:flex;justify-content:center;padding:2px 0;color:rgba(160,190,255,.75)}
+@media(max-width:639px){.pt-view{height:480px}.pt-mini{width:72px;height:89px}.pt-jump button{padding:.38rem .75rem}}
+@media(hover:none) and (pointer:coarse){
+  .pt-fine{display:none}.pt-touch{display:inline}
+  .pt-view:not(.is-full) .pt-jump,.pt-view:not(.is-full) .pt-zoom,.pt-view:not(.is-full) .pt-mini{display:none}
+  .pt-view:not(.is-full) .pt-stage{cursor:pointer}
+  .pt-view:not(.is-full) .pt-tap{display:flex;position:absolute;z-index:3;inset:0;width:100%;align-items:flex-end;justify-content:center;padding-bottom:20px;border:0;background:linear-gradient(to top,rgba(12,18,48,.8),rgba(12,18,48,0) 40%)}
+  .pt-tap span{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;background-image:var(--blue-fill);color:#F4F6FF;font-weight:500;font-size:.95rem;box-shadow:0 12px 30px -10px #2A74C8}
+}
+@media(max-width:359px){.btn-hero,.btn-outline{white-space:normal;height:auto;min-height:3rem;padding-top:.6rem;padding-bottom:.6rem;text-align:center}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1180,6 +1268,58 @@ body.is-research #contact{display:none}
     <p class="reveal mt-6 max-w-3xl leading-relaxed text-muted-foreground">Tools change every few months. This sequence didn't change once across the twelve teams - which is why it's the part worth learning.</p>
   </section>
 
+  <!-- Problem tree -->
+  <section id="problem-tree" class="mx-auto max-w-6xl px-5 py-20 md:py-28" data-ptree>
+    <div class="reveal mb-8 max-w-3xl">
+      <p class="eyebrow mb-4">The full picture</p>
+      <h2 class="text-4xl leading-tight md:text-5xl">The whole problem, on one map.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">Everything on this page fits into one problem tree. The causes sit at the bottom, the core problem in the middle, and what it leads to at the top. Read it from the roots up: each layer feeds the one above.</p>
+    </div>
+    <div class="reveal pt-bar">
+      <div class="pt-switch" role="tablist" aria-label="How to view the problem tree">
+        <button type="button" role="tab" aria-selected="true" data-pt-mode="tree">Tree</button>
+        <button type="button" role="tab" aria-selected="false" data-pt-mode="list">List</button>
+      </div>
+      <p class="pt-how"><span class="pt-fine">Drag to move around. Zoom with the buttons, or pinch on a trackpad.</span><span class="pt-touch">Tap the tree to explore it full screen.</span></p>
+    </div>
+    <div class="reveal" data-pt-panel="tree">
+      <div class="pt-view window">
+        <div class="pt-stage" tabindex="0" role="region" aria-label="Problem tree diagram. Drag to move around, use the plus and minus buttons to zoom. A text version is under the List tab.">
+          <div class="pt-canvas" style="width:1250px;height:1532px"><svg class="pt-wires" width="1250" height="1532" viewBox="0 0 1250 1532" aria-hidden="true"><defs><marker id="pt-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="pt-ln"><path d="M200 176H890"/><path d="M200 176V137" marker-end="url(#pt-ah)"/><path d="M200 246V176"/><path d="M430 176V137" marker-end="url(#pt-ah)"/><path d="M430 246V176"/><path d="M660 176V137" marker-end="url(#pt-ah)"/><path d="M660 246V176"/><path d="M890 176V137" marker-end="url(#pt-ah)"/><path d="M890 246V176"/><path d="M200 452H1120"/><path d="M200 452V373" marker-end="url(#pt-ah)"/><path d="M430 452V373" marker-end="url(#pt-ah)"/><path d="M660 452V373" marker-end="url(#pt-ah)"/><path d="M890 452V373" marker-end="url(#pt-ah)"/><path d="M200 494V452"/><path d="M430 494V452"/><path d="M660 494V452"/><path d="M890 494V452"/><path d="M1120 494V452"/><path d="M200 640H1120"/><path d="M200 640V601" marker-end="url(#pt-ah)"/><path d="M430 640V601" marker-end="url(#pt-ah)"/><path d="M660 640V601" marker-end="url(#pt-ah)"/><path d="M890 640V601" marker-end="url(#pt-ah)"/><path d="M1120 640V601" marker-end="url(#pt-ah)"/><path d="M660 690V640"/><path d="M200 830H1120"/><path d="M660 830V787" marker-end="url(#pt-ah)"/><path d="M200 872V830"/><path d="M430 872V830"/><path d="M660 872V830"/><path d="M890 872V830"/><path d="M1120 872V830"/><path d="M171 1392V1352H361V1392"/><path d="M200 1352V1317" marker-end="url(#pt-ah)"/><path d="M835 1392V1317" marker-end="url(#pt-ah)"/><path d="M1055 1392V1352"/><path d="M940 1352H1120"/><path d="M940 1352V1317" marker-end="url(#pt-ah)"/><path d="M1120 1352V1317" marker-end="url(#pt-ah)"/></g><g class="pt-dot"><circle cx="200" cy="176" r="4"/><circle cx="430" cy="176" r="4"/><circle cx="660" cy="176" r="4"/><circle cx="890" cy="176" r="4"/><circle cx="200" cy="452" r="4"/><circle cx="430" cy="452" r="4"/><circle cx="660" cy="452" r="4"/><circle cx="890" cy="452" r="4"/><circle cx="1120" cy="452" r="4"/><circle cx="660" cy="640" r="4"/><circle cx="660" cy="830" r="4"/><circle cx="200" cy="1352" r="4"/><circle cx="1055" cy="1352" r="4"/></g><path class="pt-rail" d="M48 30H64M56 30V598M48 598H64"/><text x="0" y="0" transform="translate(36 314.0) rotate(-90)">EFFECTS</text><path class="pt-rail" d="M48 652H64M56 652V822M48 822H64"/><text x="0" y="0" transform="translate(36 737.0) rotate(-90)">CORE PROBLEM</text><path class="pt-rail" d="M48 872H64M56 872V1496M48 1496H64"/><text x="0" y="0" transform="translate(36 1184.0) rotate(-90)">CAUSES</text></svg><div class="pt-n pt-e" style="left:105px;top:30px;width:190px;height:104px">Human checking becomes the bottleneck</div><div class="pt-n pt-e" style="left:335px;top:30px;width:190px;height:104px">Customer-facing deployment stays rare</div><div class="pt-n pt-e" style="left:565px;top:30px;width:190px;height:104px">Broad adoption across many functions without depth</div><div class="pt-n pt-e" style="left:795px;top:30px;width:190px;height:104px">Autonomous operation remains the exception</div><div class="pt-band" style="left:80px;top:206px;width:1150px;height:204px"><span>Lack of trust in agents</span></div><div class="pt-n pt-e" style="left:105px;top:246px;width:190px;height:124px">Hallucinated output reaches the user</div><div class="pt-n pt-e" style="left:335px;top:246px;width:190px;height:124px">Every output requires a human review gate</div><div class="pt-n pt-e" style="left:565px;top:246px;width:190px;height:124px">Agents run at partial supervision or below</div><div class="pt-n pt-e" style="left:795px;top:246px;width:190px;height:124px">Delegation confined to internal, reversible, low-risk work</div><div class="pt-n pt-e" style="left:105px;top:494px;width:190px;height:104px">Agents built without evaluation or checking layers</div><div class="pt-n pt-e" style="left:335px;top:494px;width:190px;height:104px">Poor instructions and missing context</div><div class="pt-n pt-e" style="left:565px;top:494px;width:190px;height:104px">Scheduled workflows break silently</div><div class="pt-n pt-e" style="left:795px;top:494px;width:190px;height:104px">No monitoring or alerting on workflows</div><div class="pt-n pt-e" style="left:1025px;top:494px;width:190px;height:104px">Agent projects abandoned mid-build</div><div class="pt-n pt-core" style="left:340px;top:690px;width:640px;height:94px">UK startup teams cannot reliably convert AI agents into dependable operational capability</div><div class="pt-col" style="left:100px;top:872px;width:200px;height:442px"><h3>Definitional confusion</h3><div class="pt-i">Teams cannot tell an agent from a chat tool</div><div class="pt-i">Teams cannot judge what a tool will do before buying</div></div><div class="pt-col" style="left:330px;top:872px;width:200px;height:442px"><h3>No capacity or budget</h3><div class="pt-i">No spare capacity to absorb a learning curve</div><div class="pt-i">Non-tech sectors have no in-house technical role</div><div class="pt-i">Cost filters tools out before adoption</div><div class="pt-i">External expertise almost never purchased</div></div><div class="pt-col" style="left:560px;top:872px;width:200px;height:442px"><h3>Technology not yet dependable</h3><div class="pt-i">Agent output is probabilistic, not deterministic</div><div class="pt-i">Agent infrastructure is fragile</div><div class="pt-i">Error compounding across multi-step tasks</div><div class="pt-i">Context limits</div></div><div class="pt-col" style="left:790px;top:872px;width:200px;height:442px"><h3>No documented method</h3><div class="pt-i">No shared playbook for building agents</div><div class="pt-i">Structured training near-absent</div><div class="pt-i">Capability built by trial and error</div><div class="pt-i">Capability built through informal networks</div></div><div class="pt-col pt-gap" style="left:1020px;top:872px;width:200px;height:442px"><h3>Accelerator gap</h3><em>In accelerator programmes</em><div class="pt-i">Programmes lack in-house agent expertise</div><div class="pt-i">AI content delivered as tool showcase, not implementation</div><div class="pt-i">Founders have tool awareness but no method</div></div><div class="pt-n pt-r" style="left:86px;top:1392px;width:170px;height:104px">No settled definition of &quot;AI agent&quot;</div><div class="pt-n pt-r" style="left:276px;top:1392px;width:170px;height:104px">Vendors gain from labelling products agentic</div><div class="pt-n pt-r" style="left:750px;top:1392px;width:170px;height:104px">Training market thin on B2B implementation</div><div class="pt-n pt-r" style="left:970px;top:1392px;width:170px;height:104px">Field changes faster than practice can be documented</div></div>
+        </div>
+        <div class="pt-jump" role="group" aria-label="Jump to part of the tree"><button type="button" data-pt-go="all" aria-pressed="true">Whole tree</button><button type="button" data-pt-go="effects" aria-pressed="false">Effects</button><button type="button" data-pt-go="core" aria-pressed="false">Core problem</button><button type="button" data-pt-go="causes" aria-pressed="false">Causes</button><button type="button" data-pt-go="roots" aria-pressed="false">Root causes</button></div>
+        <div class="pt-zoom" role="group" aria-label="Zoom">
+          <button type="button" data-pt-z="out" aria-label="Zoom out"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <span data-pt-pct aria-live="polite">100%</span>
+          <button type="button" data-pt-z="in" aria-label="Zoom in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+          <i></i>
+          <button type="button" data-pt-z="fit" aria-label="Show the whole tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></button>
+          <button type="button" data-pt-z="full" aria-label="Full screen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+        </div>
+        <div class="pt-mini" aria-hidden="true"><div class="pt-mini-c"></div><div class="pt-mini-r"></div></div>
+        <button type="button" class="pt-close" data-pt-z="close" aria-label="Close full screen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button type="button" class="pt-tap" data-pt-z="full"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>Explore the tree</span></button>
+        <p class="pt-tip">Drag to move, pinch to zoom</p>
+      </div>
+    </div>
+    <div data-pt-panel="list" hidden>
+      <div class="pt-list">
+        <div class="pt-lg"><p class="eyebrow">1 · Root causes</p><ul class="pt-roots"><li>No settled definition of &quot;AI agent&quot;<span>Feeds: Definitional confusion</span></li><li>Vendors gain from labelling products agentic<span>Feeds: Definitional confusion</span></li><li>Training market thin on B2B implementation<span>Feeds: No documented method</span></li><li>Field changes faster than practice can be documented<span>Feeds: No documented method and Accelerator gap</span></li></ul></div>
+        <div class="pt-la" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
+        <div class="pt-lg"><p class="eyebrow">2 · Causes</p><div class="pt-lcs"><div class="pt-lc"><h4>Definitional confusion</h4><ul><li>Teams cannot tell an agent from a chat tool</li><li>Teams cannot judge what a tool will do before buying</li></ul></div><div class="pt-lc"><h4>No capacity or budget</h4><ul><li>No spare capacity to absorb a learning curve</li><li>Non-tech sectors have no in-house technical role</li><li>Cost filters tools out before adoption</li><li>External expertise almost never purchased</li></ul></div><div class="pt-lc"><h4>Technology not yet dependable</h4><ul><li>Agent output is probabilistic, not deterministic</li><li>Agent infrastructure is fragile</li><li>Error compounding across multi-step tasks</li><li>Context limits</li></ul></div><div class="pt-lc"><h4>No documented method</h4><ul><li>No shared playbook for building agents</li><li>Structured training near-absent</li><li>Capability built by trial and error</li><li>Capability built through informal networks</li></ul></div><div class="pt-lc pt-gap"><h4>Accelerator gap<em>In accelerator programmes</em></h4><ul><li>Programmes lack in-house agent expertise</li><li>AI content delivered as tool showcase, not implementation</li><li>Founders have tool awareness but no method</li></ul></div></div></div>
+        <div class="pt-la" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
+        <div class="pt-lg pt-lcore"><p class="eyebrow">3 · Core problem</p><p>UK startup teams cannot reliably convert AI agents into dependable operational capability</p></div>
+        <div class="pt-la" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
+        <div class="pt-lg"><p class="eyebrow">4 · Immediate effects</p><ul><li>Agents built without evaluation or checking layers</li><li>Poor instructions and missing context</li><li>Scheduled workflows break silently</li><li>No monitoring or alerting on workflows</li><li>Agent projects abandoned mid-build</li></ul></div>
+        <div class="pt-la" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
+        <div class="pt-lg pt-ltrust"><p class="eyebrow">5 · Lack of trust in agents</p><ul><li>Hallucinated output reaches the user</li><li>Every output requires a human review gate</li><li>Agents run at partial supervision or below</li><li>Delegation confined to internal, reversible, low-risk work</li></ul></div>
+        <div class="pt-la" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
+        <div class="pt-lg"><p class="eyebrow">6 · Long-term effects</p><ul><li>Human checking becomes the bottleneck</li><li>Customer-facing deployment stays rare</li><li>Broad adoption across many functions without depth</li><li>Autonomous operation remains the exception</li></ul></div>
+      </div>
+    </div>
+    <p class="reveal mt-6 text-xs text-muted-foreground">Problem tree from the full report (Figure 15). Survey n = 40 · Interviews n = 12 · Stadnik (2026)</p>
+  </section>
+
   <!-- Thank you + conversation -->
   <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="reveal window grid gap-8 p-8 md:grid-cols-[1.25fr_1fr] md:items-center md:p-12">
@@ -1785,6 +1925,193 @@ const CONFIG = {
       $$('button[aria-expanded]', box).forEach(x => { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.classList.add('hidden'); $('svg', x).style.transform = ''; });
       if (open) { b.setAttribute('aria-expanded', 'true'); b.nextElementSibling.classList.remove('hidden'); $('svg', b).style.transform = 'rotate(180deg)'; }
     }));
+  })();
+
+
+  // --- Problem tree explorer: zoom, pan, pinch, jump, full screen, minimap, list ---
+  (function () {
+    const sec = $('[data-ptree]');
+    if (!sec) return;
+    const vw = $('.pt-view', sec), stage = $('.pt-stage', vw), cv = $('.pt-canvas', vw), pct = $('[data-pt-pct]', vw);
+    const jumpBar = $('.pt-jump', vw), zoomBar = $('.pt-zoom', vw), tap = $('.pt-tap', vw), mini = $('.pt-mini', vw), miniR = $('.pt-mini-r', vw);
+    const W = 1250, H = 1532, MAX = 2.4, READ = 0.72;
+    const R = { effects: [70, 20, 1240, 604, 'l'], core: [300, 630, 1020, 850, 'c'], causes: [80, 860, 1240, 1322, 'l'], roots: [70, 1338, 1170, 1506, 'l'] };
+    let s = 1, tx = 0, ty = 0, fitS = 1, full = false, mode = 'all', ready = false;
+    const home = document.createComment('pt-home');
+
+    const shown = el => el && getComputedStyle(el).display !== 'none';
+    const box = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      const T = shown(jumpBar) ? jumpBar.offsetTop + jumpBar.offsetHeight + 12 : 16;
+      const B = shown(tap) ? 72 : shown(zoomBar) ? zoomBar.offsetHeight + 24 : 16;
+      return { w, h, T, B, aw: w - 32, ah: Math.max(80, h - T - B) };
+    };
+    const minS = () => Math.min(fitS * 0.85, 0.5);
+
+    function clamp() {
+      const { w, h, T, B } = box(), cw = W * s, ch = H * s, m = 60;
+      tx = cw <= w - 32 ? (w - cw) / 2 : Math.min(m, Math.max(w - cw - m, tx));
+      ty = ch <= h - T - B ? T + (h - T - B - ch) / 2 : Math.min(T + m, Math.max(h - B - ch - m, ty));
+    }
+    function apply(anim) {
+      clamp();
+      cv.classList.toggle('pt-anim', !!anim);
+      cv.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+      pct.textContent = Math.round(s * 100) + '%';
+      $('[data-pt-z="in"]', vw).disabled = s >= MAX - 0.001;
+      $('[data-pt-z="out"]', vw).disabled = s <= minS() + 0.001;
+      vw.classList.toggle('has-mini', s > fitS * 1.25);
+      drawMini();
+    }
+    function mark(k) { mode = k; $$('[data-pt-go]', vw).forEach(b => b.setAttribute('aria-pressed', b.dataset.ptGo === k)); }
+    function calcFit() { const { aw, ah } = box(); fitS = Math.min(aw / W, ah / H); }
+    function fit(anim) { calcFit(); s = fitS; apply(anim); mark('all'); }
+    function goTo(k, anim) {
+      if (k === 'all' || !R[k]) return fit(anim);
+      const [x0, y0, x1, y1, a] = R[k], { aw, ah, T } = box();
+      s = Math.min(MAX, Math.max(READ, Math.min(aw / (x1 - x0), ah / (y1 - y0), 1.3)));
+      if (a === 'c') s = Math.min(s, aw / (x1 - x0));
+      const rw = (x1 - x0) * s, rh = (y1 - y0) * s;
+      tx = rw <= aw ? 16 + (aw - rw) / 2 - x0 * s : a === 'c' ? 16 + aw / 2 - (x0 + x1) / 2 * s : 16 - x0 * s;
+      ty = rh <= ah ? T + (ah - rh) / 2 - y0 * s : T - y0 * s;
+      apply(anim); mark(k);
+    }
+    function zoomAt(px, py, ns, anim) {
+      ns = Math.min(MAX, Math.max(minS(), ns));
+      tx = px - (px - tx) * ns / s; ty = py - (py - ty) * ns / s; s = ns;
+      apply(anim); mark(null);
+    }
+    const centre = () => ({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 });
+
+    // Minimap (built the first time it's needed, sized from its CSS width)
+    let mk = 0;
+    const px = (n, k) => parseFloat(n.style[k]) || 0;
+    function buildMini() {
+      mk = mini.clientWidth / W; if (!mk) return;
+      $$('.pt-n, .pt-col, .pt-band', cv).forEach(n => {
+        const b = document.createElement('b');
+        if (n.classList.contains('pt-core')) b.className = 'c';
+        if (n.classList.contains('pt-col') || n.classList.contains('pt-band')) b.className = 'o';
+        b.style.cssText = `left:${px(n, 'left') * mk}px;top:${px(n, 'top') * mk}px;width:${Math.max(2, px(n, 'width') * mk)}px;height:${Math.max(2, px(n, 'height') * mk)}px`;
+        $('.pt-mini-c', mini).appendChild(b);
+      });
+    }
+    function drawMini() {
+      if (!vw.classList.contains('has-mini')) return;
+      if (!mk) { buildMini(); if (!mk) return; }
+      const w = stage.clientWidth, h = stage.clientHeight, mw = W * mk;
+      let x = -tx / s * mk, y = -ty / s * mk, rw = w / s * mk, rh = h / s * mk;
+      const x2 = Math.min(mw, x + rw), y2 = Math.min(H * mk, y + rh); x = Math.max(0, x); y = Math.max(0, y);
+      miniR.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(6, x2 - x)}px;height:${Math.max(6, y2 - y)}px`;
+    }
+    function miniGo(e) {
+      const r = mini.getBoundingClientRect();
+      const cx = (e.clientX - r.left) / mk, cy = (e.clientY - r.top) / mk;
+      tx = stage.clientWidth / 2 - cx * s; ty = stage.clientHeight / 2 - cy * s; apply(false); mark(null);
+    }
+    mini.addEventListener('pointerdown', e => { e.stopPropagation(); mini.setPointerCapture(e.pointerId); miniGo(e); mini.dataset.on = 1; });
+    mini.addEventListener('pointermove', e => { if (mini.dataset.on) miniGo(e); });
+    ['pointerup', 'pointercancel'].forEach(t => mini.addEventListener(t, () => delete mini.dataset.on));
+
+    // Drag to pan, two fingers to pinch
+    const pts = new Map(); let st = null;
+    const touchInline = e => e.pointerType === 'touch' && !full;
+    function begin() {
+      const a = [...pts.values()], r = stage.getBoundingClientRect();
+      if (a.length === 1) st = { pan: 1, x: a[0].x, y: a[0].y, tx, ty };
+      else if (a.length > 1) { const [p, q] = a; st = { d: Math.hypot(p.x - q.x, p.y - q.y) || 1, cx: ((p.x + q.x) / 2 - r.left - tx) / s, cy: ((p.y + q.y) / 2 - r.top - ty) / s, s }; }
+    }
+    stage.addEventListener('pointerdown', e => {
+      if (touchInline(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); begin();
+      stage.classList.add('is-drag'); vw.classList.remove('show-tip');
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const a = [...pts.values()];
+      if (st && st.pan && a.length === 1) { tx = st.tx + a[0].x - st.x; ty = st.ty + a[0].y - st.y; apply(); mark(null); }
+      else if (st && !st.pan && a.length > 1) {
+        const [p, q] = a, r = stage.getBoundingClientRect();
+        s = Math.min(MAX, Math.max(minS(), st.s * Math.hypot(p.x - q.x, p.y - q.y) / st.d));
+        tx = (p.x + q.x) / 2 - r.left - st.cx * s; ty = (p.y + q.y) / 2 - r.top - st.cy * s; apply(); mark(null);
+      }
+    });
+    const end = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) begin(); else { st = null; stage.classList.remove('is-drag'); } };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('dblclick', e => { const r = stage.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, s * 1.6, true); });
+
+    // Wheel: page scrolls as normal; pinch or Ctrl/Cmd + scroll zooms; in full screen the wheel moves the tree
+    stage.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const r = stage.getBoundingClientRect(), d = Math.max(-60, Math.min(60, e.deltaY));
+        zoomAt(e.clientX - r.left, e.clientY - r.top, s * Math.exp(-d * 0.006));
+      } else if (full) { e.preventDefault(); tx -= e.deltaX; ty -= e.deltaY; apply(); mark(null); }
+    }, { passive: false });
+
+    // Keyboard
+    stage.addEventListener('keydown', e => {
+      const c = centre(), k = e.key, step = 80;
+      if (k === '+' || k === '=') zoomAt(c.x, c.y, s * 1.35, true);
+      else if (k === '-' || k === '_') zoomAt(c.x, c.y, s / 1.35, true);
+      else if (k === '0') fit(true);
+      else if (k.startsWith('Arrow')) { tx += k === 'ArrowLeft' ? step : k === 'ArrowRight' ? -step : 0; ty += k === 'ArrowUp' ? step : k === 'ArrowDown' ? -step : 0; apply(true); mark(null); }
+      else return;
+      e.preventDefault();
+    });
+
+    // Buttons
+    $$('[data-pt-go]', vw).forEach(b => b.addEventListener('click', () => goTo(b.dataset.ptGo, true)));
+    $$('[data-pt-z]', vw).forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      const c = centre(), z = b.dataset.ptZ;
+      if (z === 'in') zoomAt(c.x, c.y, s * 1.4, true);
+      else if (z === 'out') zoomAt(c.x, c.y, s / 1.4, true);
+      else if (z === 'fit') fit(true);
+      else if (z === 'full') setFull(!full);
+      else if (z === 'close') setFull(false);
+    }));
+
+    // Full screen (moved to <body> so nothing on the page can clip it)
+    let tipT;
+    function setFull(on) {
+      if (on === full) return;
+      full = on;
+      if (on) { vw.parentNode.insertBefore(home, vw); document.body.appendChild(vw); }
+      else if (home.parentNode) { home.parentNode.insertBefore(vw, home); home.remove(); }
+      vw.classList.toggle('is-full', on);
+      document.documentElement.classList.toggle('pt-lock', on);
+      const fb = $('.pt-zoom [data-pt-z="full"]', vw);
+      fb.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      requestAnimationFrame(() => {
+        mode && mode !== 'all' ? goTo(mode, false) : fit(false);
+        if (on) {
+          stage.focus({ preventScroll: true });
+          vw.classList.add('show-tip'); clearTimeout(tipT); tipT = setTimeout(() => vw.classList.remove('show-tip'), 2600);
+        } else vw.scrollIntoView({ block: 'center' });
+      });
+    }
+    addEventListener('keydown', e => { if (full && e.key === 'Escape') setFull(false); });
+    addEventListener('hashchange', () => { if (full) setFull(false); });
+
+    // Tree / List
+    $$('[data-pt-mode]', sec).forEach(b => b.addEventListener('click', () => {
+      $$('[data-pt-mode]', sec).forEach(x => x.setAttribute('aria-selected', x === b));
+      $$('[data-pt-panel]', sec).forEach(p => p.hidden = p.dataset.ptPanel !== b.dataset.ptMode);
+      $('.pt-how', sec).style.visibility = b.dataset.ptMode === 'tree' ? '' : 'hidden';
+      if (b.dataset.ptMode === 'tree') requestAnimationFrame(() => fit(false));
+    }));
+
+    // Fit once the Research page is visible, and again whenever the box changes size
+    new ResizeObserver(() => {
+      if (!stage.clientWidth || !stage.clientHeight) return;
+      calcFit();
+      if (!ready || mode === 'all') { ready = true; fit(false); }
+      else if (mode) goTo(mode, false); else apply(false);
+    }).observe(stage);
   })();
 
   route();
