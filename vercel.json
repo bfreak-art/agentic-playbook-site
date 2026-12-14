@@ -3,27 +3,27 @@
   "rewrites": [
     {
       "source": "/founders",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/accelerators",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/professionals",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/research",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/startup-playbook",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
