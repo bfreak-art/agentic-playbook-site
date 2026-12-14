@@ -20,6 +20,10 @@
     {
       "source": "/research",
       "destination": "/index.html"
+    },
+    {
+      "source": "/startup-playbook",
+      "destination": "/index.html"
     }
   ]
 }
