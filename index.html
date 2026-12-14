@@ -494,6 +494,15 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
 .ak-b{display:block}
 .ak-b>p:first-child{font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;color:inherit}
 .ak-save{white-space:nowrap}
+
+/* Startup Playbook card (Dec 2026) */
+.spb{display:grid;gap:1.5rem;padding:2rem;align-items:center}
+@media(min-width:900px){.spb{grid-template-columns:1.4fr 1fr;padding:2.5rem 3rem}}
+.spb-price{margin:1rem 0 0;font-size:.85rem;color:#7fe8d4}
+.spb-cta{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+@media(min-width:900px){.spb-cta{align-items:flex-end}}
+.spb-link{font-size:.9rem;color:var(--color-muted-foreground);text-decoration:underline;text-underline-offset:3px}
+.spb-link:hover{color:#F4F6FF}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -808,6 +817,13 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
     </div>
   </section>
 
+  <section id="playbook" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 md:pb-28">
+    <div class="reveal window spb">
+      <div><p class="eyebrow">New · early access</p><h2 class="mt-3 text-4xl leading-tight">The Startup Playbook</h2><p class="mt-3 text-muted-foreground">Your startup in one place: a clear path from idea to growth, the founder tools that work, and your decisions saved as you go.</p><p class="spb-price">Free for early testers · £20 a month later · included with every 1:1 tutorial</p></div>
+      <div class="spb-cta"><a class="btn-hero" href="https://www.linkedin.com/in/jakub-stadnik-artist" data-linkedin target="_blank" rel="noopener">Ask for early access</a><a class="spb-link" href="https://claude.ai/artifact/EZfK4YhKTcGStqUm1yCXeE" data-playbook target="_blank" rel="noopener">I have an access code</a></div>
+    </div>
+  </section>
+
   <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="reveal mb-10 max-w-3xl">
       <p class="eyebrow mb-4">Questions</p>
@@ -952,6 +968,13 @@ html.pt-lock,html.pt-lock body{overflow:hidden}
         <p class="mt-1 text-sm font-normal opacity-80">free workshops left</p>
         <div class="mt-4 flex gap-1.5" data-segs="workshops"></div>
       </div>
+    </div>
+  </section>
+
+  <section id="playbook-acc" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 md:pb-28">
+    <div class="reveal window spb">
+      <div><p class="eyebrow">Included with workshops</p><h2 class="mt-3 text-4xl leading-tight">The Startup Playbook, free for your cohort</h2><p class="mt-3 text-muted-foreground">Every founder in the workshop gets early access: a clear path from idea to growth, the founder tools that work, and their decisions saved as they go.</p><p class="spb-price">£20 a month later</p></div>
+      <div class="spb-cta"><a class="btn-hero" href="https://www.linkedin.com/in/jakub-stadnik-artist" data-linkedin target="_blank" rel="noopener">Ask me about it</a><a class="spb-link" href="https://claude.ai/artifact/EZfK4YhKTcGStqUm1yCXeE" data-playbook target="_blank" rel="noopener">I have an access code</a></div>
     </div>
   </section>
 
@@ -1310,6 +1333,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/jakub-stadnik-artist",
   // Research page video: paste the EMBED url (YouTube: https://www.youtube.com/embed/XXXX). Leave "" to show the placeholder.
   video: "",
+  playbook: "https://claude.ai/artifact/EZfK4YhKTcGStqUm1yCXeE",   // The Startup Playbook app (access codes are checked inside the app)
   // Google Forms: the public link of each form (the "Send" link). The site only links to them, so nothing can get lost.
   forms: {
     founders: "https://docs.google.com/forms/d/e/1FAIpQLScuRoI6nuQMH3z09Mt-EZqj97YDctQiTu8ZjcqhKCMkToQBwQ/viewform",
@@ -1326,6 +1350,7 @@ const CONFIG = {
 
   // Contact details
   $$('[data-linkedin]').forEach(a => a.href = CONFIG.linkedin);
+  $$('[data-playbook]').forEach(a => a.href = CONFIG.playbook);
   $$('[data-email-text]').forEach(e => e.textContent = CONFIG.email);
   $$('[data-email-link]').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
   const copyBtn = $('[data-copy-email]');
@@ -1460,7 +1485,7 @@ const CONFIG = {
 
   // Views (hash, or /founders path on your own domain)
   const views = ['welcome', 'founders', 'professionals', 'accelerators', 'research', 'about'];
-  const owner = { agents: 'founders', 'agents-pro': 'professionals', 'problem-tree': 'research', apply: 'founders', request: 'accelerators', enquire: 'professionals', feedback: 'about', home: 'welcome', report: 'about', choose: 'welcome' };
+  const owner = { playbook: 'founders', 'playbook-acc': 'accelerators', agents: 'founders', 'agents-pro': 'professionals', 'problem-tree': 'research', apply: 'founders', request: 'accelerators', enquire: 'professionals', feedback: 'about', home: 'welcome', report: 'about', choose: 'welcome' };
   let current = null;
   function route() {
     const h = location.hash.replace('#', '');
