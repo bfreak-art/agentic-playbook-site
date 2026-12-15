@@ -585,6 +585,10 @@ body.is-spb #contact{display:none}
 @media(max-width:639px){.spb-hero .spb-eb{padding-right:2.75rem}}
 .two-c .two-ic svg{width:2.4rem;height:2.4rem}
 .spb-more{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem;color:#ffb27a}
+.vid-s{padding-top:2.5rem;padding-bottom:2.5rem}
+@media(min-width:768px){.vid-s{padding-top:4rem;padding-bottom:4rem}}
+.vid{max-width:60rem;margin:0 auto;aspect-ratio:16/9;border-radius:1.5rem;overflow:hidden;background:#0C1230;border:1px solid rgba(143,184,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.vid-v{width:100%;height:100%;display:block;object-fit:cover;background:#0C1230}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1018,6 +1022,10 @@ body.is-spb #contact{display:none}
     </div>
   </section>
 
+  <section class="vs vid-s">
+    <div class="vid reveal"><video class="vid-v" src="video/intro.mp4" poster="video/intro-poster.jpg" controls muted loop playsinline preload="none" aria-label="One-minute introduction to The Agentic Playbook"></video></div>
+  </section>
+
   <section class="vs ">
     <div class="dp reveal">
       <div class="dp-copy">
@@ -1082,6 +1090,10 @@ body.is-spb #contact{display:none}
       </div>
       <div class="vh-art"><canvas class="core" data-core="cluster" aria-hidden="true"></canvas><span class="chip-f" style="--x:4%;--y:10%;--d:0s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Pilot · 3 hours</span><span class="chip-f" style="--x:62%;--y:44%;--d:1.6s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>6 modules</span><span class="chip-f" style="--x:8%;--y:80%;--d:3.1s"><span class="chip-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i3" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Up to 20 founders</span></div>
     </div>
+  </section>
+
+  <section class="vs vid-s">
+    <div class="vid reveal"><video class="vid-v" src="video/intro.mp4" poster="video/intro-poster.jpg" controls muted loop playsinline preload="none" aria-label="One-minute introduction to The Agentic Playbook"></video></div>
   </section>
 
   <section class="vs ">
@@ -2045,6 +2057,14 @@ const CONFIG = {
   route();
   observe();
 })();
+
+  // intro video: play muted while on screen, pause when scrolled away; respect a manual pause
+  (function(){ const vids=[...document.querySelectorAll('.vid-v')]; if(!vids.length||!('IntersectionObserver' in window)) return;
+    const vo=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=.5){ v.preload='auto'; if(v.paused&&!v.dataset.userPaused) v.play().catch(()=>{}); }
+      else if(!v.paused){ v.dataset.auto='1'; v.pause(); } }),{threshold:[0,.5]});
+    vids.forEach(v=>{ v.addEventListener('pause',()=>{ if(v.dataset.auto) delete v.dataset.auto; else v.dataset.userPaused='1'; });
+      v.addEventListener('play',()=>{ delete v.dataset.userPaused; }); vo.observe(v); }); })();
 </script>
 </body>
 </html>
