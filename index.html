@@ -1177,8 +1177,8 @@ body.is-spb #contact{display:none}
     </div>
   </section>
 
-  <!-- Video -->
-  <section class="mx-auto max-w-4xl px-5 pb-16">
+  <!-- Video: hidden until CONFIG.video is set -->
+  <section id="research-video" class="mx-auto max-w-4xl px-5 pb-16" hidden>
     <div class="reveal window overflow-hidden p-4">
       <div data-video style="aspect-ratio:16/9" class="flex w-full items-center justify-center rounded-xl bg-background/50 text-center">
         <div class="px-6 py-10">
@@ -1738,6 +1738,7 @@ const CONFIG = {
   (function () {
     const box = $('[data-video]');
     if (!box || !CONFIG.video) return;
+    const vs = document.getElementById('research-video'); if (vs) vs.hidden = false;
     box.innerHTML = '';
     box.classList.remove('flex', 'items-center', 'justify-center', 'text-center', 'bg-background/50');
     const f = document.createElement('iframe');
