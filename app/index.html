@@ -678,6 +678,27 @@ details.helpq ul{margin:6px 0 0;padding:12px 16px 12px 32px;border-radius:16px;b
 .st6.done .sf{fill:rgba(236,230,218,.55)}.st6.done .si{fill:var(--ink)}.st6.done .sn{fill:var(--ink)}
 .you circle,.you path{fill:var(--ember)}.you{animation:youIn .5s ease .2s both}@keyframes youIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .row.lv{justify-content:center}
+
+.stg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}.stg{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--ember);color:var(--ink);font-weight:500;font-size:.9rem}
+.tbox{display:inline-flex;align-items:center;gap:5px;color:var(--ash);font-size:.85rem}.tbox .ic{fill:var(--ash)}
+.gates{display:flex;gap:8px;margin:10px 0 4px}.gt{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;border:1px solid rgba(236,230,218,.14);background:rgba(236,230,218,.04);color:var(--ash);font-size:.8rem}
+.gt .ic{fill:var(--ash)}.gt b{font-weight:500}.gt.cur{border-color:var(--ember);background:rgba(255,139,69,.16);color:var(--bone);box-shadow:0 0 18px rgba(255,139,69,.25)}.gt.cur .ic{fill:var(--ember)}
+.gt.open{background:rgba(236,230,218,.75);color:var(--ink);border-color:transparent}.gt.open .ic{fill:var(--ink)}
+.journey{list-style:none;padding:0}.journey .step{list-style:none}.journey .sx,.evi .sx{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(236,230,218,.3);font-size:.85rem;color:var(--bone)}
+.journey .step.now .sx{background:var(--ember);border-color:var(--ember);color:var(--ink)}.journey .step.on .sx,.evi .ev.on .sx{background:rgba(236,230,218,.8);border-color:transparent}.journey .step.on .sx .ic,.evi .ev.on .sx .ic{fill:var(--ink)}
+.journey .step.on .ft>span:first-child{color:var(--ash)}.journey .step.now>details{background:rgba(255,139,69,.07)}
+.journey summary{gap:12px}.how b{color:var(--bone);font-weight:500}
+label.f.out>span{display:inline-flex;gap:6px;align-items:center;color:var(--ember)}label.f.out .ic{fill:var(--ember)}
+.done-l{display:inline-flex;gap:6px;align-items:center;color:#7fdc9f;font-size:.95rem}.done-l .ic{fill:#7fdc9f}
+.evi{list-style:none;padding:0}.evi .ev{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(236,230,218,.08)}.evi .ev:last-child{border-bottom:0}
+.evh{display:flex;gap:12px;align-items:flex-start}.evh p{margin:3px 0 0}.evi .sx .ic{fill:var(--ash)}.evi .ev.on .evh p{color:var(--ash)}
+.evi .btn[disabled]{opacity:.45;cursor:not-allowed}.sent{font-size:1rem;margin:4px 0 0}
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wr>details{background:var(--glass-2);border:1px solid var(--gline);border-radius:18px}.wr>details[open]{grid-column:1/-1}
+.wr>details>summary{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;min-height:96px}.wr>details>summary .car{display:none}.wr>details>summary .pill{position:absolute;top:12px;right:12px}.wr>details{position:relative}
+@media (min-width:900px){.wr{grid-template-columns:repeat(3,1fr)}}
+.unl{display:flex;gap:12px;align-items:flex-start;margin:12px 0;border-color:rgba(255,139,69,.5)!important;background:rgba(255,139,69,.10)!important;animation:lineIn .35s ease both}.unl b{display:block;margin:2px 0}.unl p{margin:4px 0}
+.tabs a.fresh{position:relative}.tabs a.fresh::after{content:'';position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--ember)}
+.tabs .tb{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(76px,88px);width:auto}.tabs a[hidden]{display:none}
 </style>
 
 <header class="top">
@@ -992,6 +1013,17 @@ function sentenceHTML(){
 const ventureStarted = () => { const v = state.venture; return !!(v.name || v.customer || v.problem || v.idea || v.know || v.frustration || (v.setup && v.start)); };
 
 /* ---------- visual layer ---------- */
+
+const ACT_T = {
+  s1:['List what you know, whom you know and what you care about','Write down at least ten problems','Watch three people do the task','Write your top problems as one sentence each','Score your problems against fixed criteria','Find out who already solves it, and size the first group','Describe your top problem to three people who know the field','List and rank what must be true'],
+  s2:['Write down your test before the first interview','Narrow down to one specific group','Find ten people who lived the problem recently','Interview them about their past, not your idea','Ask “why” until each story makes sense','Record their exact words','Ask each person for a next step','Compare the results with your target, then decide'],
+  s3:['Write three versions of your promise','Sketch three different solutions and show them','Name your riskiest solution assumption','Choose the cheapest test that could prove you wrong','Set a target number before you run the test','Ask for a commitment that costs them something','Serve your first customers by hand','Compare the results with your target, then decide'],
+  s4:['Set a real price and charge it','Make the first sales yourself','Find out who decides and who pays','Ask where each buyer is in their decision','Test three channels, then pick one','Build one page with one clear action','Work out the numbers for one customer','Work out your break-even and runway'],
+  s5:['Pick one number that shows customer value','Track customers by the month they joined','Ask 40 active users the “very disappointed” question','Interview ten recent buyers and ten who left','Cut what doesn’t work and double down on what does','Shorten the path to the first moment of value','Make one change at a time and measure it','Book a decision point every six to eight weeks'],
+  s6:['Put more into the channel that works, and watch the cost','Write down your key processes','Hire for the gaps and redefine your own job','Write down the behaviours you hire and reward for','Set three goals for this quarter','Run monthly accounts and a rolling forecast','Choose one direction of growth for this year','Plan who decides and who speaks in a crisis']
+};
+STAGES.forEach(s => (ACT_T[s.id] || []).forEach((x, i) => { const a = s.actions && s.actions[i]; if (a && !a.how) { a.how = a.t; a.t = x; } }));
+const ACT_OUT = {'s1-a0':'Art workshops, six years in sales, local café owners','s1-a1':'Added four more after a week of noting complaints','s1-a2':'Watched three hosts run a workshop: all copied attendee emails by hand','s1-a3':'Workshop hosts struggle to fill seats when booking opens, and today they post in WhatsApp groups','s1-a4':'Top three by score: no-shows, filling seats, finding venues','s1-a5':'Two apps try it, both too expensive for small hosts. About 4,000 hosts in London','s1-a6':'Asked three venue owners. All asked who pays the fee','s1-a7':'Riskiest: hosts will pay a monthly fee'};
 const STAGE_ICON = {s1:'compass',s2:'magnifying-glass',s3:'puzzle-piece',s4:'coins',s5:'target',s6:'rocket-launch'};
 const TRACK_ICON = {'Founder':'user-circle','Money':'piggy-bank','Market and go-to-market':'megaphone','Team and legal':'handshake'};
 const TOOL_ICON = {'pricing':'thermometer','spin':'chat-teardrop-text','bullseye':'crosshair','unit-econ':'calculator','cash-runway':'wallet','rich-king':'crown','north-star':'star-four','cohorts':'chart-line-up','pmf-40':'gauge','ice':'list-numbers','okrs':'flag-banner','ansoff':'grid-four','effectuation':'backpack','trend-analysis':'trend-up','weighted-criteria':'sliders-horizontal','road-test':'road-horizon','market-sizing':'chart-pie-slice','assumption-ranking':'ranking','scientific-founder':'atom','idea-sources':'lightbulb','pre-mortem':'shield-warning','mom-test':'chats-circle','jtbd':'user-focus','experiment-map':'table','segment-check':'users-three','painkiller':'pill','saturation':'hourglass-medium','ost':'tree-structure','positioning5':'map-pin',"headline":"quotes","vpc":"squares-four","four-risks":"warning-diamond","test-menu":"list-dashes","lean-canvas":"layout","analogs":"arrows-left-right","dtdns":"hand-heart","design-sprint":"lightning","wtp-first":"tag"};
@@ -1075,9 +1107,10 @@ function viewRoadmap(){
   return out;
 }
 function toolChips(ids){ return ids && ids.length ? '<div class="row">' + ids.map(id => '<button class="chip" data-act="open-tool" data-tool="' + id + '">' + ic(TOOL_ICON[id] || 'wrench', 'sm') + esc(TOOLS[id].n) + '</button>').join('') + '</div>' : ''; }
+const showAssumptions = () => state.assumptions.items.length > 0 || !!state.progress.actions['s1-a6'] || !!state.progress.actions['s1-a7'] || actDone(STAGES[0]) >= 6;
 function assumptionsBlock(){
   const items = ranked(), top = items[0];
-  let out = '<section id="assumptions"><div class="sech">' + tile('ranking') + '<h2>Assumptions, ranked</h2><span class="pill">' + items.length + '</span></div>';
+  let out = '<section id="assumptions"><div class="sech">' + tile('ranking') + '<h2>Your assumptions</h2><span class="pill">' + items.length + '</span></div><p class="cap">Every idea rests on guesses. Write each one down and score it. The riskiest rises to the top, and that is what you test first in Stage 2.</p>';
   if (!items.length) out += '<div class="win"><p class="cap">None yet. Add the first thing that must be true for this idea to work.</p></div>';
   else {
     out += '<div class="win accent">' + ARCS + '<span class="cap">Test this first</span><p class="first" id="as-top">' + esc(top.text || 'New assumption') + '</p><div class="row"><button class="btn primary" data-act="plan-test" data-id="' + top.id + '"><span class="spark"></span>Plan a test</button></div></div>';
@@ -1089,26 +1122,53 @@ function assumptionsBlock(){
   }
   return out + '<div class="row"><button class="btn" data-act="add-as">Add an assumption</button></div></section>';
 }
+const PROOF = {
+  's1-e0': {fields:[['customer','Who has the problem','e.g. Freelance designers'],['problem','What they struggle with','e.g. getting paid on time'],['situation','When it bites','e.g. a client ignores the second reminder'],['workaround','What they do today','e.g. chase by email and a spreadsheet']]},
+  's1-e1': {field:['whyMe','Why you are the one','e.g. I ran workshops for six years and lived this problem']},
+  's1-e4': {as:3}
+};
+function proofOK(k){
+  const p = PROOF[k], v = state.venture;
+  if (p && p.fields) return p.fields.every(f => (v[f[0]] || '').trim());
+  if (p && p.field) return (v[p.field[0]] || '').trim().length > 3;
+  if (p && p.as) return state.assumptions.items.length >= p.as;
+  return (state.progress.notes[k.replace('-e', '-p')] || '').trim().length > 4;
+}
 function evidenceHTML(s, title){
   const e = evDone(s), en = s.evidence.length;
-  return '<section id="evidence"><div class="sech">' + tile('seal-check') + '<h2>' + esc(title) + '</h2><span class="pill" id="ev-count">' + (e === en ? 'Gate passed' : e + ' of ' + en) + '</span></div><ul class="win list check">'
-    + s.evidence.map((t, i) => { const k = s.id + '-e' + i, on = !!state.progress.evidence[k]; return '<li><input type="checkbox" id="cb-' + k + '" data-k="evidence" data-id="' + k + '"' + (on ? ' checked' : '') + '><label for="cb-' + k + '">' + esc(t) + '</label></li>'; }).join('') + '</ul>' + (s.evNote ? '<p class="note">' + esc(s.evNote) + '</p>' : '') + '<p class="cap">Tick only what you can show.</p></section>';
+  return '<section id="evidence"><div class="sech">' + tile('flag-checkered') + '<h2>' + esc(title) + '</h2><span class="pill" id="ev-count">' + (e === en ? 'Gate passed' : e + ' of ' + en) + '</span></div>'
+    + '<p class="cap">This is your gate. Show the proof for each point, then mark it proven. When every point is proven, you level up.</p><ol class="win list evi">'
+    + s.evidence.map((x, i) => { const k = s.id + '-e' + i, on = !!state.progress.evidence[k], p = PROOF[k], v = state.venture, pk = s.id + '-p' + i;
+      let box;
+      if (p && p.fields) box = '<div class="grid2">' + p.fields.map(f => '<label class="f">' + f[1] + '<input type="text" id="pv-' + f[0] + '" data-v="' + f[0] + '" value="' + esc(v[f[0]] || '') + '" placeholder="' + esc(f[2]) + '"></label>').join('') + '</div><p class="lede sent" id="v-sentence">' + sentenceHTML() + '</p>';
+      else if (p && p.field) box = '<label class="f">' + p.field[1] + '<textarea id="pv-' + p.field[0] + '" data-v="' + p.field[0] + '" rows="2" placeholder="' + esc(p.field[2]) + '">' + esc(v[p.field[0]] || '') + '</textarea></label>';
+      else if (p && p.as) box = '<p class="cap">' + (showAssumptions() ? state.assumptions.items.length + ' assumptions written. Write and score at least three in your assumptions list above.' : 'You write these in step 8, “List and rank what must be true”.') + '</p>';
+      else box = '<label class="f"><span>Your proof</span><textarea id="nt-' + pk + '" data-note="' + pk + '" rows="2" placeholder="What you can show someone">' + esc(state.progress.notes[pk] || '') + '</textarea></label>';
+      return '<li class="ev' + (on ? ' on' : '') + '"><div class="evh"><span class="sx">' + (on ? ic('check', 'sm') : ic('lock-simple', 'sm')) + '</span><p>' + esc(x) + '</p></div>' + (on ? '' : box)
+        + '<div class="row">' + (on ? '<span class="done-l">' + ic('seal-check', 'sm') + 'Proven</span><button class="tl" data-act="ev-ok" data-id="' + k + '">Undo</button>' : '<button class="btn" data-act="ev-ok" data-id="' + k + '"' + (proofOK(k) ? '' : ' disabled') + '>' + ic('seal-check', 'sm') + 'Mark as proven</button>') + '</div></li>'; }).join('')
+    + '</ol>' + (s.evNote ? '<p class="note">' + esc(s.evNote) + '</p>' : '') + '</section>';
+}
+function evButtons(){ document.querySelectorAll('[data-act="ev-ok"]').forEach(b => { if (!state.progress.evidence[b.dataset.id]) b.disabled = !proofOK(b.dataset.id); }); }
+function gatesStrip(s){
+  return '<div class="gates" role="list" aria-label="The five gates">' + STAGES.slice(0, 5).map(g => { const p = passed(g), c = g.id === s.id;
+    return '<span role="listitem" class="gt' + (p ? ' open' : c ? ' cur' : '') + '" aria-label="Gate ' + g.n + (p ? ', passed' : c ? ', this stage' : ', locked') + '">' + ic(p ? 'check' : 'lock-simple', 'sm') + '<b>' + g.n + '</b></span>'; }).join('') + '</div>';
 }
 function viewStage(n){
   const s = STAGES.find(x => x.n === n) || STAGES[0];
   const nav = '<div class="row"><a class="chip" href="#roadmap">Roadmap</a>' + (s.n > 1 ? '<a class="chip" href="#stage-' + (s.n - 1) + '">Stage ' + (s.n - 1) + '</a>' : '') + (s.n < 6 ? '<a class="chip" href="#stage-' + (s.n + 1) + '">Stage ' + (s.n + 1) + '</a>' : '') + '</div>';
   const e = evDone(s), en = s.evidence ? s.evidence.length : 0;
-  const head = '<section>' + pic(s.id, 'band') + '<div class="sech">' + tile(STAGE_ICON[s.id], 'lg') + '<div class="grow"><p class="cap">Stage ' + s.n + ' · ' + esc(s.time) + (s.full && /\d/.test(s.time) ? ' (indicative)' : '') + '</p><h1>' + esc(s.name) + '</h1></div></div>'
-    + '<div class="win light gate"><div class="sech">' + tile('flag-checkered', 'sm') + '<span class="cap grow">The gate</span>' + (s.evidence ? '<span class="pill" id="gate-pill">' + (e === en ? 'Passed' : e + ' of ' + en) + '</span>' : '') + '</div><p class="gate-line">' + esc(s.gate) + '</p>'
-    + (s.evidence ? '<span class="bar"><i id="gate-bar" style="width:' + pct(e, en) + '%"></i></span>' : '') + '</div>';
-  if (!s.full) return head + '</section>' + (s.evidence ? evidenceHTML(s, s.evTitle || 'Evidence to move on') : '') + nav;
+  const top = '<section>' + pic(s.id, 'band') + '<div class="sech">' + tile(STAGE_ICON[s.id], 'lg') + '<div class="grow"><p class="stg-row"><span class="stg">Stage ' + s.n + '</span><span class="tbox">' + ic('timer', 'sm') + esc(s.time) + (s.full && /\d/.test(s.time) ? ' · indicative' : '') + '</span></p><h1>' + esc(s.name) + '</h1></div></div>';
+  const gate = '<div class="win light gate"><div class="sech">' + tile('flag-checkered', 'sm') + '<span class="cap grow">' + (s.n < 6 ? 'Gate ' + s.n + ': you move on when' : 'Healthy growth looks like') + '</span>' + (s.evidence ? '<span class="pill" id="gate-pill">' + (e === en ? 'Passed' : e + ' of ' + en) + '</span>' : '') + '</div>' + gatesStrip(s) + '<p class="gate-line">' + esc(s.gate) + '</p>'
+    + (s.evidence ? '<span class="bar"><i id="gate-bar" style="width:' + pct(e, en) + '%"></i></span>' : '') + '<a class="tl" href="#evidence">Show your evidence</a></div>';
+  const head = top + gate;
+  if (!s.full) return head + '</section>' + (s.evidence ? evidenceHTML(s, s.evTitle || 'Show your evidence') : '') + nav;
   const v = state.venture, br = v.type && BRANCH[v.type] && BRANCH[v.type][s.id];
   const fn = s.fundNote ? (s.fundNote[v.funding] ? '<p class="note"><span class="cap">Your funding path</span><br>' + esc(s.fundNote[v.funding]) + '</p>' : '<p class="note"><span class="cap">Your funding path</span><br>Not recorded yet. <a class="tl" href="#fork">Decide at the fork</a></p>') : '';
-  let out = head + '<div class="win list">' + fold(s.id + '-about', 'info', 'About this stage', '', '<p><span class="cap">Goal</span><br>' + esc(s.goal) + '</p><p><span class="cap">You arrive with</span><br>' + esc(s.arrive) + '</p>' + (br ? '<p class="note"><span class="cap">For a ' + esc(TYPES[v.type].toLowerCase()) + '</span><br>' + esc(br) + '</p>' : '') + fn) + '</div></section>';
-  out += '<section><div class="sech">' + tile('list-checks') + '<h2>Actions</h2><span class="pill" id="act-count">' + actDone(s) + ' of ' + s.actions.length + ' done</span></div>' + actList(s.id, s.actions) + '</section>';
-  if (s.id === 's1') out += assumptionsBlock();
-  out += evidenceHTML(s, s.evTitle || 'Evidence to move on');
-  out += '<section><div class="sech">' + tile('clipboard-text') + '<h2>Worth reading before you move on</h2></div><div class="win list">'
+  let out = top + '<div class="win list">' + fold(s.id + '-about', 'info', 'About this stage', '', '<p><span class="cap">Goal</span><br>' + esc(s.goal) + '</p><p><span class="cap">You arrive with</span><br>' + esc(s.arrive) + '</p>' + (br ? '<p class="note"><span class="cap">For a ' + esc(TYPES[v.type].toLowerCase()) + '</span><br>' + esc(br) + '</p>' : '') + fn, true) + '</div>' + gate + '</section>';
+  out += '<section id="steps"><div class="sech">' + tile('list-checks') + '<h2>Your steps</h2><span class="pill" id="act-count">' + actDone(s) + ' of ' + s.actions.length + ' done</span></div><p class="cap">Do each step in the real world, write down what happened, then mark it done.</p>' + actList(s.id, s.actions) + '</section>';
+  if (s.id === 's1' && showAssumptions()) out += assumptionsBlock();
+  out += evidenceHTML(s, s.evTitle && s.n === 6 ? s.evTitle : 'Show your evidence');
+  out += '<section><div class="sech">' + tile('clipboard-text') + '<h2>Worth reading before you move on</h2></div><div class="wr">'
     + thinkFold(s.id, s.think)
     + fold(s.id + '-stop', 'signpost', s.stopLabel || 'Pivot or stop when', '', '<ul class="plain">' + s.stop.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' + (s.stopNote ? '<p>' + esc(s.stopNote) + '</p>' : ''))
     + fold(s.id + '-mistakes', 'warning', 'Common mistakes', String(s.mistakes.length), '<ul class="plain">' + s.mistakes.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>')
@@ -1177,11 +1237,24 @@ function render(scrollTop){
   store.pendingRender = false; const r = route(); const app = $('#app');
   app.innerHTML = r.tab === 'stage' ? viewStage(r.n) : r.tab === 'tests' ? viewTests() : r.tab === 'library' ? (r.tool ? viewTool(r.tool) : viewLibrary()) : r.tab === 'venture' ? viewVenture() + viewMemory() : r.page === 'rhythm' ? viewRhythm() : viewRoadmap();
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === r.tab; if (on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if (a.dataset.tab === 'stage') a.setAttribute('href', '#stage-' + (r.tab === 'stage' ? r.n : currentStage().n)); });
-  growAll(app);
+  growAll(app); tabsApply(); setTimeout(unlockCheck, 0);
   if (r.anchor) { const el = document.getElementById(r.anchor); if (el) el.scrollIntoView({block:'start'}); } else if (scrollTop) window.scrollTo(0, 0);
   tourApply();
 }
 window.addEventListener('hashchange', ev => { try { const o = new URL(ev.oldURL).hash, n = location.hash; if (/^#tool-/.test(n) && !/^#tool-/.test(o)) store.navBack = o || '#roadmap'; } catch(e){} render(true); });
+const UNLOCK = {
+  venture:{t:'Your venture page is open', p:'Everything you have written about your idea, plus your key insights and decisions, in one place.', go:'#venture', ok:() => totalDone() >= 2 || currentStage().n >= 2},
+  library:{t:'The tool library is open', p:'Every framework in the playbook, by stage. You meet them one at a time in your steps; come here to find one again.', go:'#library', ok:() => totalDone() >= 3 || Object.keys(state.work.tools).length > 0 || currentStage().n >= 2},
+  tests:{t:'Tests are open', p:'Each test starts with a guess and a target number, and ends with a decision. You plan your first one for your riskiest assumption.', go:'#tests', ok:() => state.experiments.items.length > 0 || state.assumptions.items.length > 0 || !!state.progress.actions['s1-a7'] || currentStage().n >= 2}
+};
+const totalDone = () => Object.values(state.progress.actions).filter(Boolean).length;
+function tabsApply(){ document.querySelectorAll('.tabs a').forEach(a => { const u = UNLOCK[a.dataset.tab]; a.hidden = !!u && !u.ok(); }); }
+function unlockCheck(){
+  tabsApply(); if (!state.venture.setup || ob) return;
+  const k = Object.keys(UNLOCK).find(x => UNLOCK[x].ok() && !(state.venture.unlockSeen || {})[x]); if (!k || $('#unl')) return;
+  const u = UNLOCK[k], tab = document.querySelector('.tabs a[data-tab="' + k + '"]'); if (tab) tab.classList.add('fresh');
+  $('#app').insertAdjacentHTML('afterbegin', '<div class="win unl" id="unl" role="status">' + tile('sparkle', 'sm') + '<div class="grow"><p class="cap">New</p><b>' + esc(u.t) + '</b><p>' + esc(u.p) + '</p><div class="row"><button class="btn sm primary" data-act="unl-ok" data-k="' + k + '" data-go="' + u.go + '">Show me</button><button class="tl" data-act="unl-ok" data-k="' + k + '">Got it</button></div></div></div>');
+}
 function refreshCounts(){
   const r = route(); if (r.tab !== 'stage') return; const s = STAGES.find(x => x.n === r.n); if (!s || !s.evidence) return;
   const ac = $('#act-count'); if (ac && s.actions) ac.textContent = actDone(s) + ' of ' + s.actions.length + ' done';
@@ -1397,7 +1470,7 @@ async function whyFollow(a){
   return q;
 }
 const ACT_DYN = {
-  's1-a1': (a, done) => { if (done) return a; const n = lines(state.venture.frustration).length; return {t:'Find more problems worth solving', d:'You have ' + n + ' so far. ' + a.d}; }
+  's1-a1': (a, done) => { if (done) return a; const n = lines(state.venture.frustration).length; return Object.assign({}, a, {t:'Find more problems worth solving', sub:n + ' of 10 so far'}); }
 };
 const actView = (k, a) => ACT_DYN[k] ? ACT_DYN[k](a, !!state.progress.actions[k]) : a;
 function autoTicks(){
@@ -1532,6 +1605,7 @@ function obAction(act, b){
     else if (location.hash === to) render(true); else location.hash = to;
   }
 }
+document.getElementById('app').addEventListener('input', ev => { if (ev.target.dataset && ev.target.dataset.v) setTimeout(evButtons, 0); });
 $('#ob').addEventListener('input', ev => {
   const t = ev.target;
   if (t.classList.contains('li-in') && ob) { ob.list[+t.dataset.li] = t.value.replace(/\n/g, ' '); listSave(); grow(t); aiRefresh(); return; }
@@ -2128,9 +2202,17 @@ Object.assign(WS, {
 /* ---------- v13: funding fork, rhythm and tracks ---------- */
 function actList(sid, actions){
   if (sid === 's1') autoTicks();
-  return '<ul class="win list acts">' + actions.map((a0, i) => { const k = sid + '-a' + i, on = !!state.progress.actions[k], a = actView(k, a0);
-    return '<li class="act' + (on ? ' on' : '') + '"><input type="checkbox" id="cb-' + k + '" data-k="actions" data-id="' + k + '"' + (on ? ' checked' : '') + ' aria-label="Done: ' + esc(a.t) + '">'
-      + fold(k, '', esc(a.t), '', '<p>' + esc(a.d) + '</p>' + (a.list ? '<ul class="plain">' + a.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + toolChips(a.tools) + (a.go ? '<div class="row"><a class="tl" href="#' + a.go[0] + '">' + esc(a.go[1]) + '</a></div>' : '')) + '</li>'; }).join('') + '</ul>';
+  const cur = actions.findIndex((a, i) => !state.progress.actions[sid + '-a' + i]);
+  return '<ol class="win list journey">' + actions.map((a0, i) => {
+    const k = sid + '-a' + i, on = !!state.progress.actions[k], a = actView(k, a0), now = i === cur, ok = sid + '-o' + i, ph = ACT_OUT[k];
+    const body = (a.how ? '<p class="how"><b>' + esc(a.how) + '</b> ' + esc(a.d) + '</p>' : '<p>' + esc(a.d) + '</p>') + (a.list ? '<ul class="plain">' + a.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+      + (a.tools && a.tools.length ? '<p class="cap">Tools that help</p>' + toolChips(a.tools) : '') + (a.go ? '<div class="row"><a class="tl" href="#' + a.go[0] + '">' + esc(a.go[1]) + '</a></div>' : '')
+      + (k === 's1-a7' ? '<p class="note">Your assumptions list has appeared below the steps.</p>' : '')
+      + '<label class="f out"><span>' + ic('pencil-simple', 'sm') + 'Your result</span><textarea id="nt-' + ok + '" data-note="' + ok + '" rows="2" placeholder="' + esc(ph ? 'e.g. ' + ph : 'What you did, and what you found') + '">' + esc(state.progress.notes[ok] || '') + '</textarea></label>'
+      + '<div class="row">' + (on ? '<span class="done-l">' + ic('check', 'sm') + 'Done</span><button class="tl" data-act="act-done" data-id="' + k + '">Mark as not done</button>' : '<button class="btn primary" data-act="act-done" data-id="' + k + '"><span class="spark"></span>Mark as done</button>') + '</div>';
+    const open = opened.has(k) || (now && !closed.has(k));
+    return '<li class="step' + (on ? ' on' : '') + (now ? ' now' : '') + '"><details class="fold" data-fold="' + k + '"' + (open ? ' open' : '') + '><summary><span class="sx">' + (on ? ic('check', 'sm') : (i + 1)) + '</span><span class="ft"><span>' + esc(a.t) + '</span>' + (now ? '<span class="fs">' + esc(a.sub || 'Your next step') + '</span>' : a.sub ? '<span class="fs">' + esc(a.sub) + '</span>' : '') + '</span>' + ic('caret-down', 'car') + '</summary><div class="in">' + body + '</div></details></li>';
+  }).join('') + '</ol>';
 }
 const thinkFold = (k0, qs) => fold(k0 + '-think', 'brain', 'Think for yourself', String(qs.length), '<p class="cap">No tool answers these. Write what you actually think.</p>' + qs.map((q, i) => { const k = k0 + '-t' + i; return '<label class="f"><span class="lede" style="font-size:1rem">' + esc(q) + '</span><textarea id="nt-' + k + '" data-note="' + k + '" rows="2" placeholder="Your answer">' + esc(state.progress.notes[k] || '') + '</textarea></label>'; }).join(''));
 function forkHTML(){
@@ -2336,10 +2418,10 @@ document.getElementById('app').addEventListener('click', ev => { if (document.ge
 const TOUR = [
   {hash:'#roadmap', sel:'.spec', t:'The whole path', p:'Six stages, one bar each. A bar fills as you gather the evidence for its gate.'},
   {hash:'#roadmap', sel:'.stage.now', t:'Where you are now', p:'The ember tile marks your current stage. Open it to see its gate and your progress.'},
-  {hash:'#stage-1', sel:'.gate', t:'Read the gate first', p:'Every stage opens with its gate, so you know what you are trying to prove.'},
-  {hash:'#stage-1', sel:'.acts', t:'Do the actions', p:'Each stage is a short list. Open an action to see how to do it and which tools help. Tick it when it is done.'},
+  {hash:'#stage-1', sel:'.gate', t:'Know your gate', p:'Five gates stand between the six stages. This one tells you what you need to prove before you move on.'},
+  {hash:'#stage-1', sel:'.journey', t:'Take your steps', p:'Your next step is open. Do it in the real world, write down what happened, then mark it done inside the step.'},
   {hash:'#stage-1', sel:'#assumptions', t:'Rank your assumptions', p:'Write what must be true for the idea to work and score each one. The riskiest rises to the top.'},
-  {hash:'#stage-1', sel:'#evidence', t:'Tick the evidence', p:'Tick only what you can show. When every line is ticked, the gate is passed.'},
+  {hash:'#stage-1', sel:'#evidence', t:'Show your evidence', p:'Write the proof for each point, then mark it proven. When every point is proven, you pass the gate.'},
   {hash:'#tests', sel:'#tests-top', t:'Plan each test', p:'Write the assumption, the test and the target before you run it. Add the result and your decision after.'},
   {hash:'#library', sel:'#lib-top', t:'Find a tool', p:'Every tool has a card: what it is, when to use it and what it is not for.'},
   {hash:null, sel:'#idea-btn', t:'Keep several ideas', p:'Switch between your ideas or add a new one here. Each keeps its own progress.'},
@@ -2378,7 +2460,7 @@ app.addEventListener('change', ev => {
 app.addEventListener('input', ev => {
   const t = ev.target;
   if (t.tagName === 'TEXTAREA') grow(t);
-  if (t.dataset.note) { state.progress.notes[t.dataset.note] = t.value; save(); }
+  if (t.dataset.note) { state.progress.notes[t.dataset.note] = t.value; save(); evButtons(); }
   else if (t.dataset.as && t.dataset.f === 'text') { const a = state.assumptions.items.find(x => x.id === t.dataset.as); if (a) { a.text = t.value; a.draft = false; save(); const ti = document.getElementById('as-' + a.id + '-title'); if (ti) ti.textContent = a.text || 'New assumption'; const top = ranked()[0], tp = $('#as-top'); if (tp && top) tp.textContent = top.text || 'New assumption'; } }
   else if (t.dataset.ex && t.tagName !== 'SELECT') { const x = state.experiments.items.find(i => i.id === t.dataset.ex); if (x) { x[t.dataset.f] = t.type === 'number' ? (t.value === '' ? null : +t.value) : t.value; x.draft = false; save(); exSummary(x); } }
   else if (t.dataset.v && t.tagName !== 'SELECT') { state.venture[t.dataset.v] = t.value; save(); const s = $('#v-sentence'); if (s) s.innerHTML = sentenceHTML(); }
@@ -2394,6 +2476,9 @@ document.addEventListener('click', ev => {
   else if (act === 'go-back') { location.hash = store.navBack || '#library'; }
   else if (act === 'close-sheet') closeSheet();
   else if (act === 'toggle-menu') toggleMenu();
+  else if (act === 'act-done') { const k = b.dataset.id, on = !state.progress.actions[k]; state.progress.actions[k] = on; if (on) { opened.delete(k); closed.add(k); } else { closed.delete(k); opened.add(k); } save(); const y = window.scrollY; render(); window.scrollTo(0, y); unlockCheck(); }
+  else if (act === 'ev-ok') { const k = b.dataset.id, lv = levelOf(); state.progress.evidence[k] = !state.progress.evidence[k]; save(); const y = window.scrollY; render(); window.scrollTo(0, y); if (levelOf() > lv) setTimeout(() => celebrate(levelOf()), 250); unlockCheck(); }
+  else if (act === 'unl-ok') { const v = state.venture; v.unlockSeen = Object.assign({}, v.unlockSeen, {[b.dataset.k]:1}); save(); const n = $('#unl'); if (n) n.remove(); if (b.dataset.go) location.hash = b.dataset.go; }
   else if (act === 'set-funding') { state.venture.funding = b.dataset.v; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
   else if (act === 'ask-del-idea') { toggleMenu(false); askDelIdea(b.dataset.id); }
   else if (act === 'cf-cancel') closeDelAsk();
