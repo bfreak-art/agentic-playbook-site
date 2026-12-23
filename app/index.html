@@ -725,6 +725,14 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .impc input[type=url]{background:var(--lift);border:0;border-radius:16px;padding:14px 16px;font-size:1.06rem;font-weight:300;color:var(--bone)}.impc input[type=url]:disabled{opacity:.5}
 .sx .ic .t,.found .ic .t,.lrow2 .ic .t{opacity:0}
 .steps-pic{height:clamp(220px,36vh,400px);margin:4px -16px 0}.steps-pic img{-webkit-mask-image:none;mask-image:none}
+
+/* clean picture cards: whole image, no fade */
+.band,.hero{height:auto!important;margin:0 0 6px!important;display:block}
+.band img,.hero img,.steps-pic img,.nowp img{-webkit-mask-image:none!important;mask-image:none!important}
+.band img,.hero img{display:block;width:100%;max-width:560px;height:auto!important;max-height:none!important;aspect-ratio:3/2;object-fit:cover;margin:0 auto;border-radius:22px;border:1px solid rgba(236,230,218,.10);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@media (max-height:700px){.band img{max-width:420px}}
+.steps-pic{margin:4px 0 0!important}
+.nowp img{border-radius:18px}
 </style>
 
 <header class="top">
@@ -1420,7 +1428,7 @@ function obWelcome(){
   const where = store.mode === 'db' ? 'Saved to your account, private to you.' : 'Saved in this browser only.';
   return '<div class="w-a"><div class="w-brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="13" width="5.5" height="9.5" rx="2"/><rect x="9.25" y="8" width="5.5" height="14.5" rx="2"/><rect class="e" x="17" y="1.5" width="5.5" height="21" rx="2"/></svg>Startup Playbook</div>'
     + '<h1 tabindex="-1">Build your startup with confidence and <span class="glow">clarity</span></h1></div>'
-    + '<picture class="hero"><source media="(min-width:900px)" srcset="/app/img/01-computer.webp"><img src="/app/img/01-phone-band.webp" alt="' + IMGALT.hero + '" decoding="async"></picture>'
+    + '<picture class="hero"><source media="(min-width:900px)" srcset="/app/img/01-computer.webp"><img src="/app/img/01-computer.webp" alt="' + IMGALT.hero + '" decoding="async"></picture>'
     + '<div class="w-b"><p class="lede">One clear path from your first idea to a growing business.</p>'
     + '<ul class="chips">' + [['signpost','Next step'],['flask','Test first'],['trend-up','Track progress']].map(x => '<li>' + ic(x[0], 'sm') + x[1] + '</li>').join('') + '</ul>'
     + '<div class="ob-foot"><button class="btn primary" data-act="ob-go"><span class="spark"></span>Start</button><p class="cap">' + ic('lock-simple', 'sm') + 'Setting up takes about 3 minutes. ' + where + '</p></div></div>';
