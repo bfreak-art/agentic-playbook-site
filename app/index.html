@@ -724,6 +724,7 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .note .ic{fill:var(--ember);vertical-align:-3px;margin-right:4px}
 .impc input[type=url]{background:var(--lift);border:0;border-radius:16px;padding:14px 16px;font-size:1.06rem;font-weight:300;color:var(--bone)}.impc input[type=url]:disabled{opacity:.5}
 .sx .ic .t,.found .ic .t,.lrow2 .ic .t{opacity:0}
+.steps-pic{height:clamp(220px,36vh,400px);margin:4px -16px 0}.steps-pic img{-webkit-mask-image:none;mask-image:none}
 </style>
 
 <header class="top">
@@ -1350,8 +1351,8 @@ const LEVELS = ['Explorer','Pathfinder','Problem prover','Solution prover','Busi
 function levelOf(){ let n = 0; for (const s of STAGES) { if (passed(s)) n++; else break; } return n; }
 const levelLabel = n => 'Level ' + (n + 1) + ' · ' + LEVELS[n];
 /* Pictures: Jakub's generated 3D renders (glass and light on deep navy). Wide versions sit in bands above text; text never sits on a picture. */
-const IMGN = {hero:'01', s1:'02', s2:'03', s3:'04', s4:'05', s5:'06', s6:'07', none:'08', problem:'09', idea:'10', stuck:'11', cheer:'12'};
-const IMGALT = {hero:'Three glass blocks rising like a bar chart, the tallest glowing orange', s1:'One glowing orange ball lifted above many glass balls', s2:'A magnifying lens over a grid of tiles, one tile glowing orange', s3:'An orange block sliding into a matching gap in a glass block', s4:'A glass loop with glowing orange beads flowing round it', s5:'Many small blue balls drawn towards one glowing orange ball', s6:'One orange cube at the front of a growing grid of glass cubes', none:'A glass sphere with a small orange spark inside', problem:'A glass block with one cube-shaped space outlined in orange light', idea:'An orange ball at the top of a curved glass track, ready to roll', stuck:'An orange ball in a glass maze, with one way out lit in blue', cheer:'An orange ball bursting through a glass ring in a shower of sparks'};
+const IMGN = {hero:'01', s1:'02', s2:'03', s3:'04', s4:'05', s5:'06', s6:'07', none:'08', problem:'09', idea:'10', stuck:'11', cheer:'12', think:'13', network:'14', runway:'15', why:'16', name:'17', steps:'18'};
+const IMGALT = {hero:'The Founder holding a tablet, with a glowing route of six points rising from it', s1:'One glowing orange ball lifted above many glass balls', s2:'A magnifying lens over a grid of tiles, one tile glowing orange', s3:'An orange block sliding into a matching gap in a glass block', s4:'A glass loop with glowing orange beads flowing round it', s5:'Many small blue balls drawn towards one glowing orange ball', s6:'One orange cube at the front of a growing grid of glass cubes', none:'The Founder sitting cross-legged with a blank notebook, an unlit bulb beside him', problem:'The Founder studying a tangled orange knot through a magnifying glass', idea:'The Founder on a stage holding up a glowing orange cube to rows of empty chairs', stuck:'The Founder running hard on a treadmill with his laptop, going nowhere', cheer:'The Founder striding through an open glass gate in orange confetti while people cheer', think:'The Founder writing on a sticky note, surrounded by dozens of floating notes', network:'The Founder chatting with a circle of six people, glowing lines linking him to each', runway:'The Founder planning at a desk beside a glowing hourglass and a jar of coins', why:'The Founder holding an open compass that points towards a bright star over a city', name:'The Founder about to write on a blank label on a glowing orange box', steps:'The Founder standing on the first of six glass steps, the top step glowing orange'};
 const pic = (k, cls, deco) => '<picture class="pic' + (cls ? ' ' + cls : '') + '"><img src="/app/img/' + (IMGN[k] || '01') + '-computer.webp" alt="' + (deco ? '' : esc(IMGALT[k] || '')) + '"' + (deco ? ' aria-hidden="true"' : '') + ' decoding="async"></picture>';
 const PATHS = {
   none:{t:'No idea yet', d:'No problem picked yet either', scene:'none', qs:['intro','think','knowAsk','know','passions','frustration','paid','network','runway','why','name'], check:0},
@@ -1455,7 +1456,7 @@ function obQuestion(){
   if (q.intro) return obTop(0, obSteps(), false) + ikiSVG('', 'intro')
     + '<div class="stack intro-txt"><p class="cap">Welcome</p><h1 tabindex="-1" class="intro-h"><span class="l1">Let’s help you find a problem worth solving</span> <span class="l2">that you’re <em class="hl">passionate</em> about,</span> <span class="l3">that’s <em class="hl">profitable</em></span> <span class="l4">and <em class="hl">scalable</em>.</span></h1></div>'
     + obNav('<button class="btn primary late" data-act="ob-next"><span class="spark"></span>Next</button>');
-  if (q.info) return obTop(ob.i, obSteps(), false, q.why)
+  if (q.info) return obTop(ob.i, obSteps(), false, q.why) + pic('think', 'band')
     + '<div class="stack"><p class="cap">' + esc(q.sec) + '</p><h1 tabindex="-1" id="ob-h">' + esc(q.q) + '</h1></div>'
     + '<ul class="think">' + q.pts.map(x => '<li>' + tile(x[0]) + '<span>' + esc(x[1]) + '</span></li>').join('') + '</ul>' + obNav();
   if (q.ask) return obTop(ob.i, obSteps(), false, q.why) + ikiSVG(q.iki)
@@ -1467,7 +1468,7 @@ function obQuestion(){
   else field = '<input type="text" id="ob-in" aria-labelledby="ob-h" enterkeyhint="next" autocomplete="off" placeholder="' + esc(egPh(q)) + '" value="' + esc(val) + '">';
   if (q.f === 'customer') field += '<p class="nudge" id="ob-nudge" aria-live="polite">' + esc(broadMsg(val)) + '</p>';
   if (q.f === 'why' && v.whyQ) field += '<div class="follow" id="ob-follow"><p class="cap">' + ic('brain', 'sm') + 'One level deeper</p><p class="fq" id="ob-fq">' + esc(v.whyQ) + '</p><textarea id="ob-in2" rows="2" aria-labelledby="ob-fq" placeholder="Your answer">' + esc(v.whyDeep || '') + '</textarea></div>';
-  const top = obTop(ob.i, obSteps(), false, q.why) + (q.iki ? ikiSVG(q.iki) : pic(state.venture.start, 'band'));
+  const top = obTop(ob.i, obSteps(), false, q.why) + (q.iki ? ikiSVG(q.iki) : pic(IMGN[q.scene] && !STAGES.some(s => s.id === q.scene) ? q.scene : state.venture.start, 'band'));
   const cap = q.iki ? IKI[q.iki] : 'Question ' + obNum(p) + ' of ' + obCount(p);
   return top + '<div class="stack">' + (q.iki ? '' : '<p class="cap">' + esc(cap) + '</p>') + '<h1 tabindex="-1" id="ob-h"' + (q.inputOnly ? ' class="h-sm"' : '') + '>' + esc(q.q) + '</h1>' + (q.inputOnly ? '' : '<p>' + esc(q.h) + '</p>') + (q.wide ? '<p class="wide">' + ic('sparkle', 'sm') + 'Go wide. It doesn’t have to match your other answers.</p>' : '') + ((v.pref || {})[q.f] && (v[q.f] || '').trim() ? '<p class="pref" id="ob-pref">' + ic('sparkle', 'sm') + 'Filled in from your material. Check it, and change anything that isn’t right.</p>' : '') + '</div>' + field + obNav(null, true);
 }
@@ -1494,7 +1495,7 @@ function stepsSVG(cur){
 function obDone(){
   const cur = currentStage(), L = levelOf();
   return '<div class="stack"><p class="cap">Your playbook is ready</p><h1 tabindex="-1">You start at Stage ' + cur.n + ': ' + esc(cur.name.charAt(0).toLowerCase() + cur.name.slice(1)) + '</h1></div>'
-    + stepsSVG(cur)
+    + (cur.n === 1 ? pic('steps', 'band steps-pic') : stepsSVG(cur))
     + '<div class="row lv"><span class="pill lvl">' + ic('steps', 'sm') + levelLabel(L) + '</span><span class="cap">Pass a gate to level up</span></div>'
     + '<div class="ob-foot"><button class="btn primary" data-act="ob-first"><span class="spark"></span>Next</button></div>';
 }
