@@ -733,6 +733,16 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 @media (max-height:700px){.band img{max-width:420px}}
 .steps-pic{margin:4px 0 0!important}
 .nowp img{border-radius:18px}
+
+#ws-main .f-hide{display:none!important}
+.fnav{position:sticky;top:64px;z-index:5;margin:0 0 10px;padding:10px 0 8px;background:linear-gradient(var(--void) 78%,transparent)}
+.fnav.all{position:static;background:none;padding:0}.fnav .cap{margin:0 0 6px}
+.fchips2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fchips2::-webkit-scrollbar{display:none}
+.fc{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:var(--glass-2);color:var(--ash);font:inherit;font-size:.84rem;cursor:pointer}
+.fc b{font-weight:500;color:var(--bone)}.fc.ok{color:var(--bone)}.fc.ok .ic{fill:#7fdc9f}.fc.on{border-color:var(--ember);background:rgba(255,139,69,.16);color:var(--bone)}
+.ffoot{margin:12px 0 4px;align-items:center}
+.tool-intro{margin-top:4px}
+.priv{display:flex;gap:6px;align-items:flex-start}.priv .ic{flex:none;margin-top:2px}
 </style>
 
 <header class="top">
@@ -926,7 +936,7 @@ function loadLocal(){
 }
 function saveLocal(){ try { localStorage.setItem('startup-playbook-v1', JSON.stringify({active:activeId, ideas})); return true; } catch(e){ return false; } }
 async function initStore(){
-  try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(s => { store.sample = s || null; const u = document.getElementById('ob-upl'); if (u && s) u.hidden = false; }).catch(() => {}); } catch(e){}
+  try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(s => { store.sample = s || null; const u = document.getElementById('ob-upl'); if (u && s) u.hidden = false; }).catch(() => {}); else serverSample(); } catch(e){}
   let db = null, user = null, id = null;
   try {
     if (window.claude && typeof window.claude.use === 'function') {
@@ -1300,7 +1310,7 @@ function render(scrollTop){
   store.pendingRender = false; const r = route(); const app = $('#app');
   app.innerHTML = r.tab === 'stage' ? viewStage(r.n) : r.tab === 'tests' ? viewTests() : r.tab === 'library' ? (r.tool ? viewTool(r.tool) : viewLibrary()) : r.tab === 'venture' ? viewVenture() + viewMemory() : r.page === 'rhythm' ? viewRhythm() : viewRoadmap();
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === r.tab; if (on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if (a.dataset.tab === 'stage') a.setAttribute('href', '#stage-' + (r.tab === 'stage' ? r.n : currentStage().n)); });
-  growAll(app); tabsApply(); setTimeout(unlockCheck, 0); setTimeout(scMaybe, 300); levelWatch();
+  growAll(app); focusApply(); tabsApply(); setTimeout(unlockCheck, 0); setTimeout(scMaybe, 300); levelWatch();
   if (r.anchor) { const el = document.getElementById(r.anchor); if (el) el.scrollIntoView({block:'start'}); } else if (scrollTop) window.scrollTo(0, 0);
   tourApply();
 }
@@ -1598,11 +1608,31 @@ function listAdd(after){ if (ob.list.length >= 20) return; const at = after == n
 function uploadHTML(){
   return '<div class="upl" id="ob-upl"' + (store.sample ? '' : ' hidden') + '><div class="or" aria-hidden="true"><span>or</span></div><button class="opt sm" data-act="ob-upload">' + tile('file-arrow-up', 'sm') + '<span class="ot"><b>' + (state.venture.cvName ? 'Upload a new one' : 'Upload your CV or profile') + '</b><span>' + (state.venture.cvName ? 'Last upload: ' + esc(state.venture.cvName) + '. You can add to your list or replace it.' : 'PDF, Word or text. Claude picks out the fields and skills behind your experience.') + '</span></span></button>'
     + '<input type="file" id="ob-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>'
-    + '<p class="cap" id="ob-upl-st" aria-live="polite"></p></div>';
+    + (store.viaServer ? '<p class="cap priv">' + ic('lock-simple', 'sm') + 'Only the text is sent to Claude (Anthropic) to suggest your strengths. The Startup Playbook doesn’t keep a copy.</p>' : '') + '<p class="cap" id="ob-upl-st" aria-live="polite"></p></div>';
 }
 const LIBS = {pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js', docx:'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js'};
 const libLoads = {};
 function loadLib(k){ if (!libLoads[k]) libLoads[k] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = LIBS[k]; s.onload = res; s.onerror = () => { delete libLoads[k]; rej(new Error('lib')); }; document.head.appendChild(s); }); return libLoads[k]; }
+/* Outside Claude (e.g. on Vercel): ask Claude through the site's own server, if it is set up */
+function serverSample(){
+  const code = () => { try { return localStorage.getItem('sp-access-code') || ''; } catch(e){ return ''; } };
+  const call = async (input, opts, json) => {
+    opts = opts || {}; let r, d = {};
+    try { r = await fetch('/api/claude', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({code:code(), input, json, webSearch:!!opts.webSearch, tier:opts.modelTier === 'quick' ? 'quick' : 'default'}), signal:opts.signal}); d = await r.json().catch(() => ({})); }
+    catch(e){ throw {code:'network', message:'No connection.'}; }
+    if (!r.ok) throw {code:r.status === 429 ? 'rate_limited' : (r.status === 401 || r.status === 503) ? 'not_granted' : (d.code || 'error'), message:d.message || 'Claude could not answer.'};
+    return d;
+  };
+  fetch('/api/claude', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(info => {
+    if (!info || !info.configured) return;
+    const s = async (input, opts) => { const d = await call(input, opts, false); if (opts && opts.onText) try { opts.onText({text:d.text, delta:d.text}); } catch(e){} return {text:d.text, truncated:false, sources:d.sources || []}; };
+    s.json = async (input, opts) => (await call(input, opts, true)).value;
+    s.limits = async () => ({webSearch:!!info.webSearch, images:false});
+    store.sample = s; store.viaServer = true;
+    const u = document.getElementById('ob-upl'); if (u) u.hidden = false;
+    if (typeof ob !== 'undefined' && ob && ob.step === 'q') obRender();
+  }).catch(() => {});
+}
 async function fileText(file){
   const n = file.name.toLowerCase();
   if (n.endsWith('.pdf') || file.type === 'application/pdf') {
@@ -1697,7 +1727,7 @@ function obBring(q){
     + '<div class="impc"><div class="impt">' + tile('files') + '<div><b>Upload documents</b><span>Your CV, a pitch deck, a business plan or notes. PDF, Word or text, several at once.</span></div></div>' + (chips ? '<div class="fchips">' + chips + '</div>' : '') + '<button class="btn sm" data-act="imp-pick">' + ic('file-arrow-up', 'sm') + (m.files.length ? 'Add another' : 'Choose files') + '</button><input type="file" id="ob-files" multiple accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden></div>'
     + '<div class="impc"><div class="impt">' + tile('globe') + '<div><b>Add your website</b><span>' + (web === false ? 'Website search isn’t available here. Paste text from your site below instead.' : 'Claude searches the web for it.') + '</span></div></div><input type="url" id="imp-url" inputmode="url" autocomplete="url" placeholder="e.g. www.yourstartup.com" value="' + esc(m.url) + '"' + (web === false ? ' disabled' : '') + '></div>'
     + '<div class="impc"><div class="impt">' + tile('note-pencil') + '<div><b>Paste text</b><span>A description, your notes, an email to an investor.</span></div></div><textarea id="imp-text" rows="3" placeholder="Paste anything about your business">' + esc(m.text) + '</textarea></div>'
-    + '</div>' + (m.err ? '<p class="nudge">' + esc(m.err) + '</p>' : '')
+    + '</div>' + (store.viaServer ? '<p class="cap priv">' + ic('lock-simple', 'sm') + 'Only the text is sent to Claude (Anthropic) to fill in your answers. The Startup Playbook doesn’t keep a copy.</p>' : '') + (m.err ? '<p class="nudge">' + esc(m.err) + '</p>' : '')
     + '<div class="ob-foot nav"><button class="btn" data-act="ob-back">' + ic('arrow-left', 'sm') + 'Back</button><button class="btn primary" data-act="imp-go" id="imp-go"' + (impHas(m) ? '' : ' disabled') + '><span class="spark"></span>Fill in my answers</button><button class="tl skip" data-act="ob-skip">I’ll answer myself</button></div>';
 }
 function impPrompt(p, docs){
@@ -1809,7 +1839,8 @@ function obAction(act, b){
     else if (location.hash === to) render(true); else location.hash = to;
   }
 }
-document.getElementById('app').addEventListener('input', ev => { if (ev.target.dataset && ev.target.dataset.v) setTimeout(evButtons, 0); });
+document.getElementById('app').addEventListener('input', ev => { if (ev.target.dataset && ev.target.dataset.v) setTimeout(evButtons, 0); if (ev.target.closest && ev.target.closest('#ws-main')) setTimeout(focusChips, 0); });
+document.getElementById('app').addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('#ws-main .sg')) setTimeout(focusChips, 0); });
 $('#ob').addEventListener('input', ev => {
   const t = ev.target;
   if (t.classList.contains('li-in') && ob) { ob.list[+t.dataset.li] = t.value.replace(/\n/g, ' '); listSave(); grow(t); aiRefresh(); return; }
@@ -2173,13 +2204,12 @@ function viewLog(){
 function viewTool(id){
   const tl = TOOLS[id], w = WS[id]; if (!tl || !w) return viewLibrary();
   const upd = toolUpdated(id);
-  return '<section><button class="tl" data-act="go-back">' + ic('arrow-left', 'sm') + 'Back</button><div class="sech">' + tile(TOOL_ICON[id] || 'wrench', 'lg') + '<div class="grow"><h1>' + esc(tl.n) + '</h1></div></div>'
-    + '<div class="row meta-row"><span class="pill" title="Stage">' + ic('steps', 'sm') + 'Stage ' + tl.s.slice(1) + '</span><span class="pill" title="Time it takes">' + ic('clock', 'sm') + esc(tl.time) + '</span>' + (upd > 1 ? '<span class="pill" title="Last edited">' + ic('note-pencil', 'sm') + fmtDate(upd) + '</span>' : '') + '</div>'
-    + '<p class="lede">' + esc(w.intro) + '</p>'
-    + (w.generic ? '<p class="iconline" title="Use it when">' + ic('target', 'sm') + esc(up(tl.use)) + '</p>' : '<div class="win list">' + fold('how-' + id, 'info', 'How to use it', '', '<p>' + esc(tl.b) + '</p><p class="iconline" title="Use it when">' + ic('target', 'sm') + esc(up(tl.use)) + '</p>') + '</div>')
+  return '<section><button class="tl" data-act="go-back">' + ic('arrow-left', 'sm') + 'Back</button><div class="sech">' + tile(TOOL_ICON[id] || 'wrench', 'lg') + '<div class="grow"><h1>' + esc(tl.n) + '</h1></div>' + infoBtn('tool-' + id, 'About this tool') + '</div>'
+    + infoPop('tool-' + id, '<div class="row meta-row"><span class="pill" title="Stage">' + ic('steps', 'sm') + 'Stage ' + tl.s.slice(1) + '</span><span class="pill" title="Time it takes">' + ic('clock', 'sm') + esc(tl.time) + '</span>' + (upd > 1 ? '<span class="pill" title="Last edited">' + ic('note-pencil', 'sm') + fmtDate(upd) + '</span>' : '') + '</div>'
+      + (upd ? '<p>' + esc(w.intro) + '</p>' : '') + (w.generic ? '' : '<p>' + esc(tl.b) + '</p>') + '<p class="iconline" title="Use it when">' + ic('target', 'sm') + esc(up(tl.use)) + '</p><p class="src" title="Source">' + ic('magnifying-glass', 'sm') + esc(tl.src) + '</p>')
+    + (upd ? '' : '<p class="lede tool-intro">' + esc(w.intro) + '</p>')
     + '</section>' + (FW[id] ? fwHTML(id) : (w.format !== 'canvas' && w.format !== 'log' ? '<section>' + visHTML(id) + '</section>' : ''))
-    + '<div id="ws-main" data-tool="' + id + '">' + wsEditor(id) + '</div>'
-    + '<section><p class="src" title="Source">' + ic('magnifying-glass', 'sm') + esc(tl.src) + '</p></section>';
+    + '<div id="ws-main" data-tool="' + id + '">' + wsEditor(id) + '</div>';
 }
 function viewMemory(){
   const M = state.work.memory.slice().sort((a, b) => b.created - a.created);
@@ -2216,7 +2246,7 @@ function wsAction(act, b){
   if (wsAction9(act, b)) return;
   const id = b.dataset.tool, k = b.dataset.box;
   if (act === 'open-ws') { if (!$('#sheet').hidden) closeSheet(); location.hash = '#tool-' + id; return; }
-  if (act === 'ws-goto') { const wrap = document.querySelector('[data-box-wrap="' + k + '"]'); if (!wrap) return; wrap.scrollIntoView({behavior:'smooth', block:'center'}); const els = wrap.querySelectorAll('.ws-in'), el = [...els].find(e => !e.value.trim()) || els[els.length - 1]; if (el) setTimeout(() => el.focus({preventScroll:true}), 350); return; }
+  if (act === 'ws-goto') { const fm = document.getElementById('ws-main'); if (fm && fm.classList.contains('focus')) { focusGo(k); return; } const wrap = document.querySelector('[data-box-wrap="' + k + '"]'); if (!wrap) return; wrap.scrollIntoView({behavior:'smooth', block:'center'}); const els = wrap.querySelectorAll('.ws-in'), el = [...els].find(e => !e.value.trim()) || els[els.length - 1]; if (el) setTimeout(() => el.focus({preventScroll:true}), 350); return; }
   if (act === 'ws-add') { const items = domItems(id, k); if (items.length && !items[items.length - 1].trim()) { const el = document.getElementById('ws-' + id + '-' + k + '-' + (items.length - 1)); if (el) el.focus(); return; } items.push(''); redrawBox(id, k, items, items.length - 1); return; }
   if (act === 'ws-del') { const items = domItems(id, k); items.splice(+b.dataset.i, 1); setBox(id, wsBox(id, k), items); redrawBox(id, k, items.length ? items : ['']); fwRefresh(id, k); return; }
   if (act === 'ws-star') { const x = (domItems(id, k)[+b.dataset.i] || '').trim(); if (!x) return; const on = memToggle(id + ':' + k, TOOLS[id].n + ' · ' + wsBox(id, k).t, x); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'star-fill' : 'star', 'sm'); return; }
@@ -2505,7 +2535,30 @@ function visHTML(id){
   return '<div class="win fw vis" id="ws-vis" data-tool="' + id + '"><div class="sech"><div class="grow"><h2>' + esc(w.visT || 'At a glance') + '</h2>' + (w.visN ? '<p class="cap">' + esc(w.visN) + '</p>' : '') + '</div></div>' + svg + (vd ? verdictHTML(vd) : '') + '</div>';
 }
 function visRefresh(){ const el = document.getElementById('ws-vis'); if (!el) return; const id = el.dataset.tool; if (!WS[id]) return; el.outerHTML = visHTML(id); }
-function wsMainRefresh(id){ const el = document.getElementById('ws-main'); if (!el) return render(); const y = window.scrollY; el.innerHTML = wsEditor(id); growAll(el); window.scrollTo(0, y); }
+function wsMainRefresh(id){ const el = document.getElementById('ws-main'); if (!el) return render(); const y = window.scrollY; el.innerHTML = wsEditor(id); growAll(el); focusApply(); window.scrollTo(0, y); }
+/* focus mode: show one part of a tool at a time */
+store.focus = store.focus || {}; store.focusAll = store.focusAll || {};
+const fParts = m => [...m.querySelectorAll('[data-box-wrap]:not([data-box-wrap="notes"]), .sh-q')];
+const fKey = el => el.dataset.boxWrap || el.dataset.qWrap;
+const fFilled = el => [...el.querySelectorAll('textarea, input')].some(e => (e.value || '').trim() && !e.classList.contains('sh-note')) || !!el.querySelector('.sg[aria-checked="true"]');
+const fLabel = el => { const h = el.querySelector('h3'); return h ? h.textContent.trim() : 'Part'; };
+function focusApply(){
+  const m = document.getElementById('ws-main'); if (!m) return; const id = m.dataset.tool, P = fParts(m);
+  m.querySelectorAll('.fnav, .ffoot').forEach(x => x.remove()); m.classList.remove('focus');
+  m.querySelectorAll('.f-hide').forEach(x => x.classList.remove('f-hide'));
+  if (P.length < 3) return;
+  if (store.focusAll[id]) { m.insertAdjacentHTML('afterbegin', '<div class="fnav all"><button class="tl" data-act="f-one">' + ic('list-checks', 'sm') + 'One part at a time</button></div>'); return; }
+  let cur = P.findIndex(p => fKey(p) === store.focus[id]); if (cur < 0) { cur = P.findIndex(p => !fFilled(p)); if (cur < 0) cur = 0; store.focus[id] = fKey(P[cur]); }
+  m.classList.add('focus');
+  P.forEach((p, i) => p.classList.toggle('f-hide', i !== cur));
+  m.querySelectorAll('section').forEach(s => { const ps = fParts(s); if (ps.length && ps.every(p => p.classList.contains('f-hide'))) s.classList.add('f-hide'); });
+  const done = P.filter(fFilled).length;
+  m.insertAdjacentHTML('afterbegin', '<div class="fnav" role="tablist" aria-label="Parts of this tool"><p class="cap">Part ' + (cur + 1) + ' of ' + P.length + ' · ' + done + ' filled</p><div class="fchips2">' + P.map((p, i) => '<button role="tab" aria-selected="' + (i === cur) + '" class="fc' + (i === cur ? ' on' : '') + (fFilled(p) ? ' ok' : '') + '" data-act="f-go" data-k="' + esc(fKey(p)) + '">' + (fFilled(p) ? ic('check', 'sm') : '<b>' + (i + 1) + '</b>') + '<span>' + esc(trunc(fLabel(p), 24)) + '</span></button>').join('') + '</div></div>');
+  P[cur].insertAdjacentHTML('afterend', '<div class="ffoot row">' + (cur > 0 ? '<button class="btn" data-act="f-go" data-k="' + esc(fKey(P[cur - 1])) + '">' + ic('arrow-left', 'sm') + 'Back</button>' : '') + (cur < P.length - 1 ? '<button class="btn primary" data-act="f-go" data-k="' + esc(fKey(P[cur + 1])) + '"><span class="spark"></span>Next part</button>' : '<span class="done-l">' + ic('check', 'sm') + 'Last part</span>') + '<button class="tl" data-act="f-all">Show all parts</button></div>');
+  const ch = m.querySelector('.fc.on'); if (ch && ch.scrollIntoView) ch.scrollIntoView({block:'nearest', inline:'center'});
+}
+function focusChips(){ const m = document.getElementById('ws-main'); if (!m || !m.classList.contains('focus')) return; const P = fParts(m); m.querySelectorAll('.fc').forEach((c, i) => { const p = P[i]; if (!p) return; const ok = fFilled(p); c.classList.toggle('ok', ok); const f = c.firstElementChild; if (ok && f && f.tagName === 'B') f.outerHTML = ic('check', 'sm'); else if (!ok && f && f.tagName !== 'B') f.outerHTML = '<b>' + (i + 1) + '</b>'; }); const cp = m.querySelector('.fnav .cap'); if (cp) cp.textContent = cp.textContent.replace(/· \d+ filled/, '· ' + P.filter(fFilled).length + ' filled'); }
+function focusGo(k, scroll){ const m = document.getElementById('ws-main'); if (!m) return; store.focus[m.dataset.tool] = k; focusApply(); if (scroll !== false) { const nav = m.querySelector('.fnav'); if (nav) window.scrollTo({top:nav.getBoundingClientRect().top + window.scrollY - 80}); } const p = m.querySelector('[data-box-wrap="' + k + '"], [data-q-wrap="' + k + '"]'); const el = p && ([...p.querySelectorAll('textarea, input')].find(e => !e.value.trim()) || p.querySelector('textarea, input, .sg')); if (el) setTimeout(() => el.focus({preventScroll:true}), 250); }
 /* worksheet */
 const RATE = [1,2,3,4,5].map(n => [String(n), String(n)]);
 function sheetHTML(id){
@@ -2595,7 +2648,7 @@ function wsExport(id){
 function wsAction9(act, b){
   const id = b.dataset.tool;
   if (act === 'ws-pick') { const x = tw(id), q = b.dataset.q, cur = (x.ans[q] || {}).v, nv = cur === b.dataset.v ? '' : b.dataset.v; x.ans[q] = Object.assign({}, x.ans[q], {v:nv}); twTouch(id); b.parentNode.querySelectorAll('.sg').forEach(s => s.setAttribute('aria-checked', String(s === b && !!nv))); visRefresh(); return true; }
-  if (act === 'ws-goto-q') { const wrap = document.querySelector('[data-q-wrap="' + b.dataset.q + '"]'); if (!wrap) return true; wrap.scrollIntoView({behavior:'smooth', block:'center'}); const el = wrap.querySelector('[aria-checked="true"]') || wrap.querySelector('textarea, .sg'); if (el) setTimeout(() => el.focus({preventScroll:true}), 350); return true; }
+  if (act === 'ws-goto-q') { const fm = document.getElementById('ws-main'); if (fm && fm.classList.contains('focus')) { focusGo(b.dataset.q); return true; } const wrap = document.querySelector('[data-q-wrap="' + b.dataset.q + '"]'); if (!wrap) return true; wrap.scrollIntoView({behavior:'smooth', block:'center'}); const el = wrap.querySelector('[aria-checked="true"]') || wrap.querySelector('textarea, .sg'); if (el) setTimeout(() => el.focus({preventScroll:true}), 350); return true; }
   if (act === 'ws-row-add') { const r = {id:uid(), f:{}}; tw(id).rows.push(r); twTouch(id); opened.add('tr-' + r.id); wsMainRefresh(id); visRefresh(); const el = document.querySelector('[data-row="' + r.id + '"]:not(button)'); if (el) el.focus(); return true; }
   if (act === 'ws-row-del') { if (!b.dataset.armed) { b.dataset.armed = '1'; b.lastChild.textContent = 'Tap again to delete'; return true; } const x = tw(id); x.rows = x.rows.filter(r => r.id !== b.dataset.row); twTouch(id); wsMainRefresh(id); visRefresh(); return true; }
   if (act === 'ws-crit-add') { const c = {id:uid(), name:'', w:3}; tw(id).crit.push(c); twTouch(id); wsMainRefresh(id); const el = document.querySelector('[data-crit="' + c.id + '"][data-f="name"]'); if (el) el.focus(); return true; }
@@ -2681,6 +2734,9 @@ document.addEventListener('click', ev => {
   else if (act === 'go-back') { location.hash = store.navBack || '#library'; }
   else if (act === 'close-sheet') closeSheet();
   else if (act === 'toggle-menu') toggleMenu();
+  else if (act === 'f-go') focusGo(b.dataset.k);
+  else if (act === 'f-all') { const m = $('#ws-main'); if (m) { store.focusAll[m.dataset.tool] = 1; focusApply(); } }
+  else if (act === 'f-one') { const m = $('#ws-main'); if (m) { delete store.focusAll[m.dataset.tool]; focusApply(); } }
   else if (act === 'info') { const p = document.getElementById('ip-' + b.dataset.k); if (p) { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); b.classList.toggle('open', !p.hidden); } }
   else if (act === 'sc-next') scStep(1);
   else if (act === 'sc-skip') scEnd();
