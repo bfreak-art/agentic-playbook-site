@@ -1063,11 +1063,33 @@ body.ob-open #fb-fab,body.vid-on #fb-fab,body.fb-on #fb-fab{display:none}
 .prs-ai .chip .ic{width:14px;height:14px}
 .prl .spr{margin:0}
 .prl{display:flex;flex-direction:column;gap:8px}
+
+/* 27 Dec: feedback from every page */
+.brand .fb-ic{flex:none;margin-left:-6px}
+.ib.fb-ic .ic{fill:#FFB24D}
+.ob-top .fb-ic.open{background:rgba(255,139,69,.16)}
+.fbp{position:fixed;left:12px;z-index:45;width:min(440px,calc(100vw - 24px));overflow:auto;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fbp .sech h2{font-size:1.25rem;margin:0}
+.fbf{display:flex;flex-direction:column;gap:10px}
+.fb-l{margin:0;display:flex;flex-direction:column;gap:4px}.fb-l b{color:var(--bone)}.fb-l span{color:var(--soft)}
+.fb-k{display:flex;flex-wrap:wrap;gap:6px}
+.fb-k .chip{cursor:pointer;font:inherit;font-size:.85rem}
+.fb-k .chip[aria-pressed="true"]{background:rgba(255,139,69,.2);border-color:#FF8B45;color:#FFE2CC}
+.fb-tw{position:relative}
+.fb-tw textarea{width:100%;min-height:112px;padding-right:56px;resize:vertical}
+.fb-mic{position:absolute;right:6px;bottom:8px}
+.fb-mic.on{background:rgba(255,139,69,.25);box-shadow:0 0 0 2px #FF8B45}
+.fb-mic .ic{fill:#FFB24D}
+.fb-st:empty{display:none}
+.fb-hr{border:0;border-top:1px solid rgba(141,166,255,.25);margin:6px 0 2px;width:100%}
+.why-pop .fbf p.cap{color:var(--soft)}
+#fb-hint{z-index:46}
 </style>
 
 <header class="top">
   <div class="wrap">
     <div class="brand">
+      <button class="ib fb-ic" id="fb-btn" data-fb="open" aria-label="Feedback: tell Jakub what works and what doesn’t" aria-expanded="false" aria-controls="fb" data-ic="chat-circle-text"></button>
       <a class="home" href="#roadmap"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="13" width="5.5" height="9.5" rx="2"/><rect x="9.25" y="8" width="5.5" height="14.5" rx="2"/><rect class="e" x="17" y="1.5" width="5.5" height="21" rx="2"/></svg>Startup Playbook</a>
       <span class="hb">
         <button class="ib" id="help-btn" data-act="start-tour" aria-label="Take the guided tour" data-ic="question"></button>
@@ -2034,7 +2056,7 @@ const micOK = el => !!SRC && !!el && !!el.matches && el.matches('textarea, input
 function micEl(){ let b = $('#mic-f'); if (!b) { document.body.insertAdjacentHTML('beforeend', '<button type="button" id="mic-f" aria-label="Speak instead of typing" aria-pressed="false" hidden>' + ic('microphone', 'sm') + '</button>'); b = $('#mic-f'); ['pointerdown', 'mousedown'].forEach(n => b.addEventListener(n, e => e.preventDefault())); b.addEventListener('click', () => { if (micFor) dictToggle(micFor); }); } return b; }
 function micPlace(){ const b = $('#mic-f'); if (!b) return; if (!micFor || !micFor.isConnected || micFor.id === 'wnw-t') { b.hidden = true; return; } const r = micFor.getBoundingClientRect(); if (!r.width || r.bottom < 40 || r.top > innerHeight - 20) { b.hidden = true; return; } b.hidden = false; b.style.left = Math.round(r.right - 40) + 'px'; b.style.top = Math.round(r.bottom - 40) + 'px'; }
 function dictStop(){ if (dict) { try { dict.rec.stop(); } catch(e){} } }
-function micMark(on, el){ const b = $('#mic-f'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } const w = $('#wnw-mic'); if (w) { const me = on && el && el.id === 'wnw-t'; w.classList.toggle('on', me); w.setAttribute('aria-pressed', String(me)); const sp = w.querySelector('span'); if (sp) sp.textContent = me ? 'Stop' : 'Speak'; } }
+function micMark(on, el){ const fm = $('.fb-mic'); if (fm) { const me = !!(on && el && el.id === 'fb-t'); fm.classList.toggle('on', me); fm.setAttribute('aria-pressed', String(me)); } const b = $('#mic-f'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } const w = $('#wnw-mic'); if (w) { const me = on && el && el.id === 'wnw-t'; w.classList.toggle('on', me); w.setAttribute('aria-pressed', String(me)); const sp = w.querySelector('span'); if (sp) sp.textContent = me ? 'Stop' : 'Speak'; } }
 function dictToggle(el){
   if (!SRC || !el) return; if (dict) { const same = dict.el === el; dictStop(); dict = null; micMark(false, el); if (same) return; }
   let rec; try { rec = new SRC(); } catch(e){ return; }
@@ -2051,21 +2073,77 @@ document.addEventListener('focusout', () => { setTimeout(() => { if (dict && dic
 ['scroll', 'resize'].forEach(n => window.addEventListener(n, () => requestAnimationFrame(micPlace), {passive:true, capture:true}));
 document.addEventListener('input', () => requestAnimationFrame(micPlace));
 document.getElementById('app').addEventListener('change', ev => { const el = ev.target; if (el.dataset && el.dataset.issue) { const x = (state.venture.issues || []).find(i => i.id === el.dataset.issue); if (x) { x.done = el.checked; save(); } } });
-/* Feedback, bottom left (Phase 9): opens the tester's email app with the text and where they were */
+/* Feedback from every page (27 Dec 2026). Temporary while Jakub tests: set FB_ON to false to remove it.
+   Each message goes to Jakub's Google Sheet through his Apps Script web app (FB_URL), with the page it came from.
+   Until FB_URL is set, Send opens the tester's email app (FB_TO). If sending fails, the message waits in this browser and goes next time. */
 const FB_TO = 'stadnikjakub2000@gmail.com';
-function fbSync(){ let f = $('#fb-fab'); if (!f) { document.body.insertAdjacentHTML('beforeend', '<button id="fb-fab" type="button" data-fb="open" aria-label="Send feedback">' + ic('chat-circle-text', 'sm') + '<span>Feedback</span></button>'); f = $('#fb-fab'); } f.hidden = !(state.venture.setup && !ob); setTimeout(fbFit, 80); setTimeout(fbFit, 600); }
-function fbFit(){ const f = $('#fb-fab'); if (!f || f.hidden) return; f.classList.remove('tuck'); const a = f.getBoundingClientRect(); if (!a.width) return;
-  const P = [[a.left + a.width / 2, a.top + a.height / 2], [a.left + 4, a.top + 4], [a.right - 4, a.top + 4], [a.left + 4, a.bottom - 4], [a.right - 4, a.bottom - 4], [a.right + 6, a.top + a.height / 2]];
-  const hit = P.some(p => document.elementsFromPoint(p[0], p[1]).some(el => el !== f && !f.contains(el) && el.closest && el.closest('#app a, #app button, #app input, #app textarea, #app summary, #app [role="button"], #pnb-fab')));
-  f.classList.toggle('tuck', hit); }
-window.addEventListener('scroll', () => requestAnimationFrame(fbFit), {passive:true}); window.addEventListener('resize', () => requestAnimationFrame(fbFit));
-function fbOpen(){ fbClose(); document.body.insertAdjacentHTML('beforeend', '<div id="fb" class="fb-wrap" role="dialog" aria-modal="true" aria-labelledby="fb-h"><div class="fb-card win light"><div class="sech"><h2 id="fb-h" class="grow">Your feedback</h2><button class="ib" data-fb="close" aria-label="Close">' + ic('x') + '</button></div>' + scout('What’s confusing, missing or great? Be as honest as you like. It goes straight to Jakub.', '', '', 'tip') + '<textarea id="fb-t" rows="4" aria-labelledby="fb-h" placeholder="e.g. I wasn’t sure what to tap after the quick check"></textarea><p class="cap">' + ic('lock-simple', 'sm') + 'Send opens your email app, with the name of this page added so Jakub knows where you were.</p><p class="cap" id="fb-st" aria-live="polite"></p><div class="row"><button class="btn primary" data-fb="send"><span class="spark"></span>' + ic('paper-plane-tilt', 'sm') + 'Send</button><button class="btn" data-fb="copy">' + ic('copy', 'sm') + 'Copy</button></div></div></div>'); document.body.classList.add('fb-on'); setTimeout(() => { const x = $('#fb-t'); if (x) x.focus(); }, 50); }
-function fbClose(){ const d = $('#fb'); if (d) d.remove(); document.body.classList.remove('fb-on'); }
-function fbBody(){ const v = state.venture, x = ($('#fb-t') || {}).value || ''; return x.trim() + '\n\n---\nWhere: ' + (location.hash || '#home') + ' · Stage ' + currentStage().n + ' · Path: ' + (v.start || '-'); }
-document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-fb]'); if (!b) { if (ev.target.id === 'fb') fbClose(); return; } const a = b.dataset.fb, st = $('#fb-st'), x = ($('#fb-t') || {}).value || '';
+const FB_ON = true, FB_URL = '', FB_VER = 'r20', FB_BOX = 'startup-playbook-fb-outbox';
+const FB_KINDS = ['Not working', 'Confusing', 'Idea', 'I like this'];
+let fbDraft = '', fbKind = '';
+function fbId(){ try { let x = localStorage.getItem('startup-playbook-fb-id'); if (!x) { x = 'T-' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem('startup-playbook-fb-id', x); } return x; } catch(e){ return 'T-unknown'; } }
+function fbPage(){
+  if (ob) { const Pt = PATHS[state.venture.start]; let s = 'Setup' + (Pt ? ' · ' + Pt.t : '');
+    if (ob.step === 'q' && Pt) { const k = Pt.qs[ob.i], q = QS[k] || {}; s += ' · question ' + (ob.i + 1) + ': ' + (q.q || k); }
+    else s += ' · ' + ({welcome:'Welcome', pick:'Starting point', gate:'Quick check', build:'Building the playbook', first:'First move', wnw:'5-minute check', think:'Scout thinking', review:'Review your list', place:'Your path', done:'Playbook ready'}[ob.step] || ob.step);
+    return s; }
+  const r = route(), s = r.tab === 'stage' ? STAGES.find(x => x.n === r.n) : null;
+  let p = r.tab === 'stage' ? 'Stage ' + r.n + (s ? ': ' + s.name : '') : r.tab === 'roadmap' ? (r.page === 'rhythm' ? 'Weekly rhythm' : 'Roadmap') : ({tests:'Tests', library:'Library', venture:'My venture', problems:'Problem Notebook', talks:'Conversations'}[r.tab] || r.tab);
+  if (r.tool) p += ' · tool: ' + ((TOOLS[r.tool] || {}).n || r.tool);
+  const d = document.querySelector('#app .journey details[open] summary'); if (d) p += ' · open step ' + d.textContent.replace(/\s+/g, ' ').trim().replace(/^(\d+)\s*/, '$1: ').slice(0, 74);
+  if ($('#prs')) p += ' · Scout prompt open';
+  return p;
+}
+function fbCtx(){
+  const w = innerWidth, ua = navigator.userAgent, br = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Other', os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Other';
+  return {page:fbPage(), where:ob ? 'setup:' + ob.step + (ob.step === 'q' ? ':' + ((PATHS[state.venture.start] || {qs:[]}).qs[ob.i] || '') : '') : (location.hash || '#roadmap'), stage:currentStage().n, path:state.venture.start || '', device:(w < 700 ? 'Phone' : w < 1100 ? 'Tablet' : 'Desktop') + ' ' + w + '×' + innerHeight + ' · ' + br + ' · ' + os, version:FB_VER + (store.mode === 'db' ? ' review' : ''), tester:fbId(), sent:new Date().toISOString()};
+}
+function fbForm(){
+  return '<div class="fbf"><p class="fb-l"><b>Tell Jakub what you think</b><span>Something not working, confusing, or really useful? Every message helps make the playbook better.</span></p>'
+    + '<div class="fb-k" role="group" aria-label="What kind of feedback">' + FB_KINDS.map(k => '<button type="button" class="chip" data-fb="kind" data-k="' + k + '" aria-pressed="' + (fbKind === k) + '">' + k + '</button>').join('') + '</div>'
+    + '<div class="fb-tw" data-nomic><textarea id="fb-t" rows="4" aria-label="Your feedback" placeholder="What happened, or what would make it better?">' + esc(fbDraft) + '</textarea>'
+    + (SRC ? '<button type="button" class="ib fb-mic" data-fb="mic" aria-label="Speak instead of typing" aria-pressed="false">' + ic('microphone') + '</button>' : '') + '</div>'
+    + '<p class="cap">' + ic('lock-simple', 'sm') + 'Sent with the page you’re on, the time and your screen size, so Jakub can find it. Nothing about your business is included.</p>'
+    + '<div class="row"><button type="button" class="btn primary" data-fb="send"><span class="spark"></span>' + ic('paper-plane-tilt', 'sm') + '<span>Send feedback</span></button></div>'
+    + '<p class="cap fb-st" id="fb-st" aria-live="polite"></p></div>';
+}
+function fbBox(){ try { return JSON.parse(localStorage.getItem(FB_BOX) || '[]'); } catch(e){ return []; } }
+function fbBoxSet(L){ try { if (L.length) localStorage.setItem(FB_BOX, JSON.stringify(L.slice(-20))); else localStorage.removeItem(FB_BOX); } catch(e){} }
+async function fbPost(p){ if (!FB_URL) return false; try { await fetch(FB_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(p), keepalive:true}); return true; } catch(e){ return false; } }
+async function fbFlush(){ if (!FB_URL || !navigator.onLine) return; const L = fbBox(); if (!L.length) return; const left = []; for (const p of L) if (!(await fbPost(Object.assign({}, p, {late:true})))) left.push(p); fbBoxSet(left); }
+setTimeout(fbFlush, 4000); window.addEventListener('online', fbFlush);
+async function fbSubmit(btn){
+  const ta = $('#fb-t'), st = $('#fb-st'), x = ((ta || {}).value || '').trim();
+  if (x.length < 3) { if (st) st.textContent = 'Write or say a few words first.'; if (ta) ta.focus(); return; }
+  if (dict && dict.el === ta) { dictStop(); dict = null; micMark(false, ta); }
+  const p = Object.assign({type:fbKind, text:x.slice(0, 4000)}, fbCtx());
+  if (!FB_URL) { location.href = 'mailto:' + FB_TO + '?subject=' + encodeURIComponent('Startup Playbook feedback' + (fbKind ? ': ' + fbKind : '')) + '&body=' + encodeURIComponent(x + '\n\n---\nPage: ' + p.page + '\nDevice: ' + p.device); if (st) st.textContent = 'Thank you! Your email app should open with your message ready to send.'; return; }
+  btn.disabled = true; if (st) st.textContent = 'Sending…';
+  const ok = await fbPost(p); if (!ok) { const L = fbBox(); L.push(p); fbBoxSet(L); }
+  fbDraft = ''; fbKind = ''; if (ta) ta.value = ''; document.querySelectorAll('[data-fb="kind"]').forEach(c => c.setAttribute('aria-pressed', 'false')); btn.disabled = false;
+  if (st) st.textContent = ok ? 'Thank you! Jakub reads every message.' : 'Saved. It couldn’t be sent just now, so it will go the next time you open the playbook.';
+}
+function fbSync(){ const f = $('#fb-fab'); if (f) f.remove(); const b = $('#fb-btn'); if (b) b.hidden = !FB_ON; if (FB_ON && state.venture.setup && !ob) setTimeout(fbHint, 900); }
+function fbHint(){   // a one-time pointer to the new button for testers who are already set up
+  const b = $('#fb-btn'); let seen = false; try { seen = localStorage.getItem('startup-playbook-fb-hint') === '1'; } catch(e){}
+  if (seen || !b || ob || $('#fb-hint') || $('#fb') || $('#scoach') || ($('#tour') && !$('#tour').hidden)) return; const r = b.getBoundingClientRect(); if (!r.width) return;
+  document.body.insertAdjacentHTML('beforeend', '<div id="fb-hint" class="coach-tip sc2 up" role="status" style="position:fixed;top:' + Math.round(r.bottom + 14) + 'px;left:12px;right:auto;width:min(320px,calc(100vw - 24px));--ax:' + Math.round(Math.max(14, r.left + r.width / 2 - 19)) + 'px"><p class="coach-l">New: your feedback</p><p>Tap here on any page to tell Jakub what isn’t working, what’s confusing or what you like.</p><div class="row"><button class="btn primary" data-fb="hint-ok"><span class="spark"></span>Got it</button></div></div>');
+}
+function fbOpen(){
+  if ($('#fb')) return fbClose(); const hd = document.querySelector('.top'), top = Math.round(hd ? hd.getBoundingClientRect().bottom + 8 : 70);
+  document.body.insertAdjacentHTML('beforeend', '<div id="fb" class="fbp win light" role="dialog" aria-labelledby="fb-h" style="top:' + top + 'px;max-height:calc(100dvh - ' + (top + 12) + 'px)"><div class="sech">' + tile('chat-circle-text', 'sm') + '<h2 id="fb-h" class="grow">Feedback</h2><button class="ib" data-fb="close" aria-label="Close">' + ic('x') + '</button></div>' + fbForm() + '</div>');
+  const b = $('#fb-btn'); if (b) b.setAttribute('aria-expanded', 'true'); const h = $('#fb-hint'); if (h) { h.remove(); try { localStorage.setItem('startup-playbook-fb-hint', '1'); } catch(e){} }
+  growAll($('#fb')); if (matchMedia('(hover: hover)').matches) setTimeout(() => { const x = $('#fb-t'); if (x) x.focus(); }, 50);
+}
+function fbClose(){ const d = $('#fb'); if (d) { if (dict) { dictStop(); dict = null; micMark(false); } d.remove(); } const b = $('#fb-btn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'fb-t') { fbDraft = ev.target.value; grow(ev.target); } });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-fb]');
+  if (!b) { const p = $('#fb'); if (p && !p.contains(ev.target)) fbClose(); return; }
+  const a = b.dataset.fb;
   if (a === 'open') fbOpen(); else if (a === 'close') fbClose();
-  else if (a === 'send') { if (!x.trim()) { const tt = $('#fb-t'); if (tt) tt.focus(); if (st) st.textContent = 'Write a line first.'; return; } location.href = 'mailto:' + FB_TO + '?subject=' + encodeURIComponent('Startup Playbook feedback') + '&body=' + encodeURIComponent(fbBody()); if (st) st.textContent = 'Thank you! If your email app didn’t open, tap Copy and send it to Jakub on LinkedIn.'; }
-  else if (a === 'copy') { copyText(fbBody(), b); if (st) st.textContent = 'Copied. Paste it into a message to Jakub.'; } });
+  else if (a === 'kind') { fbKind = fbKind === b.dataset.k ? '' : b.dataset.k; document.querySelectorAll('[data-fb="kind"]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.k === fbKind))); }
+  else if (a === 'mic') { const ta = $('#fb-t'); if (ta) { ta.focus({preventScroll:true}); dictToggle(ta); } }
+  else if (a === 'send') fbSubmit(b);
+  else if (a === 'hint-ok') { const h = $('#fb-hint'); if (h) h.remove(); try { localStorage.setItem('startup-playbook-fb-hint', '1'); } catch(e){} } });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#fb')) fbClose(); });
 function fabSync(){ try { fbSync(); } catch(e){}
   let f = $('#pnb-fab'); const r = route(), tk = currentStage().n >= 2 && !(r.tab === 'stage' && r.n === 1), show = state.venture.setup && !ob && r.tab !== 'problems' && r.tab !== 'talks';
@@ -2268,10 +2346,11 @@ function obClose(){ clearTimeout(store.buildT); ob = null; document.body.classLi
 function obSteps(){ const p = PATHS[state.venture.start]; return p ? p.qs.length + (p.check ? 1 : 0) : 1; }
 const WHY_KEY = 'startup-playbook-why-seen', whySeen = () => { try { return localStorage.getItem(WHY_KEY) === '1'; } catch(e){ return !!store.whySeen; } };
 function obTop(done, total, back, why){
-  return '<div class="ob-top">' + (why ? '<button class="ib why-ic" data-act="ob-why" aria-label="Why it matters" aria-expanded="false" aria-controls="why-pop">' + ic('info') + '</button>' : back ? '<button class="ib" data-act="ob-back" aria-label="Back">' + ic('arrow-left') + '</button>' : '<span class="sp"></span>')
+  const fbB = '<button class="ib why-ic fb-ic" data-act="ob-why" aria-label="' + (why ? 'Why it matters, and feedback' : 'Feedback') + '" aria-expanded="false" aria-controls="why-pop">' + ic('chat-circle-text') + '</button>';
+  return '<div class="ob-top">' + (why ? fbB : back ? '<button class="ib" data-act="ob-back" aria-label="Back">' + ic('arrow-left') + '</button>' + fbB : fbB)
     + '<span class="bar" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + pct(done, total) + '%"></i></span>'
     + '<button class="ib" data-act="ob-later" aria-label="Finish later">' + ic('x') + '</button></div>'
-    + (why ? '<div class="why-pop" id="why-pop" role="region" aria-label="Why it matters" hidden><p class="cap">' + ic('info', 'sm') + 'Why it matters</p><p>' + esc(why) + '</p></div>' : '');
+    + '<div class="why-pop" id="why-pop" role="region" aria-label="' + (why ? 'Why it matters, and feedback' : 'Feedback') + '" hidden>' + (why ? '<p class="cap">' + ic('info', 'sm') + 'Why it matters</p><p>' + esc(why) + '</p><hr class="fb-hr">' : '') + fbForm() + '</div>';
 }
 function obWelcome(){
   const where = store.mode === 'db' ? 'Saved to your account, private to you.' : 'Saved in this browser only.';
@@ -2748,7 +2827,7 @@ function obRender(){
   clearInterval(store.wnwT); clearInterval(store.thT); if (ob.step === 'wnw') wnwTick(); if (ob.step === 'think') thinkTick();
   el.scrollTop = 0; growAll(el); store.obT = Date.now(); idleArm();
   const wb = el.querySelector('.why-ic');
-  if (wb && !whySeen()) { const r = wb.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', '<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coach-h"><span class="ib why-ic coach-on" aria-hidden="true" style="position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' + ic('info') + '</span><div class="coach-tip" style="top:' + (r.bottom + 14) + 'px;left:' + Math.max(16, r.left) + 'px"><p class="coach-l" id="coach-h">Why it matters</p><p>Not sure why a step matters? Tap this icon any time to see how it helps your business.</p><button class="btn primary" data-act="ob-why-ok"><span class="spark"></span>OK, I understand</button></div></div>'); setTimeout(() => { const b = el.querySelector('[data-act="ob-why-ok"]'); if (b) b.focus(); }, 50); return; }
+  if (wb && !whySeen()) { const r = wb.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', '<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coach-h"><span class="ib why-ic coach-on" aria-hidden="true" style="position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' + ic('chat-circle-text') + '</span><div class="coach-tip" style="top:' + (r.bottom + 14) + 'px;left:' + Math.max(16, r.left) + 'px"><p class="coach-l" id="coach-h">Why it matters, and your feedback</p><p>Tap this icon any time to see why a step matters. It’s also where you tell Jakub what isn’t working, what’s confusing, or what you like.</p><button class="btn primary" data-act="ob-why-ok"><span class="spark"></span>OK, I understand</button></div></div>'); setTimeout(() => { const b = el.querySelector('[data-act="ob-why-ok"]'); if (b) b.focus(); }, 50); return; }
   const inp = $('#ob-in2') || $('#ob-in') || $('#wnw-t') || el.querySelector('.li-in'), h1 = el.querySelector('h1');
   if (inp && fine()) inp.focus({preventScroll:true}); else if (h1) h1.focus({preventScroll:true});
 }
