@@ -4588,7 +4588,7 @@ function acStuck(s){
   return '<a class="win ac-stuck" href="' + esc(acSessionUrl()) + '" target="_blank" rel="noopener">' + tile('lifebuoy', 'sm') + '<span class="grow"><b>Stuck at this gate?</b><span class="cap">1 hour with Jakub · £50</span></span>' + ic('arrow-up-right', 'sm') + '</a>';
 }
 function acMenuHTML(){
-  return '<hr>' + (acOn() ? '<button role="menuitem" data-ac="open">' + ic(AC.user ? 'user-circle' : 'cloud-arrow-up', 'sm') + '<span class="nm">' + (AC.user ? 'Your account' : 'Save to an account') + '</span></button>' : '<button role="menuitem" data-ac="export">' + ic('download-simple', 'sm') + '<span class="nm">Download my data</span></button>')
+  return '<hr>' + (acOn() ? '<button role="menuitem" data-ac="open">' + ic(AC.user ? 'user-circle' : 'cloud-arrow-up', 'sm') + '<span class="nm">' + (AC.user ? 'Your account' : 'Save to an account') + '</span></button>' : window.claude ? '' : '<button role="menuitem" data-ac="export">' + ic('download-simple', 'sm') + '<span class="nm">Download my data</span></button>')
     + '<a role="menuitem" class="mlink" href="' + esc(acSessionUrl()) + '" target="_blank" rel="noopener">' + ic('lifebuoy', 'sm') + '<span class="nm">Book a 1:1 session · £50</span></a>';
 }
 
