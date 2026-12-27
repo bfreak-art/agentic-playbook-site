@@ -2077,7 +2077,7 @@ document.getElementById('app').addEventListener('change', ev => { const el = ev.
    Each message goes to Jakub's Google Sheet through his Apps Script web app (FB_URL), with the page it came from.
    Until FB_URL is set, Send opens the tester's email app (FB_TO). If sending fails, the message waits in this browser and goes next time. */
 const FB_TO = 'stadnikjakub2000@gmail.com';
-const FB_ON = true, FB_URL = '', FB_VER = 'r20', FB_BOX = 'startup-playbook-fb-outbox';
+const FB_ON = true, FB_URL = 'https://script.google.com/macros/s/AKfycbzCULMN9kYE-88AO6pUAnDpgsql71_Ff7AyDE8-pVJJmAa1WkTNuQ5pPk2Dbe6Tfg0/exec', FB_VER = 'r20', FB_BOX = 'startup-playbook-fb-outbox';
 const FB_KINDS = ['Not working', 'Confusing', 'Idea', 'I like this'];
 let fbDraft = '', fbKind = '';
 function fbId(){ try { let x = localStorage.getItem('startup-playbook-fb-id'); if (!x) { x = 'T-' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem('startup-playbook-fb-id', x); } return x; } catch(e){ return 'T-unknown'; } }
