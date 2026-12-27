@@ -4,6 +4,7 @@ const P = require('./_public.js');
 const SB_URL = String(process.env.SUPABASE_URL || P.SUPABASE_URL || '').replace(/\/+$/, '');
 const SB_KEY = process.env.SUPABASE_KEY || P.SUPABASE_KEY || '';
 const PRICE = process.env.STRIPE_PRICE_ID || P.STRIPE_PRICE_ID || '';
+const SESSION_PRICE = process.env.SESSION_PRICE_ID || P.SESSION_PRICE_ID || '';
 const SK = () => process.env.STRIPE_SECRET_KEY || '';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = ['active', 'trialing', 'past_due'];
@@ -59,9 +60,10 @@ async function subLookup(uid, hint){
   hint = hint || {};
   if (hint.session && /^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(hint.session)) {
     try {
-      const s = await stripe('GET', 'checkout/sessions/' + hint.session, {expand:['subscription']});
+      const s = await stripe('GET', 'checkout/sessions/' + hint.session, {expand:['subscription', 'line_items']});
       const mine = s.client_reference_id === uid || (s.metadata && s.metadata.uid === uid);
-      if (mine && s.subscription && typeof s.subscription === 'object') return {sub:s.subscription, cust:custOf(s.subscription)};
+      const addon = !!(SESSION_PRICE && s.line_items && (s.line_items.data || []).some(li => li.price && li.price.id === SESSION_PRICE));
+      if (mine && s.subscription && typeof s.subscription === 'object') return {sub:s.subscription, cust:custOf(s.subscription), addon};
     } catch(e){ if (e.status !== 404) throw e; }
   }
   if (hint.sub && /^sub_[A-Za-z0-9]{6,100}$/.test(hint.sub)) {
@@ -75,6 +77,7 @@ async function subLookup(uid, hint){
 async function subStatus(uid, hint){
   const f = await subLookup(uid, hint);
   const v = f.sub ? view(f.sub) : {active:false, status:'none'};
+  if (f.addon) v.addon = true;
   if (subs.size > 1000) subs.clear();
   subs.set(uid, {v, at:Date.now()});
   return v;
@@ -88,4 +91,4 @@ function origin(req){
   if (/^(www\.)?agenticplaybook\.app$/.test(h) || /^agentic-playbook-site[a-z0-9-]*\.vercel\.app$/.test(h)) return 'https://' + h;
   return P.SITE;
 }
-module.exports = {accountsOn, billingOn, bearer, verifyUser, stripe, findSubs, subLookup, subStatus, subActiveCached, origin, ACTIVE, PRICE, UUID, _reset(){ users.clear(); subs.clear(); }};
+module.exports = {accountsOn, billingOn, bearer, verifyUser, stripe, findSubs, subLookup, subStatus, subActiveCached, origin, ACTIVE, PRICE, SESSION_PRICE, UUID, _reset(){ users.clear(); subs.clear(); }};

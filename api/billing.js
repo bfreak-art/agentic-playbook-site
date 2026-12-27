@@ -18,7 +18,7 @@ async function readBody(req){
   return raw ? JSON.parse(raw) : {};
 }
 module.exports = async (req, res) => {
-  if (req.method === 'GET') return send(res, 200, {ok:true, accounts:B.accountsOn(), configured:B.billingOn()});
+  if (req.method === 'GET') return send(res, 200, {ok:true, accounts:B.accountsOn(), configured:B.billingOn(), addon:!!B.SESSION_PRICE});
   if (req.method !== 'POST') return send(res, 405, {code:'method'});
   if (!B.billingOn()) return send(res, 503, {code:'not_configured', message:'Payments aren’t switched on yet.'});
   let body; try { body = await readBody(req); } catch(e){ return send(res, 400, {code:'bad_request'}); }
@@ -39,6 +39,7 @@ module.exports = async (req, res) => {
       const p = {mode:'subscription', 'line_items':[{price:B.PRICE, quantity:1}], client_reference_id:u.id, metadata:{uid:u.id}, subscription_data:{metadata:{uid:u.id}},
         success_url:site + '/app?paid={CHECKOUT_SESSION_ID}', cancel_url:site + '/app?paid=cancel', allow_promotion_codes:'true'};
       if (cust) p.customer = cust; else if (u.email) p.customer_email = u.email;
+      if (B.SESSION_PRICE) p.optional_items = [{price:B.SESSION_PRICE, quantity:1}]; // the £50 session, ticked in the same checkout
       const s = await B.stripe('POST', 'checkout/sessions', p);
       return send(res, 200, {url:s.url});
     }

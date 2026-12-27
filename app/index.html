@@ -1207,6 +1207,12 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
 /* 27 Dec: "Something else" note */
 .idea>.sech .cap{white-space:nowrap}@media (max-width:420px){.idea>.sech>.tile{display:none}}
 .other .oth-note{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.82rem;opacity:.75}
+.acbk{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(8,12,34,.6);backdrop-filter:blur(6px)}
+.acbk-c{max-width:380px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 22px}
+.acbk-c h2{margin:0;font-family:Marcellus,serif;font-weight:400;font-size:1.45rem}
+.acbk-c .btn{width:100%;justify-content:center}
+.acbk .btn.primary .ic,.acp .ac-book .ic{fill:currentColor}.acbk .btn.primary .ic .t,.acp .ac-book .ic .t{fill:currentColor;opacity:.2}
+.acp .ac-book{width:100%;justify-content:center;text-decoration:none}
 </style>
 
 <header class="top">
@@ -4307,6 +4313,7 @@ render();
    Never put a secret key here. */
 const SB_URL = '', SB_KEY = '';
 const SESSION_URL = '';   // Stripe Payment Link for the £50 1:1 session. Empty sends people to LinkedIn.
+const CALENDLY_URL = '';  // Jakub's Calendly event: shown only to founders who paid for the session in the subscription checkout.
 const AC_LI = 'https://www.linkedin.com/in/jakub-stadnik-artist';
 const AC_LIB = '/app/vendor/supabase-2.121.0.js';
 const AC_META = 'startup-playbook-cloud', AC_SUB = 'sp-sub';
@@ -4468,7 +4475,7 @@ async function acBillCheck(){
 async function acPaidReturn(){
   const id = AC.paid; AC.paid = ''; AC.view = 'checking'; AC.note = 'Confirming your payment…'; acGateRender();
   for (let i = 0; i < 4; i++) {
-    try { const v = await acStatus({session:id}); if (v.active) { AC.view = ''; AC.note = ''; window.spGate.open(); acToast('Welcome! Your subscription is active.'); acGateRender(); return; } } catch(e){}
+    try { const v = await acStatus({session:id}); if (v.active) { AC.view = ''; AC.note = ''; window.spGate.open(); acGateRender(); if (v.addon) { acWrite('sp-session-due', '1'); acBookOpen(); } else acToast('Welcome! Your subscription is active.'); return; } } catch(e){}
     await new Promise(r => setTimeout(r, 2500));
   }
   AC.view = 'pay'; AC.err = 'We couldn’t confirm the payment yet. If you paid, refresh this page in a minute.'; acGateRender();
@@ -4545,6 +4552,7 @@ function acGateRender(){
   if (v === 'checking') h = top + '<h1>One moment</h1><p class="ac-p ac-spin">' + esc(AC.note || 'Checking…') + '</p>';
   else if (v === 'signin' || v === 'otp') h = top + '<h1>' + (AC.next === 'pay' ? 'Create your account' : 'Sign in') + '</h1>' + (AC.next === 'pay' && v === 'signin' ? '<p class="ac-p">Your work is saved to it, so it follows you to any device.</p>' : '') + acSignHTML(true) + back;
   else if (v === 'pay') h = top + '<h1>Start your playbook</h1><p class="ac-price"><b>£20</b> a month</p><ul class="ac-ul"><li>' + ic('check', 'sm') + 'All six stages and 38 founder tools</li><li>' + ic('check', 'sm') + 'Scout and AI help at every step</li><li>' + ic('check', 'sm') + 'Saved to your account</li></ul>'
+    + (AC.billing && AC.billing.addon ? '<p class="ac-small">You can add a 1-hour session with Jakub (£50) at checkout.</p>' : '')
     + '<p class="ac-e" role="alert">' + esc(AC.err) + '</p><button type="button" class="ac-b" data-ac="g-pay">' + ic('lock-simple', 'sm') + 'Continue to payment</button><p class="ac-small">Card, Apple Pay or Google Pay through Stripe. Cancel any time.</p>' + who + back;
   else if (v === 'ended') h = top + '<h1>Your subscription has ended</h1><p class="ac-p">Your work is safe in your account. Renew to carry on where you left off.</p><p class="ac-e" role="alert">' + esc(AC.err) + '</p>'
     + '<button type="button" class="ac-b" data-ac="g-pay">Renew · £20 a month</button><button type="button" class="ac-t" data-ac="portal">Manage billing</button>' + who;
@@ -4572,6 +4580,7 @@ function acPanelHTML(){
     + '<p class="cap ac-priv">' + ic('lock-simple', 'sm') + 'Private to you. <a class="tl" href="/#privacy" target="_blank" rel="noopener">Privacy</a></p><hr class="fb-hr"><button class="tl" data-ac="export">' + ic('download-simple', 'sm') + 'Download my data</button>';
   const S = AC.sub, paid = S && S.active;
   let h = '<div class="sech">' + tile('user-circle', 'sm') + '<h2 id="acp-h" class="grow">Your account</h2>' + x + '</div><p class="ac-p ac-mail">' + esc(AC.user.email) + '</p>' + acStLine();
+  if (acGet('sp-session-due')) h += '<a class="btn primary ac-book" data-ac="booked" href="' + esc(CALENDLY_URL || AC_LI) + '" target="_blank" rel="noopener">' + ic('calendar-check', 'sm') + 'Pick a time for your session</a>';
   if (paid) h += '<div class="ac-plan"><span>' + ic('credit-card', 'sm') + 'Startup Playbook · £20 a month' + (S.ending ? ' · ends soon' : '') + '</span><button class="tl" data-ac="portal">Manage billing</button></div>';
   if (AC.ask === 'out') h += '<div class="ac-ask"><p>' + (acMeta().dirty ? 'Some changes aren’t in your account yet. Sign out anyway?' : 'Your work stays in your account and is removed from this browser.') + '</p><div class="row"><button class="btn" data-ac="out-yes">' + ic('sign-out', 'sm') + 'Sign out</button><button class="tl" data-ac="ask-no">Cancel</button></div></div>';
   else if (AC.ask === 'del') h += '<div class="ac-ask bad"><p>' + (paid && !S.ending ? 'Cancel your subscription first in Manage billing, then come back to delete your account.' : 'This deletes your account and the work saved in it, here and on your other devices. It can’t be undone.') + '</p><div class="row">' + (paid && !S.ending ? '' : '<button class="btn danger" data-ac="del-yes">' + ic('trash', 'sm') + 'Delete my account</button>') + '<button class="tl" data-ac="ask-no">Keep it</button></div></div>';
@@ -4607,6 +4616,13 @@ async function acDelete(){
   acClearLocal(); location.replace(location.pathname);
 }
 
+/* paid for the session in the subscription checkout: pick a time */
+function acBookOpen(){
+  if ($('#acbk')) return;
+  document.body.insertAdjacentHTML('beforeend', '<div id="acbk" class="acbk" role="dialog" aria-labelledby="acbk-h"><div class="win light acbk-c">' + tile('calendar-check') + '<h2 id="acbk-h">You’re in, and your session is paid</h2><p class="ac-p">Pick a time for your 1-hour session with Jakub.</p>'
+    + '<a class="btn primary" data-ac="booked" href="' + esc(CALENDLY_URL || AC_LI) + '" target="_blank" rel="noopener">' + ic('calendar-check', 'sm') + 'Pick a time</a><button class="tl" data-ac="book-later">Later</button></div></div>');
+}
+
 /* ---------- £50 session: menu and a stuck gate ---------- */
 function acStuck(s){
   if (passed(s) || evDone(s) >= (s.evidence || []).length) return '';
@@ -4620,6 +4636,8 @@ function acMenuHTML(){
 document.addEventListener('click', ev => {
   const b = ev.target.closest && ev.target.closest('[data-ac]'); if (!b) { const p = $('#acp'); if (p && ev.isTrusted && !p.contains(ev.target) && !ev.target.closest('#notice')) acPanelClose(); return; }
   const a = b.dataset.ac, g = !!b.closest('#sp-gate'); ev.preventDefault();
+  if (a === 'booked') { acWrite('sp-session-due', null); const d = $('#acbk'); if (d) d.remove(); window.open(b.href, '_blank', 'noopener'); acPanelRender(); return; }
+  if (a === 'book-later') { const d = $('#acbk'); if (d) d.remove(); acToast('Pick a time any time from Your account.'); return; }
   if (a === 'open') acPanelOpen();
   else if (a === 'close') acPanelClose();
   else if (a === 'google') acGoogle();

@@ -1712,7 +1712,8 @@ const CONFIG = {
 
   // Contact details
   $$('[data-linkedin]').forEach(a => a.href = CONFIG.linkedin);
-    $$('[data-spb-session]').forEach(a => { a.href = CONFIG.spbSession || CONFIG.linkedin; if (CONFIG.spbSession && a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = 'Book a session '; });
+    // With the subscription on, the £50 session is an add-on ticked at checkout, so this sends people to subscribe first
+    $$('[data-spb-session]').forEach(a => { a.href = CONFIG.spbSubscribe ? '/app?subscribe=1' : (CONFIG.spbSession || CONFIG.linkedin); if ((CONFIG.spbSubscribe || CONFIG.spbSession) && a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = CONFIG.spbSubscribe ? 'Add it when you subscribe ' : 'Book a session '; });
   $$('[data-acc-on]').forEach(e => { e.hidden = !CONFIG.spbAccounts; }); $$('[data-acc-off]').forEach(e => { e.hidden = !!CONFIG.spbAccounts; });
   $$('[data-sub-on]').forEach(e => { e.hidden = !CONFIG.spbSubscribe; }); $$('[data-sub-off]').forEach(e => { e.hidden = !!CONFIG.spbSubscribe; });
   $$('[data-playbook]').forEach(a => a.href = CONFIG.playbook);
