@@ -1203,6 +1203,10 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
 .ac-stuck>.ic{fill:var(--muted)}
 .ac-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483100;padding:12px 18px;border-radius:999px;background:var(--bone);color:var(--ink);font-size:.94rem;box-shadow:var(--shadow);width:max-content;max-width:calc(100vw - 32px);text-align:center;animation:acT .25s ease-out}
 @keyframes acT{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* 27 Dec: "Something else" note */
+.idea>.sech .cap{white-space:nowrap}@media (max-width:420px){.idea>.sech>.tile{display:none}}
+.other .oth-note{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.82rem;opacity:.75}
 </style>
 
 <header class="top">
@@ -1604,7 +1608,7 @@ function logoRead(file){
 }
 function ideaHead(){
   const v = state.venture, started = ventureStarted();
-  return '<div class="win light idea"><div class="sech">' + tile('lightbulb', 'sm') + '<span class="cap grow">Your idea</span>' + (started ? '<a class="chip" href="#venture">' + ic('pencil-simple', 'sm') + 'Edit</a>' : '') + '</div><div class="id-h">' + (started ? logoSlot() : '') + '<h1>' + esc(v.name || 'Untitled idea') + '</h1></div>'
+  return '<div class="win light idea"><div class="sech">' + tile('lightbulb', 'sm') + '<span class="cap grow">Your idea</span>' + (started ? '<button class="chip" data-act="ob-again">' + ic('arrow-counter-clockwise', 'sm') + 'Set up again</button><a class="chip" href="#venture">' + ic('pencil-simple', 'sm') + 'Edit</a>' : '') + '</div><div class="id-h">' + (started ? logoSlot() : '') + '<h1>' + esc(v.name || 'Untitled idea') + '</h1></div>'
     + (started ? '<div class="row"><span class="pill">' + esc(v.type ? TYPES[v.type] : 'Type not set') + '</span><span class="pill">' + ({bootstrap:'Bootstrap',raise:'Raise'}[v.funding] || 'Funding: decide at the fork') + '</span>' + (goalNow() ? '<span class="pill">' + ic('flag-pennant', 'sm') + esc(goalNow()) + '</span>' : '') + '</div>' : '') + '</div>';
 }
 function nowCard(){
@@ -2407,7 +2411,7 @@ document.getElementById('app').addEventListener('change', ev => { const el = ev.
    Each message goes to Jakub's Google Sheet through his Apps Script web app (FB_URL), with the page it came from.
    Until FB_URL is set, Send opens the tester's email app (FB_TO). If sending fails, the message waits in this browser and goes next time. */
 const FB_TO = 'stadnikjakub2000@gmail.com';
-const FB_ON = true, FB_URL = 'https://script.google.com/macros/s/AKfycbzCULMN9kYE-88AO6pUAnDpgsql71_Ff7AyDE8-pVJJmAa1WkTNuQ5pPk2Dbe6Tfg0/exec', FB_VER = 'r20', FB_BOX = 'startup-playbook-fb-outbox';
+const FB_ON = true, FB_URL = 'https://script.google.com/macros/s/AKfycbzCULMN9kYE-88AO6pUAnDpgsql71_Ff7AyDE8-pVJJmAa1WkTNuQ5pPk2Dbe6Tfg0/exec', FB_VER = 'r23', FB_BOX = 'startup-playbook-fb-outbox';
 const FB_KINDS = ['Not working', 'Confusing', 'Idea', 'I like this'];
 let fbDraft = '', fbKind = '';
 function fbId(){ try { let x = localStorage.getItem('startup-playbook-fb-id'); if (!x) { x = 'T-' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem('startup-playbook-fb-id', x); } return x; } catch(e){ return 'T-unknown'; } }
@@ -2435,6 +2439,17 @@ function fbForm(){
     + '<p class="cap fb-note">' + ic('lock-simple', 'sm') + 'The page you’re on is noted automatically.</p>'
     + '<div class="row"><button type="button" class="btn primary" data-fb="send"><span class="spark"></span>' + ic('paper-plane-tilt', 'sm') + '<span>Send feedback</span></button></div>'
     + '<p class="cap fb-st" id="fb-st" aria-live="polite"></p></div>';
+}
+const OTHER_NOTE = '<p class="cap oth-note">' + ic('lock-simple', 'sm') + 'Shared with Jakub without your name, so he can see what’s missing.</p>';
+const OTH_KEY = 'startup-playbook-other-sent';
+function otherSend(field, question, answer, closest){
+  const a = String(answer || '').replace(/\s+/g, ' ').trim().slice(0, 500); if (a.length < 2 || !FB_URL) return;
+  let sent = []; try { sent = JSON.parse(localStorage.getItem(OTH_KEY) || '[]'); } catch(e){}
+  const k = field + '|' + a.toLowerCase(); if (sent.includes(k)) return;
+  sent.push(k); try { localStorage.setItem(OTH_KEY, JSON.stringify(sent.slice(-60))); } catch(e){}
+  const c = fbCtx(), p = {kind:'other', type:'Other answer', field, question, answer:a, closest:closest || '', text:question + ': ' + a + (closest ? ' (closest option: ' + closest + ')' : ''), page:c.page, where:c.where, stage:c.stage, path:c.path, version:c.version, tester:c.tester, sent:c.sent};
+  const L0 = fbBox(); L0.push(p); fbBoxSet(L0);
+  fbPost(p).then(ok => { if (ok) fbBoxSet(fbBox().filter(x => x.sent !== p.sent || x.text !== p.text)); });
 }
 function fbBox(){ try { return JSON.parse(localStorage.getItem(FB_BOX) || '[]'); } catch(e){ return []; } }
 function fbBoxSet(L){ try { if (L.length) localStorage.setItem(FB_BOX, JSON.stringify(L.slice(-20))); else localStorage.removeItem(FB_BOX); } catch(e){} }
@@ -2572,9 +2587,9 @@ const PINTRO = {
   stuck:['Your startup is running, but not moving.','Let’s find <em class="hl">where</em> it stalls,','see what you’ve already proven,','and pick the <em class="hl">one</em> gate to work on.']
 };
 /* Goals (Phase 11): what the founder wants the business to give them. It shapes each stage's tips and the treasure on the map. */
-const GOALS = [['side','Extra income alongside my job','coins'],['salary','Replace my salary and go full time','briefcase'],['scale','Raise investment and grow big','rocket-launch'],['impact','Make a positive impact','hand-heart'],['unsure','Not sure yet','compass']];
+const GOALS = [['side','Extra income alongside my job','coins'],['salary','Replace my salary and go full time','briefcase'],['scale','Raise investment and grow big','rocket-launch'],['impact','Make a positive impact','hand-heart'],['other','Something else','dots-three'],['unsure','Not sure yet','compass']];
 const goalLabel = k => (GOALS.find(o => o[0] === k) || [0, ''])[1];
-const goalNow = () => { const g = state.venture.goal; return g && g !== 'unsure' ? goalLabel(g) : ''; };
+const goalNow = () => { const v = state.venture, g = v.goal; return g === 'other' ? (v.goalOther || '').trim() : g && g !== 'unsure' ? goalLabel(g) : ''; };
 const GOAL_TIP = {
   side:{s1:'Pick a problem you can test in evenings and at weekends.', s2:'Fit interviews around work: a call at lunch counts.', s3:'Choose the smallest test you can run part-time.', s4:'Win a few paying customers before you add more hours.', s5:'Decide which monthly number would let you go full time.', s6:'Grow only as fast as your time allows, or plan the jump.'},
   salary:{s1:'Favour problems people already pay to fix.', s2:'Ask what the problem costs them today, in time or money.', s3:'Test whether people will pay, not only whether they like it.', s4:'Work out how many customers it takes to replace your salary.', s5:'Look after the customers who pay most and stay longest.', s6:'Hire for the work that frees you to do what earns most.'},
@@ -2738,9 +2753,10 @@ function obQuestion(){
   if (q.ask) return obTop(ob.i, obSteps(), false, q.why) + ikiSVG(q.iki)
     + '<div class="stack"><p class="cap">' + esc(q.sec) + '</p><h1 tabindex="-1" id="ob-h">' + esc(q.q) + '</h1><p>' + esc(q.h) + '</p></div>' + obNav();
   let field;
-  if (q.opts) { const oth = q.f === 'type', O = oth ? q.opts.concat([['other', 'Something else', 'dots-three']]) : q.opts, on = k => oth && ob.typeOther ? k === 'other' : val === k;
+  if (q.opts) { const oth = q.f === 'type', og = q.f === 'goal', O = oth ? q.opts.concat([['other', 'Something else', 'dots-three']]) : q.opts, on = k => oth && ob.typeOther ? k === 'other' : val === k;
     field = '<div class="opts" role="radiogroup" aria-labelledby="ob-h">' + O.map(o => '<button class="opt sm" role="radio" aria-checked="' + on(o[0]) + '" data-act="ob-opt" data-v="' + o[0] + '">' + tile(o[2], 'sm') + '<span class="ot"><b>' + esc(o[1]) + '</b></span>' + (on(o[0]) ? '<span class="ck">' + ic('check', 'sm') + '</span>' : '') + '</button>').join('') + '</div>'
-      + (oth ? '<div class="other" id="ob-other"' + (ob.typeOther ? '' : ' hidden') + '><label class="cap" for="ob-other-in">What kind of venture is it?</label><input type="text" id="ob-other-in" autocomplete="off" enterkeyhint="done" placeholder="e.g. online courses for nutritionists" value="' + esc(v.typeOther || '') + '"><div id="ob-other-r">' + (ob.typeOther && ob.typeHit ? scout('Thank you, that helps. We’ll add more pathways in the future. For now, <b>' + esc(TYPES[ob.typeHit]) + '</b> is the closest, so I’ve picked it for you.', '', '', 'success') : '') + '</div></div>' : ''); }
+      + (og ? '<div class="other" id="ob-other"' + (val === 'other' ? '' : ' hidden') + '><label class="cap" for="ob-other-in">What do you want it to give you?</label><input type="text" id="ob-other-in" autocomplete="off" enterkeyhint="done" maxlength="160" placeholder="e.g. more time with my family" value="' + esc(v.goalOther || '') + '">' + OTHER_NOTE + '</div>' : '')
+      + (oth ? '<div class="other" id="ob-other"' + (ob.typeOther ? '' : ' hidden') + '><label class="cap" for="ob-other-in">What kind of venture is it?</label><input type="text" id="ob-other-in" autocomplete="off" enterkeyhint="done" placeholder="e.g. online courses for nutritionists" value="' + esc(v.typeOther || '') + '">' + OTHER_NOTE + '<div id="ob-other-r">' + (ob.typeOther && ob.typeHit ? scout('Thank you, that helps. We’ll add more pathways in the future. For now, <b>' + esc(TYPES[ob.typeHit]) + '</b> is the closest, so I’ve picked it for you.', '', '', 'success') : '') + '</div></div>' : ''); }
   else if (q.list) field = '<div id="ob-sugg">' + suggHTML(q) + '</div><div class="lst" id="ob-list">' + listRows(q) + '</div>' + aiAskHTML(q) + (q.upload ? uploadHTML() : '');
   else if (q.area || pre || String(val).length > 38) field = '<textarea id="ob-in" rows="' + (q.area ? 3 : 1) + '"' + (q.area ? '' : ' data-one="1" enterkeyhint="next"') + ' aria-labelledby="ob-h" placeholder="' + esc(egPh(q)) + '">' + esc(val) + '</textarea>';
   else field = '<input type="text" id="ob-in" aria-labelledby="ob-h" enterkeyhint="next" autocomplete="off" placeholder="' + esc(egPh(q)) + '" value="' + esc(val) + '">';
@@ -3234,7 +3250,7 @@ function placeHTML(){
   if (G.length) msg += ' ' + gapLine(G) + ' You don’t need to fill them first.';
   if (back) msg += ' ' + by[back.id] + ' of your problems point back to Stage ' + back.n + ', so that gap is worth filling soon.';
   else if (by[cur.id]) msg += ' ' + by[cur.id] + ' of your problems sit right here, in Stage ' + cur.n + '.';
-  if (goalNow()) msg += ' I’ll shape each stage’s tips around your goal: ' + lowFirst(goalNow()) + '.';
+  if (goalNow() && state.venture.goal !== 'other') msg += ' I’ll shape each stage’s tips around your goal: ' + lowFirst(goalNow()) + '.';
   const rows = STAGES.map(s => { const st = passed(s) ? 'done' : s.id === cur.id ? 'now' : s.n < cur.n ? 'gap' : 'off', k = by[s.id];
     return '<li class="pl-r ' + st + '"><span class="pl-n">' + (st === 'done' ? ic('check', 'sm') : s.n) + '</span><span class="pl-t"><b>' + esc(s.name) + '</b><span class="cap">' + (st === 'now' ? 'You start here' : st === 'gap' ? (s.evidence ? evDone(s) + ' of ' + s.evidence.length + ' shown · ' : '') + 'gaps to fill' : st === 'done' ? 'Proven' : 'Later') + (k ? ' · ' + k + ' of your problems' : '') + '</span></span></li>'; }).join('');
   return '<div class="stack"><p class="cap">Your path</p><h1 tabindex="-1">You start at Stage ' + cur.n + ': ' + esc(lowFirst(cur.name)) + '</h1></div>' + scout(msg, '', '', 'tip') + '<ol class="win list plist">' + rows + '</ol>'
@@ -3245,6 +3261,7 @@ function obAction(act, b){
   if (['ob-next', 'ob-opt', 'ob-path', 'ob-skip', 'ob-gate', 'ob-first', 'ob-noname'].includes(act) && Date.now() - (store.obT || 0) < 350) return;
   if (act === 'cele-close') return celeClose();
   if (act === 'cele-go') { celeClose(); location.hash = b.dataset.to; return; }
+  if (act === 'ob-again') { dictStop(); if (ob) obClose(); obOpen('pick'); return; }
   if (!ob && act !== 'ob-start') return;
   const v = state.venture;
   if (act === 'ob-start') { if (!v.setup && v.obAt) obResume(); else obOpen('pick'); }
@@ -3252,6 +3269,8 @@ function obAction(act, b){
   else if (act === 'ob-later') { if (ob.step === 'welcome') v.setup = true; save(); obClose(); render(); }
   else if (act === 'ob-path') { v.start = b.dataset.path; save(); ob.step = 'q'; ob.i = 0; obRender(); }
   else if (act === 'ob-opt') { const q = QS[PATHS[v.start].qs[ob.i]];
+    if (b.dataset.v === 'other' && q.f === 'goal') { v.goal = 'other'; if (v.pref) delete v.pref.goal; save(); optMark(b); const w = $('#ob-other'); if (w) { w.hidden = false; const inp = $('#ob-other-in'); if (inp) inp.focus({preventScroll:true}); showNew(w); } return; }
+    if (q.f === 'goal') { const w = $('#ob-other'); if (w) w.hidden = true; }
     if (b.dataset.v === 'other') { ob.typeOther = true; ob.typeHit = null; optMark(b); const w = $('#ob-other'); if (w) { w.hidden = false; const r = $('#ob-other-r'); if (r) r.innerHTML = ''; const inp = $('#ob-other-in'); if (inp) inp.focus({preventScroll:true}); showNew(w); } return; }
     if (q.f === 'type') { ob.typeOther = false; ob.typeHit = null; delete v.typeOther; const w = $('#ob-other'); if (w) w.hidden = true; }
     v[q.f] = b.dataset.v; if (v.pref) delete v.pref[q.f]; save(); optMark(b); const i0 = ob.i; setTimeout(() => { if (ob && ob.step === 'q' && ob.i === i0) obNext(); }, 420); }
@@ -3266,8 +3285,13 @@ function obAction(act, b){
       const inp = $('#ob-other-in'), tx = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
       if (!tx) { if (inp) inp.focus(); return; }
       b.disabled = true; b.innerHTML = '<span class="spark"></span>Finding the closest…';
-      typeGuess(tx).then(k => { if (!ob) return; v.type = k; v.typeOther = tx.slice(0, 120); if (v.pref) delete v.pref.type; save(); ob.typeHit = k; obRender(); setTimeout(() => showNew($('#ob-other-r')), 60); });
+      typeGuess(tx).then(k => { if (!ob) return; v.type = k; v.typeOther = tx.slice(0, 120); if (v.pref) delete v.pref.type; save(); ob.typeHit = k; otherSend('type', q.q, tx, TYPES[k]); obRender(); setTimeout(() => showNew($('#ob-other-r')), 60); });
       return;
+    }
+    if (q && q.f === 'goal' && v.goal === 'other') {
+      const inp = $('#ob-other-in'), tx = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
+      if (!tx) { if (inp) inp.focus(); return; }
+      v.goalOther = tx.slice(0, 160); save(); otherSend('goal', q.q, tx, '');
     }
     if (q && q.f === 'why' && a && (!v.whyQ || v.whyFor !== a)) {
       b.disabled = true; b.innerHTML = '<span class="spark"></span>Thinking…';
@@ -3326,6 +3350,7 @@ $('#ob').addEventListener('input', ev => {
   if (t.classList.contains('li-in') && ob) { const i = +t.dataset.li, was = (ob.list[i] || '').trim(); ob.list[i] = t.value.replace(/\n/g, ' '); listSave(); grow(t); idleArm(); if (ob.step === 'first') { const hc = $('#ob .hunt-t .cap'); if (hc) { const n = lines(state.venture.frustration).length; hc.textContent = n + ' noted so far'; } } if (!was !== !t.value.trim() || (t.value.trim() && i === ob.list.length - 1)) { if (i === ob.list.length - 1 && t.value.trim() && ob.list.length < 20) ob.list.push(''); listRedraw(i); } if (ob.step === 'q') aiRefresh(); return; }
   if ((t.id === 'imp-url' || t.id === 'imp-text') && ob) { const m = impState(); if (t.id === 'imp-url') m.url = t.value; else { m.text = t.value; grow(t); } const g = $('#imp-go'); if (g) g.disabled = !impHas(m); return; }
   if (t.id === 'ob-in2' && ob) { state.venture.whyDeep = t.value; save(); grow(t); return; }
+  if (t.id === 'ob-other-in' && ob && state.venture.goal === 'other' && (QS[(PATHS[state.venture.start] || {qs:[]}).qs[ob.i]] || {}).f === 'goal') { state.venture.goalOther = t.value.slice(0, 160); save(); return; }
   if (t.id === 'ob-other-in' && ob) { if (ob.typeHit) { ob.typeHit = null; const r = $('#ob-other-r'); if (r) r.innerHTML = ''; } return; }
   if (t.id !== 'ob-in' || !ob) return;
   if (t.dataset.one && /\n/.test(t.value)) t.value = t.value.replace(/\n+/g, ' ');
