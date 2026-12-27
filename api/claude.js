@@ -2,8 +2,10 @@
 // Needs the environment variable ANTHROPIC_API_KEY (set it in Vercel > Settings > Environment Variables).
 // Optional: CLAUDE_MODEL (default claude-sonnet-5-6), CLAUDE_MODEL_QUICK (default claude-haiku-5-5),
 // HOURLY_LIMIT (requests per access code per hour, default 40).
+// Access: a tester's access code, or a paying subscriber's Supabase sign-in (see _billing.js).
 const crypto = require('crypto');
 const CODES = require('./_codes.js');
+const B = require('./_billing.js');
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-6';
 const MODEL_QUICK = process.env.CLAUDE_MODEL_QUICK || 'claude-haiku-5-5';
@@ -45,8 +47,13 @@ module.exports = async (req, res) => {
   if (!configured) return send(res, 503, {code:'not_configured', message:'Claude is not set up on this site yet.'});
   let body; try { body = await readBody(req); } catch (e) { return send(res, 400, {code:'bad_request'}); }
   const code = norm(body.code);
-  if (code.length < 8 || !CODES.includes(sha(code))) return send(res, 401, {code:'not_granted', message:'A valid access code is needed.'});
-  if (limited(sha(code))) return send(res, 429, {code:'rate_limited', message:'Too many requests. Try again later.'});
+  let who = code.length >= 8 && CODES.includes(sha(code)) ? sha(code) : '';
+  if (!who && B.billingOn()) {
+    try { const u = await B.verifyUser(B.bearer(req)); if (u) { const v = await B.subActiveCached(u.id, {sub:String(body.sub || '')}); if (v && v.active) who = 'u:' + u.id; } }
+    catch(e){ console.error('claude access', e.status, e.message); }
+  }
+  if (!who) return send(res, 401, {code:'not_granted', message:'A valid access code or subscription is needed.'});
+  if (limited(who)) return send(res, 429, {code:'rate_limited', message:'Too many requests. Try again later.'});
   const messages = toMessages(body.input);
   if (!messages) return send(res, 400, {code:'bad_request'});
   const web = !!body.webSearch;
