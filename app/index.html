@@ -1065,6 +1065,15 @@ body.ob-open #fb-fab,body.vid-on #fb-fab,body.fb-on #fb-fab{display:none}
 .prl{display:flex;flex-direction:column;gap:8px}
 
 /* 27 Dec: feedback from every page */
+.coach-two{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.coach-two p{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:14px;background:rgba(141,166,255,.10);border:1px solid rgba(141,166,255,.25)}
+.coach-two .ic{flex:none;fill:#FFB24D;margin-top:2px}
+.coach-two span{display:flex;flex-direction:column;gap:2px;color:var(--soft)}.coach-two b{color:var(--bone)}
+.fb-k{flex-wrap:nowrap!important;gap:5px!important;overflow-x:auto;scrollbar-width:none}
+.fb-k .chip{white-space:nowrap;font-size:.78rem!important;padding:5px 10px;min-height:0;flex:none}
+.fb-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-st.ok{display:flex!important;align-items:center;gap:8px;color:#5EE0A0;font-weight:600;padding:10px 12px;border-radius:12px;background:rgba(46,204,113,.12);border:1px solid rgba(94,224,160,.4)}
+.fb-st.ok .ic{fill:#5EE0A0;flex:none}
 .brand .fb-ic{flex:none;margin-left:-6px}
 .ib.fb-ic .ic{fill:#FFB24D}
 .ob-top .fb-ic.open{background:rgba(255,139,69,.16)}
@@ -2098,11 +2107,11 @@ function fbCtx(){
   return {page:fbPage(), where:ob ? 'setup:' + ob.step + (ob.step === 'q' ? ':' + ((PATHS[state.venture.start] || {qs:[]}).qs[ob.i] || '') : '') : (location.hash || '#roadmap'), stage:currentStage().n, path:state.venture.start || '', device:(w < 700 ? 'Phone' : w < 1100 ? 'Tablet' : 'Desktop') + ' ' + w + '×' + innerHeight + ' · ' + br + ' · ' + os, version:FB_VER + (store.mode === 'db' ? ' review' : ''), tester:fbId(), sent:new Date().toISOString()};
 }
 function fbForm(){
-  return '<div class="fbf"><p class="fb-l"><b>Tell Jakub what you think</b><span>Something not working, confusing, or really useful? Every message helps make the playbook better.</span></p>'
+  return '<div class="fbf"><p class="fb-l"><b>Tell Jakub what you think</b><span>Every message helps make the playbook better.</span></p>'
     + '<div class="fb-k" role="group" aria-label="What kind of feedback">' + FB_KINDS.map(k => '<button type="button" class="chip" data-fb="kind" data-k="' + k + '" aria-pressed="' + (fbKind === k) + '">' + k + '</button>').join('') + '</div>'
     + '<div class="fb-tw" data-nomic><textarea id="fb-t" rows="4" aria-label="Your feedback" placeholder="What happened, or what would make it better?">' + esc(fbDraft) + '</textarea>'
     + (SRC ? '<button type="button" class="ib fb-mic" data-fb="mic" aria-label="Speak instead of typing" aria-pressed="false">' + ic('microphone') + '</button>' : '') + '</div>'
-    + '<p class="cap">' + ic('lock-simple', 'sm') + 'Sent with the page you’re on, the time and your screen size, so Jakub can find it. Nothing about your business is included.</p>'
+    + '<p class="cap fb-note">' + ic('lock-simple', 'sm') + 'The page you’re on is noted automatically.</p>'
     + '<div class="row"><button type="button" class="btn primary" data-fb="send"><span class="spark"></span>' + ic('paper-plane-tilt', 'sm') + '<span>Send feedback</span></button></div>'
     + '<p class="cap fb-st" id="fb-st" aria-live="polite"></p></div>';
 }
@@ -2117,10 +2126,10 @@ async function fbSubmit(btn){
   if (dict && dict.el === ta) { dictStop(); dict = null; micMark(false, ta); }
   const p = Object.assign({type:fbKind, text:x.slice(0, 4000)}, fbCtx());
   if (!FB_URL) { location.href = 'mailto:' + FB_TO + '?subject=' + encodeURIComponent('Startup Playbook feedback' + (fbKind ? ': ' + fbKind : '')) + '&body=' + encodeURIComponent(x + '\n\n---\nPage: ' + p.page + '\nDevice: ' + p.device); if (st) st.textContent = 'Thank you! Your email app should open with your message ready to send.'; return; }
-  btn.disabled = true; if (st) st.textContent = 'Sending…';
-  const ok = await fbPost(p); if (!ok) { const L = fbBox(); L.push(p); fbBoxSet(L); }
-  fbDraft = ''; fbKind = ''; if (ta) ta.value = ''; document.querySelectorAll('[data-fb="kind"]').forEach(c => c.setAttribute('aria-pressed', 'false')); btn.disabled = false;
-  if (st) st.textContent = ok ? 'Thank you! Jakub reads every message.' : 'Saved. It couldn’t be sent just now, so it will go the next time you open the playbook.';
+  fbDraft = ''; fbKind = ''; if (ta) ta.value = ''; document.querySelectorAll('[data-fb="kind"]').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  if (st) { st.classList.add('ok'); st.innerHTML = ic('check-circle', 'sm') + '<span>Thank you! Your message was sent to Jakub.</span>'; setTimeout(() => { if (st.isConnected) { st.classList.remove('ok'); st.textContent = ''; } }, 6000); }
+  const L0 = fbBox(); L0.push(p); fbBoxSet(L0);   // kept until the send finishes, so nothing is lost if the page closes
+  fbPost(p).then(ok => { if (ok) fbBoxSet(fbBox().filter(q => q.sent !== p.sent || q.text !== p.text)); });
 }
 function fbSync(){ const f = $('#fb-fab'); if (f) f.remove(); const b = $('#fb-btn'); if (b) b.hidden = !FB_ON; if (FB_ON && state.venture.setup && !ob) setTimeout(fbHint, 900); }
 function fbHint(){   // a one-time pointer to the new button for testers who are already set up
@@ -2827,7 +2836,7 @@ function obRender(){
   clearInterval(store.wnwT); clearInterval(store.thT); if (ob.step === 'wnw') wnwTick(); if (ob.step === 'think') thinkTick();
   el.scrollTop = 0; growAll(el); store.obT = Date.now(); idleArm();
   const wb = el.querySelector('.why-ic');
-  if (wb && !whySeen()) { const r = wb.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', '<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coach-h"><span class="ib why-ic coach-on" aria-hidden="true" style="position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' + ic('chat-circle-text') + '</span><div class="coach-tip" style="top:' + (r.bottom + 14) + 'px;left:' + Math.max(16, r.left) + 'px"><p class="coach-l" id="coach-h">Why it matters, and your feedback</p><p>Tap this icon any time to see why a step matters. It’s also where you tell Jakub what isn’t working, what’s confusing, or what you like.</p><button class="btn primary" data-act="ob-why-ok"><span class="spark"></span>OK, I understand</button></div></div>'); setTimeout(() => { const b = el.querySelector('[data-act="ob-why-ok"]'); if (b) b.focus(); }, 50); return; }
+  if (wb && !whySeen()) { const r = wb.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', '<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coach-h"><span class="ib why-ic coach-on" aria-hidden="true" style="position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' + ic('chat-circle-text') + '</span><div class="coach-tip" style="top:' + (r.bottom + 14) + 'px;left:' + Math.max(16, r.left) + 'px"><p class="coach-l" id="coach-h">Two things live here</p><div class="coach-two"><p>' + ic('info', 'sm') + '<span><b>Why it matters</b>How each step helps your business</span></p><p>' + ic('chat-circle-text', 'sm') + '<span><b>Your feedback</b>Tell Jakub what works and what doesn’t</span></p></div><button class="btn primary" data-act="ob-why-ok"><span class="spark"></span>OK, I understand</button></div></div>'); setTimeout(() => { const b = el.querySelector('[data-act="ob-why-ok"]'); if (b) b.focus(); }, 50); return; }
   const inp = $('#ob-in2') || $('#ob-in') || $('#wnw-t') || el.querySelector('.li-in'), h1 = el.querySelector('h1');
   if (inp && fine()) inp.focus({preventScroll:true}); else if (h1) h1.focus({preventScroll:true});
 }
