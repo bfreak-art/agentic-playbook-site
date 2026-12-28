@@ -1856,7 +1856,7 @@ const CONFIG = {
   function route() {
     const h = location.hash.replace('#', '');
     const p = location.pathname.replace(/\/+$/, '').split('/').pop();
-    let target = views.includes(h) ? h : (owner[h] || (h ? current : null) || (views.includes(p) ? p : 'welcome'));
+    let target = views.includes(h) ? h : (owner[h] || (h ? current : null) || (views.includes(p) ? p : p === 'contact' ? 'about' : 'welcome'));
     if (target !== current) {
       $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== target);
       $$('[data-nav]').forEach(a => a.dataset.nav === target ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -1870,6 +1870,10 @@ const CONFIG = {
       observe();
     }
     if (h && !views.includes(h)) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 30); }
+    // /contact opens the About page at the contact section
+    if (!h && p === 'contact') { const el = document.getElementById('contact'); if (el) setTimeout(() => el.scrollIntoView(), 250); return; }
+    // Show page links as /founders, /startup-playbook ... so a copied link gets that page's own preview
+    if (location.protocol === 'https:' && (!h || views.includes(h))) { const path = target === 'welcome' ? '/' : '/' + target; if (location.pathname !== path || h) history.replaceState(null, '', path + location.search); }
   }
   addEventListener('hashchange', route);
 
