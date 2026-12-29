@@ -4,7 +4,9 @@
 // HOURLY_LIMIT (requests per access code per hour, default 40).
 // Access: a tester's access code, or a paying subscriber's Supabase sign-in (see _billing.js).
 const crypto = require('crypto');
-const CODES = require('./_codes.js');
+const CODES = require('./_codes.js'); // {hash: last day the code works, 'YYYY-MM-DD' in London time, or '' for no end}
+const londonToday = () => new Date().toLocaleDateString('en-CA', {timeZone:'Europe/London'});
+function codeState(h){ if (!Object.prototype.hasOwnProperty.call(CODES, h)) return ''; const e = CODES[h]; return !e || londonToday() <= e ? 'ok' : 'expired'; }
 const B = require('./_billing.js');
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-6';
@@ -47,11 +49,13 @@ module.exports = async (req, res) => {
   if (!configured) return send(res, 503, {code:'not_configured', message:'Claude is not set up on this site yet.'});
   let body; try { body = await readBody(req); } catch (e) { return send(res, 400, {code:'bad_request'}); }
   const code = norm(body.code);
-  let who = code.length >= 8 && CODES.includes(sha(code)) ? sha(code) : '';
+  const cs = code.length >= 8 ? codeState(sha(code)) : '';
+  let who = cs === 'ok' ? sha(code) : '';
   if (!who && B.billingOn()) {
     try { const u = await B.verifyUser(B.bearer(req)); if (u) { const v = await B.subActiveCached(u.id, {sub:String(body.sub || '')}); if (v && v.active) who = 'u:' + u.id; } }
     catch(e){ console.error('claude access', e.status, e.message); }
   }
+  if (!who && cs === 'expired') return send(res, 401, {code:'expired', message:'Your free month has ended.'});
   if (!who) return send(res, 401, {code:'not_granted', message:'A valid access code or subscription is needed.'});
   if (limited(who)) return send(res, 429, {code:'rate_limited', message:'Too many requests. Try again later.'});
   const messages = toMessages(body.input);

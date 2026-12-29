@@ -61,7 +61,8 @@ html:not(.sp-open) body{overflow:hidden}
 <script>
 (function(){
   // Access codes: SHA-256 of each code without dashes, in capitals. To switch a code off, remove its line.
-  var OK = ["5dd4350ccd4bef89050f94813faf1a530c8f6b9ed04b6f33eaffcdbf3903d433",
+  var OK = [
+    "5dd4350ccd4bef89050f94813faf1a530c8f6b9ed04b6f33eaffcdbf3903d433",
     "ea4dd1c38dbc1a96f37b0336720ecabf0d5df5a5c825f793590a1776a7d37268",
     "bc78f9405f43df90d7842e438aa33b9a239f69e498c32c30e8b5861d70e0fd98",
     "aaa0ee6dcbc48054d4e375fb9f6bd05181d60859a64504fdff424da82db6b389",
@@ -76,24 +77,32 @@ html:not(.sp-open) body{overflow:hidden}
     "feccbe04618ba89eed197b3848d98870a3e4168598e482fb5411c0f4dc8ef5a5",
     "25c6105d1ae3cf5ccdae6e3217a958731e725db0b1549e1a3b718222f3645ff1",
     "22b5f85e6823834be8d486777c7c8ab988d8e1f9402c58b0136996a4195f2636",
-    "cdf99ac8b75d922ba30c02002a8bef759d5cd2c0686bbeea485791816882e2e7"];
+    "cdf99ac8b75d922ba30c02002a8bef759d5cd2c0686bbeea485791816882e2e7",
+    "ed3160301e45f1c3b2006675ac235bd5eb837074138fe015b149e1f09c9b0991"];
+  var END = {"aaa0ee6dcbc48054d4e375fb9f6bd05181d60859a64504fdff424da82db6b389":"2027-01-29","ee43d9680714a730f124a64f10dcd583f67b92bede0de204083d4840926ed69b":"2027-01-29"};
   function spSha(s){function r(n,x){return(x>>>n)|(x<<(32-n))}var K=[],H=[],p=2,c=0;function ip(n){for(var f=2;f*f<=n;f++)if(n%f===0)return false;return true}while(c<64){if(ip(p)){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c]=(Math.pow(p,1/3)*4294967296)|0;c++}p++}var b=unescape(encodeURIComponent(s)),w=[],l=b.length*8,i,j;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;for(j=0;j<w.length;j+=16){var a=H.slice(0),W=[];for(i=0;i<64;i++){if(i<16)W[i]=w[j+i]|0;else{var x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(r(7,x)^r(18,x)^(x>>>3))+W[i-7]+(r(17,y)^r(19,y)^(y>>>10)))|0}var t1=a[7]+(r(6,a[4])^r(11,a[4])^r(25,a[4]))+((a[4]&a[5])^(~a[4]&a[6]))+K[i]+W[i],t2=(r(2,a[0])^r(13,a[0])^r(22,a[0]))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2]));a.unshift((t1+t2)|0);a[4]=(a[4]+t1)|0;a.pop()}for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0}var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o}
   var KEY = 'sp-access-code', html = document.documentElement;
   function norm(c){ return String(c||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase(); }
-  function valid(c){ c = norm(c); return c.length >= 8 && OK.indexOf(spSha(c)) >= 0; }
-  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
-  if (saved && valid(saved)) { html.classList.add('sp-open'); }
+  // A code's last day sits in END (London date). Past it the code still exists but has expired.
+  function endOf(c){ c = norm(c); if (c.length < 8) return null; var h = spSha(c); return OK.indexOf(h) < 0 ? null : (END[h] || ''); }
+  function gone(e){ return !!e && Date.now() > new Date(e + 'T23:59:59').getTime(); }
+  function valid(c){ var e = endOf(c); return e !== null && !gone(e); }
+  var saved = null, gx = {exp:'', end:''}; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  var se = saved ? endOf(saved) : null;
+  if (se !== null && !gone(se)) { html.classList.add('sp-open'); gx.end = se; }
+  else if (se !== null) { gx.exp = se; }
   else { try { localStorage.removeItem(KEY); } catch(e) {} }
   // A paying subscriber: open from the saved check (at most 14 days old); the app checks it again with Stripe.
   if (!html.classList.contains('sp-open')) { try { var su = JSON.parse(localStorage.getItem('sp-sub') || 'null'); if (su && su.ok && Date.now() - su.t < 1209600000 && localStorage.getItem('sp-auth')) html.classList.add('sp-open', 'sp-sub'); } catch(e) {} }
   // Back from Google or an email link: keep the sign-in for the app and put the page back where it was.
   try { var h0 = location.hash; if (/(^|[#&])(access_token|error_description)=/.test(h0)) { sessionStorage.setItem('sp-auth-hash', h0.slice(1)); var back = sessionStorage.getItem('sp-return') || ''; sessionStorage.removeItem('sp-return'); history.replaceState(null, '', location.pathname + location.search + back); } } catch(e) {}
-  window.spGate = {valid:valid, open:function(){ html.classList.add('sp-open'); }, close:function(){ html.classList.remove('sp-open', 'sp-sub'); }};
+  window.spGate = {valid:valid, expired:gx.exp, end:gx.end, open:function(){ html.classList.add('sp-open'); }, close:function(){ html.classList.remove('sp-open', 'sp-sub'); }};
   var f = document.getElementById('sp-gate-f'), i = document.getElementById('sp-gate-i'), er = document.getElementById('sp-gate-e');
   if (!html.classList.contains('sp-open')) setTimeout(function(){ try { i.focus(); } catch(e) {} }, 50);
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
-    if (valid(i.value)) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} html.classList.add('sp-open'); er.textContent=''; }
+    if (valid(i.value)) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} window.spGate.end = endOf(i.value); window.spGate.expired = ''; html.classList.add('sp-open'); er.textContent=''; }
+    else if (endOf(i.value) !== null) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} window.spGate.expired = endOf(i.value); er.textContent = ''; if (window.spGateExpired) window.spGateExpired(); }
     else { er.textContent = 'That code doesn\u2019t work. Check it, or ask Jakub for a new one.'; }
   });
 })();
@@ -4313,7 +4322,8 @@ render();
    Never put a secret key here. */
 const SB_URL = '', SB_KEY = '';
 const SESSION_URL = 'https://buy.stripe.com/28E28r5X1c2Jd1lbQ54sE01';   // Stripe Payment Link for the £50 1:1 session. Empty sends people to LinkedIn.
-const CALENDLY_URL = 'https://calendly.com/stadnikjakub2000/120';  // Jakub's Calendly event: shown only to founders who paid for the session in the subscription checkout.
+const CALENDLY_URL = 'https://calendly.com/stadnikjakub2000/120';
+const FEEDBACK_URL = '';  // Google Form for Startup Playbook feedback and testimonials (shown when a free month ends). Empty = the website's feedback form.  // Jakub's Calendly event: shown only to founders who paid for the session in the subscription checkout.
 const AC_LI = 'https://www.linkedin.com/in/jakub-stadnik-artist';
 const AC_LIB = '/app/vendor/supabase-2.121.0.js';
 const AC_META = 'startup-playbook-cloud', AC_SUB = 'sp-sub';
@@ -4540,11 +4550,11 @@ function acRe(){ acGateRender(); acPanelRender(); }
 /* ---------- the gate: access code, or subscribe ---------- */
 function acGateRender(){
   const x = $('#sp-gate-x'), card = $('#sp-gate-ac'), f = $('#sp-gate-f'); if (!x || !card || !f) return;
-  if (!acOn()) { x.innerHTML = ''; return; }
-  x.innerHTML = '<p class="ac-or"><span>or</span></p>' + (acBillOn() ? '<button type="button" class="ac-b" data-ac="g-sub">Subscribe · £20 a month</button>' : '')
+  x.innerHTML = !acOn() ? '' : '<p class="ac-or"><span>or</span></p>' + (acBillOn() ? '<button type="button" class="ac-b" data-ac="g-sub">Subscribe · £20 a month</button>' : '')
     + '<button type="button" class="ac-t" data-ac="g-signin">' + (acBillOn() ? 'Already subscribed? Sign in' : 'Have an account? Sign in') + '</button>';
   const note = $('#sp-gate-n'); if (note) { note.textContent = AC.note && !AC.view ? AC.note : ''; note.hidden = !(AC.note && !AC.view); }
-  const v = acGateOpen() ? '' : AC.view;
+  const ex = window.spGate && window.spGate.expired;
+  let v = acGateOpen() ? '' : (AC.view || (ex ? 'expired' : '')); if (v === 'form') v = '';
   f.hidden = !!v; card.hidden = !v; if (!v) { card.innerHTML = ''; return; }
   const top = '<p class="sp-k">The Startup Playbook</p>', back = '<button type="button" class="ac-t" data-ac="g-back">' + ic('arrow-left', 'sm') + 'Back</button>';
   const who = AC.user ? '<p class="ac-p ac-who">Signed in as <b>' + esc(AC.user.email) + '</b> · <button type="button" class="ac-t ac-in-l" data-ac="g-out">Sign out</button></p>' : '';
@@ -4554,6 +4564,10 @@ function acGateRender(){
   else if (v === 'pay') h = top + '<h1>Start your playbook</h1><p class="ac-price"><b>£20</b> a month</p><ul class="ac-ul"><li>' + ic('check', 'sm') + 'All six stages and 38 founder tools</li><li>' + ic('check', 'sm') + 'Scout and AI help at every step</li><li>' + ic('check', 'sm') + 'Saved to your account</li></ul>'
     + (AC.billing && AC.billing.addon ? '<p class="ac-small">You can add a 1-hour session with Jakub (£50) at checkout.</p>' : '')
     + '<p class="ac-e" role="alert">' + esc(AC.err) + '</p><button type="button" class="ac-b" data-ac="g-pay">' + ic('lock-simple', 'sm') + 'Continue to payment</button><p class="ac-small">Card, Apple Pay or Google Pay through Stripe. Cancel any time.</p>' + who + back;
+  else if (v === 'expired') h = top + '<h1>Your free month has ended</h1><p class="ac-p">Thank you for testing the Startup Playbook. Your work is still saved ' + (AC.user ? 'in your account' : 'in this browser') + ', ready for when you come back.</p>'
+    + '<button type="button" class="ac-b" data-ac="g-fb">' + ic('chat-circle-text', 'sm') + 'Get 1 more month free</button><p class="ac-small">Share honest feedback and a short testimonial, and Jakub adds another free month to your code.</p><p class="ac-or"><span>or</span></p>'
+    + (acBillOn() ? '<button type="button" class="ac-b alt" data-ac="g-sub">Subscribe · £20 a month</button>' : '<button type="button" class="ac-b alt" data-ac="g-li">Ask Jakub about subscribing</button>')
+    + '<button type="button" class="ac-t" data-ac="g-code">I have a new code</button>';
   else if (v === 'ended') h = top + '<h1>Your subscription has ended</h1><p class="ac-p">Your work is safe in your account. Renew to carry on where you left off.</p><p class="ac-e" role="alert">' + esc(AC.err) + '</p>'
     + '<button type="button" class="ac-b" data-ac="g-pay">Renew · £20 a month</button><button type="button" class="ac-t" data-ac="portal">Manage billing</button>' + who;
   card.innerHTML = h;
@@ -4655,6 +4669,9 @@ document.addEventListener('click', ev => {
   else if (a === 'g-signin') { AC.next = 'open'; AC.err = ''; AC.note = ''; AC.view = AC.user ? 'checking' : 'signin'; acGateRender(); if (AC.user) acEntitle(); else acLib().catch(() => {}); }
   else if (a === 'g-back') { AC.view = ''; AC.err = ''; acGateRender(); }
   else if (a === 'g-pay') acPay();
+  else if (a === 'g-fb') window.open(FEEDBACK_URL || '/#feedback', '_blank', 'noopener');
+  else if (a === 'g-li') window.open(AC_LI, '_blank', 'noopener');
+  else if (a === 'g-code') { AC.view = 'form'; acGateRender(); const gi = $('#sp-gate-i'); if (gi) { gi.value = ''; gi.focus(); } }
 });
 document.addEventListener('keydown', ev => {
   const t = ev.target; if (ev.key !== 'Enter' || !t || !t.id) return;
@@ -4662,7 +4679,16 @@ document.addEventListener('keydown', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#acp')) acPanelClose(); });
 
+/* the last week of a free month: a gentle reminder, once a day */
+function acExpWarn(){
+  const e = window.spGate && window.spGate.end; if (!e || !acGateOpen()) return;
+  const days = Math.ceil((new Date(e + 'T23:59:59').getTime() - Date.now()) / 864e5); if (days > 7 || days < 1) return;
+  const today = new Date().toDateString(); if (acGet('sp-exp-warn') === today) return; acWrite('sp-exp-warn', today);
+  setTimeout(() => acToast(days === 1 ? 'Last day of your free month.' : days + ' days left of your free month.'), 2500);
+}
 function acBoot(){
+  window.spGateExpired = () => { AC.view = ''; acGateRender(); };
+  acGateRender(); acExpWarn();
   if (!acOn()) return;
   acPatch();
   const q = new URLSearchParams(location.search);
