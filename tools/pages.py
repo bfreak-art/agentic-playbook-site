@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.agenticplaybook.app'
 PAGES = {
   'startup-playbook': ('The Startup Playbook - Build your business, step by step',
-    'Six stages, 38 founder tools and a guide that shows your next step, with every decision saved. Free for early testers.', 'The Founder holding a glowing tablet'),
+    'Stages 1 to 3 open now: 26 founder tools and a guide that shows your next step, with every decision saved. 1 month free for early testers.', 'The Founder holding a glowing tablet'),
   'founders': ('For founders - Get real work done with AI agents | The Agentic Playbook',
     '1:1 builds on your own business, plus a clear path for every stage of your startup. Practical, no-code AI-agent training.', 'For founders: get real work done with AI agents'),
   'professionals': ('For professionals - AI assistants that give you hours back | The Agentic Playbook',
