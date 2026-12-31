@@ -891,6 +891,16 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .rpt-after{width:100%;align-self:stretch;display:flex;flex-direction:column;gap:12px;opacity:0;animation:rpIn .5s ease 2.9s both}.rv-ht{margin:0}
 @media (max-width:420px){.rpt{--lw:72px}.rpt-l{font-size:.76rem}.rpt-g{gap:8px}}
 @media (prefers-reduced-motion:reduce){.rpt-b,.rpt-bars{transition:none}.rpt-l,.rpt-c,.rpt-after{animation:none;opacity:1}}
+.prof-card{max-height:min(88vh,760px);overflow:auto;gap:4px;padding-bottom:18px}
+.prof-h{align-items:center;margin-bottom:4px}.prof-h h2{margin:0;font-size:1.3rem}.prof-h .cap{margin:2px 0 0}
+.prof-av{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#FF8B45,#8b5cf6);color:#fff;font-family:var(--display);font-size:1.3rem;overflow:hidden}.prof-av img{width:100%;height:100%;object-fit:cover}
+.prof-s{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--gline)}.prof-s>.cap{display:flex;align-items:center;gap:6px;margin:0;color:var(--bone)}.prof-s>.cap .ic{fill:var(--ember)}
+.prof-v{margin:0}.prof-n{margin:0;display:flex;align-items:center;gap:6px}
+.prof-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.prof-l li{display:flex;align-items:center;gap:10px}.prof-l .ft{flex:1;min-width:0;display:flex;flex-direction:column}.prof-l .ft>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prof-l .fs{font-size:.8rem;color:var(--ash)}
+.prof-add{display:flex;gap:8px}.prof-add input{flex:1;min-width:0}
+.prof-card input[type=email],.prof-card input[type=url]{border-radius:12px;padding:10px 12px;background:rgba(236,230,218,.07);border:1px solid var(--gline);color:var(--bone);font-size:.95rem}
+.prof-lock{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;border:1px dashed var(--gline);color:var(--ash);font-size:.92rem}.prof-lock .ic{fill:var(--ash)}
+.prof-f{padding-top:10px;border-top:1px solid var(--gline)}
 .foot .credit{font-size:.68rem;opacity:.45}
 .btn.mid.pulse{animation:midpulse 14.8s ease-in-out infinite;border-color:rgba(255,138,0,.7)}
 @keyframes midpulse{0%,10.8%,21.6%,32.4%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}5.4%,16.2%,27%{box-shadow:0 0 0 9px rgba(255,138,0,0)}}
@@ -1288,8 +1298,9 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
       <button class="ib fb-ic" id="fb-btn" data-fb="open" aria-label="Feedback: tell Jakub what works and what doesn’t" aria-expanded="false" aria-controls="fb" data-ic="chat-circle-text"></button>
       <a class="home" href="#roadmap"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="13" width="5.5" height="9.5" rx="2"/><rect x="9.25" y="8" width="5.5" height="14.5" rx="2"/><rect class="e" x="17" y="1.5" width="5.5" height="21" rx="2"/></svg>Startup Playbook</a>
       <span class="hb">
+        <button class="ib" id="prof-btn" data-act="prof-open" aria-label="Your profile" data-ic="user-circle"></button>
         <button class="ib" id="help-btn" data-act="start-tour" aria-label="Take the guided tour" data-ic="question"></button>
-        <button class="ib" id="idea-btn" data-act="toggle-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Your startup ideas" data-ic="dots-three"></button>
+        <button class="ib" id="idea-btn" data-act="toggle-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Your ideas" data-ic="dots-three"></button>
       </span>
       <div class="menu" id="idea-menu" role="menu" hidden></div>
     </div>
@@ -3286,7 +3297,7 @@ async function impRun(){
   m.phase = 'busy'; m.err = ''; m.failed = []; obRender(); quoteRun();
   const say = x => { const e = $('#ob-imp-st'); if (e) e.textContent = x; if (/^Filling/.test(x)) { const d = $('#ob-imp-ed'); if (d) d.hidden = false; } };
   let docs = '';
-  for (const f of m.files) { say('Reading ' + f.name + '…'); try { const tx = (await fileText(f)).replace(/\s+/g, ' ').trim(); if (tx.length < 30) m.failed.push(f.name); else docs += '\n<document name="' + f.name.replace(/[<>"]/g, '') + '">\n' + tx.slice(0, 12000) + '\n</document>'; } catch(e){ m.failed.push(f.name); } }
+  for (const f of m.files) { say('Reading ' + f.name + '…'); try { const tx = (await fileText(f)).replace(/\s+/g, ' ').trim(); if (tx.length < 30) m.failed.push(f.name); else docKeep(f.name, tx, f.size), docs += '\n<document name="' + f.name.replace(/[<>"]/g, '') + '">\n' + tx.slice(0, 12000) + '\n</document>'; } catch(e){ m.failed.push(f.name); } }
   const url = m.url.trim(); if (url) v.site = url;
   if (url && store.webOK) {
     say('Searching the web for ' + url.replace(/^https?:\/\//, '') + '…');
@@ -4377,6 +4388,61 @@ document.getElementById('app').addEventListener('input', ev => {
 document.getElementById('app').addEventListener('change', ev => { const d = ev.target.dataset || {}; if (d.mx && d.crit && d.f === 'name' && document.getElementById('ws-main')) wsMainRefresh(d.mx); if (d.as) setTimeout(visRefresh, 0); });
 document.getElementById('app').addEventListener('click', ev => { if (document.getElementById('ws-vis') && ev.target.closest('[data-act="add-as"],[data-act="del-as"]')) setTimeout(visRefresh, 0); });
 
+/* ---------- profile (Phase 22) ---------- */
+function docKeep(name, text, size, kind, id){ const v = state.venture, D = (v.docs = Array.isArray(v.docs) ? v.docs : []), i = id ? D.findIndex(d => d.id === id) : D.findIndex(d => d.name === name && (d.kind || 'file') === (kind || 'file'));
+  const d = {id:id || (i >= 0 ? D[i].id : uid()), name:String(name).slice(0, 120), kind:kind || 'file', size:size || 0, at:Date.now(), words:String(text).split(/\s+/).filter(Boolean).length, text:String(text).slice(0, 20000)};
+  if (i >= 0) D[i] = d; else D.unshift(d); v.docs = D.slice(0, 10); save(); }
+const PLAN_F = [['problem', 'The problem', 'Who struggles, with what, and when'], ['customer', 'Your customers', 'The group you serve first'], ['solution', 'Your solution', 'What you offer, and what it does for them'], ['why', 'Why you, why now', 'Your edge, and why this is the moment'], ['money', 'How you make money', 'Your price, and who pays'], ['reach', 'How you reach customers', 'Your channels'], ['costs', 'Main costs', 'What it costs to run and deliver'], ['numbers', 'Key numbers', 'Customers, revenue, targets'], ['next', 'Next 90 days', 'Your next three moves']];
+const planOpen = () => currentStage().n >= 2 || passed(STAGES[0]);
+function planText(){ const p = state.venture.plan || {}; return '# Business plan: ' + (state.venture.name || 'My business') + '\n\n' + PLAN_F.filter(f => (p[f[0]] || '').trim()).map(f => '## ' + f[1] + '\n' + p[f[0]].trim()).join('\n\n'); }
+function profHTML(){
+  const v = state.venture, cur = currentStage(), D = Array.isArray(v.docs) ? v.docs : [], Lk = Array.isArray(v.links) ? v.links : [], L = laterLeft(), mail = (typeof AC !== 'undefined' && AC.user && AC.user.email) || '';
+  const ago = ms => { const d = Math.round((Date.now() - ms) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+  const plan = v.plan || {}, planDoc = D.find(d => d.kind === 'plan'), planN = PLAN_F.filter(f => (plan[f[0]] || '').trim()).length;
+  let h = '<div class="sech prof-h">' + (v.logo ? '<span class="prof-av"><img src="' + esc(v.logo) + '" alt=""></span>' : '<span class="prof-av">' + esc((v.name || 'Me').trim().slice(0, 1).toUpperCase()) + '</span>') + '<div class="grow"><h2 id="prof-t">' + esc(v.name || 'Your business') + '</h2><p class="cap">Stage ' + cur.n + ' · ' + esc(levelLabel(levelOf())) + '</p></div><button class="ib" data-pf="close" aria-label="Close">' + ic('x') + '</button></div>';
+  h += '<div class="prof-s"><p class="cap">' + ic('envelope-simple', 'sm') + 'Email</p>' + (mail ? '<p class="prof-v">' + esc(mail) + '</p>' : '<input type="email" id="prof-mail" autocomplete="email" placeholder="you@example.com" value="' + esc(v.email || '') + '" aria-label="Your email"><p class="cap prof-n">Kept in this browser only.</p>') + '</div>';
+  h += '<div class="prof-s"><p class="cap">' + ic('files', 'sm') + 'Documents</p>' + (D.length ? '<ul class="prof-l">' + D.map(d => '<li>' + tile(d.kind === 'plan' ? 'clipboard-text' : 'file-arrow-up', 'sm') + '<span class="ft"><span>' + esc(trunc(d.name, 40)) + '</span><span class="fs">' + (d.kind === 'plan' ? 'Business plan · ' : '') + ago(d.at) + ' · ' + d.words + ' words</span></span><button class="ib" data-pf="rep" data-id="' + d.id + '" aria-label="Replace ' + esc(d.name) + '">' + ic('arrows-clockwise', 'sm') + '</button><button class="ib" data-pf="rm" data-id="' + d.id + '" aria-label="Remove ' + esc(d.name) + '">' + ic('trash', 'sm') + '</button></li>').join('') + '</ul>' : '<p class="cap prof-n">Your CV, pitch deck or business plan. Scout reads them to understand your business.</p>')
+    + '<div class="row"><button class="btn sm" data-pf="add">' + ic('file-arrow-up', 'sm') + 'Add a document</button></div></div>';
+  h += '<div class="prof-s"><p class="cap">' + ic('link', 'sm') + 'Links</p>' + ((v.site || '').trim() || Lk.length ? '<ul class="prof-l">' + ((v.site || '').trim() ? '<li>' + tile('globe', 'sm') + '<span class="ft"><span>Website</span><span class="fs">' + esc(trunc(v.site, 48)) + '</span></span></li>' : '') + Lk.map(l => '<li>' + tile('link', 'sm') + '<span class="ft"><a href="' + esc(/^https?:\/\//.test(l.url) ? l.url : 'https://' + l.url) + '" target="_blank" rel="noopener">' + esc(trunc(l.label || l.url, 40)) + '</a></span><button class="ib" data-pf="lrm" data-id="' + l.id + '" aria-label="Remove link">' + ic('trash', 'sm') + '</button></li>').join('') + '</ul>' : '')
+    + '<div class="prof-add"><input type="url" id="prof-url" inputmode="url" placeholder="Paste a link, e.g. your deck or website" aria-label="Add a link"><button class="btn sm" data-pf="ladd">' + ic('plus', 'sm') + 'Add</button></div></div>';
+  h += '<div class="prof-s"><p class="cap">' + ic('clipboard-text', 'sm') + 'Business plan</p>' + (!planOpen() ? '<div class="prof-lock">' + ic('lock-simple', 'sm') + '<span>Opens at Stage 2. First, find a problem worth solving.</span></div>'
+    : (planDoc ? '<p class="cap prof-n">' + ic('check', 'sm') + esc(planDoc.name) + '</p>' : '') + (planN ? '<p class="cap prof-n">' + ic('pencil-simple', 'sm') + 'Template: ' + planN + ' of ' + PLAN_F.length + ' parts filled</p>' : '') + '<div class="row"><button class="btn sm" data-pf="plan-up">' + ic('file-arrow-up', 'sm') + (planDoc ? 'Replace yours' : 'Upload yours') + '</button><button class="btn sm' + (planDoc ? '' : ' primary') + '" data-pf="plan">' + ic('pencil-simple', 'sm') + (planN ? 'Edit the template' : 'Fill a template') + '</button></div>') + '</div>';
+  if (L.length) h += '<div class="prof-s"><p class="cap">' + ic('plus', 'sm') + 'Quick answers to add</p><div class="row">' + L.map(k => '<button class="chip" data-act="ob-laterq" data-k="' + k + '">' + ic(LATER_L[k][1], 'sm') + esc(LATER_L[k][0]) + '</button>').join('') + '</div></div>';
+  h += '<div class="row prof-f"><a class="tl" href="#venture" data-pf="close">' + ic('note-pencil', 'sm') + 'All your answers</a></div><input type="file" id="prof-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>';
+  return h;
+}
+function planHTML(){ const p = state.venture.plan || {};
+  return '<div class="sech prof-h">' + tile('clipboard-text') + '<div class="grow"><p class="cap">One-page template</p><h2 id="prof-t">Business plan</h2></div><button class="ib" data-pf="back" aria-label="Back">' + ic('arrow-left') + '</button></div>'
+    + '<p class="cap prof-n">Started from your answers. Short and honest beats long and polished.</p>'
+    + PLAN_F.map(f => '<label class="f">' + esc(f[1]) + '<textarea data-plan="' + f[0] + '" rows="2" placeholder="' + esc(f[2]) + '">' + esc(p[f[0]] || '') + '</textarea></label>').join('')
+    + '<div class="row"><button class="btn sm" data-pf="plan-copy">' + ic('copy', 'sm') + 'Copy it</button><button class="btn sm primary" data-pf="back"><span class="spark"></span>Done</button></div>'; }
+function profOpen(view){ profClose(); const v = state.venture;
+  if (view === 'plan' && !v.plan) { v.plan = {problem:[v.customer, v.problem].filter(Boolean).join(': '), customer:v.customer || '', solution:v.idea || '', why:v.whyMe || ''}; save(); }
+  document.body.insertAdjacentHTML('beforeend', '<div id="prof" class="fb-wrap" role="dialog" aria-modal="true" aria-labelledby="prof-t"><div class="fb-card win light prof-card">' + (view === 'plan' ? planHTML() : profHTML()) + '</div></div>');
+  const c = $('#prof .prof-card'); if (c) c.scrollTop = 0; growAll(document.getElementById('prof')); const x = $('#prof [data-pf="close"], #prof [data-pf="back"]'); if (x) x.focus({preventScroll:true}); store.profView = view || 'main'; }
+function profClose(){ const w = $('#prof'); if (w) w.remove(); }
+document.addEventListener('click', ev => { const w = $('#prof'); if (!w) return; if (ev.target === w) return profClose();
+  const a = ev.target.closest && ev.target.closest('#prof [data-act]'); if (a) { profClose(); return; }
+  const b = ev.target.closest && ev.target.closest('#prof [data-pf]'); if (!b) return; const k = b.dataset.pf, v = state.venture;
+  if (k === 'close') return profClose();
+  if (k === 'back') { render(); return profOpen(); }
+  if (k === 'plan') return profOpen('plan');
+  if (k === 'add' || k === 'rep' || k === 'plan-up') { const f = $('#prof-file'); if (f) { f.dataset.mode = k; f.dataset.id = b.dataset.id || ''; f.click(); } return; }
+  if (k === 'rm') { v.docs = (v.docs || []).filter(d => d.id !== b.dataset.id); save(); return profOpen(); }
+  if (k === 'lrm') { v.links = (v.links || []).filter(l => l.id !== b.dataset.id); save(); return profOpen(); }
+  if (k === 'ladd') { const i = $('#prof-url'), u = i ? i.value.trim() : ''; if (!/\S+\.\S+/.test(u)) { if (i) i.focus(); return; } v.links = (Array.isArray(v.links) ? v.links : []).concat([{id:uid(), url:u.slice(0, 300), label:u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)}]).slice(0, 12); save(); return profOpen(); }
+  if (k === 'plan-copy') { const tx = planText(); try { navigator.clipboard.writeText(tx); b.innerHTML = ic('check', 'sm') + 'Copied'; } catch(e){} return; }
+});
+document.addEventListener('change', async ev => { const t = ev.target; if (t.id !== 'prof-file') return; const f = t.files && t.files[0]; t.value = ''; if (!f) return;
+  if (f.size > 8 * 1024 * 1024) { setStatus('That file is over 8 MB.'); return; }
+  let tx = ''; try { tx = (await fileText(f)).replace(/\s+/g, ' ').trim(); } catch(e){ tx = ''; }
+  if (tx.length < 30) { setStatus('Couldn’t read text in ' + f.name + '. Try a PDF or Word file.'); return; }
+  const mode = t.dataset.mode; if (mode === 'plan-up') { const v = state.venture; v.docs = (v.docs || []).filter(d => d.kind !== 'plan'); docKeep(f.name, tx, f.size, 'plan'); } else docKeep(f.name, tx, f.size, 'file', mode === 'rep' ? t.dataset.id : '');
+  profOpen(); });
+document.addEventListener('input', ev => { const t = ev.target; if (!t.closest || !t.closest('#prof')) return; const v = state.venture;
+  if (t.id === 'prof-mail') { v.email = t.value.slice(0, 160); save(); }
+  if (t.dataset.plan) { v.plan = Object.assign({}, v.plan || {}, {[t.dataset.plan]:t.value.slice(0, 2000)}); save(); grow(t); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#prof')) profClose(); });
 /* ---------- dashboard welcome (Phase 16) ---------- */
 const DW_KEY = 'sp-dash-wel';
 function dashWel(){ try { if (localStorage.getItem(DW_KEY)) return; localStorage.setItem(DW_KEY, '1'); } catch(e){}
@@ -4462,6 +4528,7 @@ document.addEventListener('click', ev => {
   else if (act === 'pnb-ai') pnbAI(b);
   else if (act.indexOf('tk-') === 0) tkAction(act, b);
   else if (act === 'map-soon') soonOpen(+b.dataset.n);
+  else if (act === 'prof-open') profOpen();
   else if (act === 'map-lock') { const c = b.querySelector('.mc-s'); if (c) { c.textContent = 'Opens when your Stage ' + currentStage().n + ' bar is full'; b.classList.add('said'); } }
   else if (act === 'lane-s') { store.laneS = b.dataset.s; const l = $('#lanes'); if (l) { l.innerHTML = lanesHTML(); const nb = l.querySelector('[data-s="' + b.dataset.s + '"]'); if (nb) nb.focus({preventScroll:true}); showNew($('#ln-list')); } }
   else if (act === 'info') { const p = document.getElementById('ip-' + b.dataset.k); if (p) { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); b.classList.toggle('open', !p.hidden); } }
