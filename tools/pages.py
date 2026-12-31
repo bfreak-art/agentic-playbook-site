@@ -34,6 +34,7 @@ for slug, (title, desc, alt) in PAGES.items():
     t = setm(t, 'name', 'twitter:title', title); t = setm(t, 'name', 'twitter:description', desc)
     t = setm(t, 'name', 'twitter:image', SITE + '/img/og/' + slug + '.jpg')
     t = t.replace('<!-- generated -->', '')
+    if slug == 'startup-playbook': t = t.replace('<body class="min-h-screen">', '<body class="min-h-screen is-spb">', 1)
     t = t.replace('<head>', '<head>\n<!-- Generated from index.html by tools/pages.py. Edit index.html, then run the script. -->', 1)
     open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(t)
 print('wrote', len(PAGES), 'pages')
