@@ -846,10 +846,10 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .dw-card h2{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.1;margin:0}
 .dw-sub{margin:0;color:var(--ember);font-size:1.12rem}.dw-p{margin:6px 0 4px;color:var(--bone-soft);max-width:32ch}
 .dw-b{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;margin-top:8px}.dw-b .tl{align-self:center;padding:10px}
-.opt.soon{opacity:.62;cursor:pointer}.opt.soon .thumb img{filter:grayscale(1) brightness(.75)}.opt.soon .soon-p{display:inline-flex;align-items:center;gap:5px;color:#FFB24D}.opt.soon .soon-p .ic{fill:#FFB24D}
+.opt.csoon{opacity:.62;cursor:pointer;border-style:dashed}.mapc.csoon{border-style:dashed}.opt.csoon .thumb img{filter:grayscale(1) brightness(.75)}.opt.csoon .soon-p{display:inline-flex;align-items:center;gap:5px;color:#FFB24D}.opt.csoon .soon-p .ic{fill:#FFB24D}
 .soon-card{max-width:440px;display:flex;flex-direction:column;gap:12px}.soon-card .sech{align-items:flex-start}.soon-card h2{margin:2px 0 0}.soon-card p{margin:0}.soon-b{align-self:flex-start}
-.mapc.soon{opacity:.62}.mapc.soon .cap .ic{fill:#FFB24D}.mp-nd.soon .b{fill:#141c3c;stroke:rgba(144,151,171,.3);stroke-dasharray:3 3}.mp-nd.soon .mp-ic{fill:#FFB24D;opacity:.8}
-.gt.soon{opacity:.5}.bars .bg.soon{opacity:.35}.st6.soon{opacity:.3}.soon-pic{display:flex;justify-content:center}.soon-pic img{filter:grayscale(1) brightness(.7);max-height:240px;width:auto;max-width:100%;border-radius:16px}
+.mapc.csoon{opacity:.62}.mapc.csoon .cap .ic{fill:#FFB24D}.mp-nd.csoon .b{fill:#141c3c;stroke:rgba(144,151,171,.3);stroke-dasharray:3 3}.mp-nd.csoon .mp-ic{fill:#FFB24D;opacity:.8}
+.gt.csoon{opacity:.5}.bars .bg.csoon{opacity:.35}.st6.csoon{opacity:.3}.soon-pic{display:flex;justify-content:center}.soon-pic img{filter:grayscale(1) brightness(.7);max-height:240px;width:auto;max-width:100%;border-radius:16px}
 .ms{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
 .ms-d{display:inline-flex;align-items:center;gap:6px;flex:none;height:30px;min-width:30px;padding:0 7px;justify-content:center;border-radius:15px;border:1px solid var(--gline);background:rgba(236,230,218,.04)}
 .ms-d .ic{width:16px;height:16px;fill:var(--ash)}.ms-d b{font-weight:500;font-size:.8rem;white-space:nowrap;color:var(--bone)}
@@ -862,6 +862,16 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .eg-own{display:inline-block;margin-top:6px;color:var(--bone-soft);font-size:.9rem}
 .later-w .row{gap:8px}.later-w h2{font-size:1.05rem;margin:2px 0 0}
 #ob-follow2{margin-top:14px}
+.qbars{display:flex;align-items:flex-end;gap:clamp(8px,3vw,16px);height:150px;padding:10px 6px 0;margin:4px 0 2px}
+.qb{flex:1;height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:6px;min-width:0}
+.qb-t{position:relative;display:block;border-radius:12px;border:1.5px solid rgba(236,230,218,.18);background:rgba(236,230,218,.04);overflow:hidden}
+.qb-f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#FFB24D,#FF8B45 60%,#e8692e);border-radius:0 0 10px 10px;transition:height .55s cubic-bezier(.3,1.4,.5,1);box-shadow:0 -6px 18px rgba(255,139,69,.35)}
+.qb b{text-align:center;font-weight:500;font-size:.86rem;color:var(--ash)}
+.qb.rel .qb-t{border-color:rgba(236,230,218,.4)}.qb.rel b{color:var(--bone)}
+.qb.on .qb-t{border-color:var(--ember);box-shadow:0 0 18px rgba(255,139,69,.3)}.qb.on b{color:var(--ember)}
+.qb.csoon .qb-t{border-style:dashed;opacity:.45;display:flex;align-items:center;justify-content:center}.qb.csoon .qb-t .ic{width:16px;height:16px;fill:var(--ash)}.qb.csoon b{opacity:.45}
+@media (prefers-reduced-motion:reduce){.qb-f{transition:none}}
+.qc-pts{margin-top:2px}
 .foot .credit{font-size:.68rem;opacity:.45}
 .btn.mid.pulse{animation:midpulse 14.8s ease-in-out infinite;border-color:rgba(255,138,0,.7)}
 @keyframes midpulse{0%,10.8%,21.6%,32.4%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}5.4%,16.2%,27%{box-shadow:0 0 0 9px rgba(255,138,0,0)}}
@@ -1641,7 +1651,7 @@ function bars(){
   const sel = store.barSel;
   STAGES.forEach((s, i) => {
     const x = 10 + i * (bw + gap), h = 40 + i * 12, y = base - h, done = passed(s), now = s.id === cur.id;
-    out += '<g class="bg' + (sel === s.n ? ' sel' : '') + (stageOpen(s) ? '' : ' soon') + '" data-act="bar-pick" data-n="' + s.n + '" role="button" tabindex="0" aria-pressed="' + (sel === s.n) + '" aria-label="Stage ' + s.n + ': ' + esc(s.name) + (now ? ', you are here' : done ? ', gate passed' : '') + '"><rect class="bhit" x="' + (x - 6) + '" y="0" width="' + (bw + 12) + '" height="138"/>';
+    out += '<g class="bg' + (sel === s.n ? ' sel' : '') + (stageOpen(s) ? '' : ' csoon') + '" data-act="bar-pick" data-n="' + s.n + '" role="button" tabindex="0" aria-pressed="' + (sel === s.n) + '" aria-label="Stage ' + s.n + ': ' + esc(s.name) + (now ? ', you are here' : done ? ', gate passed' : '') + '"><rect class="bhit" x="' + (x - 6) + '" y="0" width="' + (bw + 12) + '" height="138"/>';
     const frac = done ? 1 : readyPct(s) / 100;
     out += '<rect class="bt' + (now ? ' now' : '') + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="10"/>';
     if (frac > 0) { const fh = Math.max(20, h * frac); out += '<rect class="bf' + (done ? ' done' : '') + '" x="' + x + '" y="' + f(base - fh) + '" width="' + bw + '" height="' + f(fh) + '" rx="10"/>'; }
@@ -1763,11 +1773,11 @@ function mapHTML(){
   const st = MAP_P[0];
   svg += '<g class="mp-start"><circle cx="' + st[0] + '" cy="' + st[1] + '" r="17" class="b"/>' + mpIc('flag-banner', st[0], st[1], 20) + '<text x="' + st[0] + '" y="' + (st[1] - 26) + '" text-anchor="middle" class="mp-tx sm">Start</text></g>';
   STAGES.forEach(s => { const q = MAP_P[s.n], done = passed(s), now = !all && s.id === cur.id, gp = !done && !now && s.n < cur.n;
-    svg += '<g class="mp-nd ' + (done ? 'done' : now ? 'now' : gp ? 'gap' : 'off') + (stageOpen(s) ? '' : ' soon') + '">' + (now ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="32" class="halo"/>' : '') + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (now ? 23 : 20) + '" class="b"/>' + (gp ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="20" class="gr" pathLength="100" stroke-dasharray="' + Math.max(3, readyPct(s)) + ' 100" transform="rotate(-90 ' + q[0] + ' ' + q[1] + ')"/>' : '') + mpIc(done ? 'check' : now || gp ? STAGE_ICON[s.id] : stageOpen(s) ? 'lock-simple' : 'hourglass-medium', q[0], q[1], now ? 26 : 20) + '</g>'; });
+    svg += '<g class="mp-nd ' + (done ? 'done' : now ? 'now' : gp ? 'gap' : 'off') + (stageOpen(s) ? '' : ' csoon') + '">' + (now ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="32" class="halo"/>' : '') + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (now ? 23 : 20) + '" class="b"/>' + (gp ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="20" class="gr" pathLength="100" stroke-dasharray="' + Math.max(3, readyPct(s)) + ' 100" transform="rotate(-90 ' + q[0] + ' ' + q[1] + ')"/>' : '') + mpIc(done ? 'check' : now || gp ? STAGE_ICON[s.id] : stageOpen(s) ? 'lock-simple' : 'hourglass-medium', q[0], q[1], now ? 26 : 20) + '</g>'; });
   svg += '<g id="mp-you" class="mp-you" transform="translate(' + you[0].toFixed(1) + ' ' + you[1].toFixed(1) + ')"><circle r="14" class="halo"/><circle r="7" class="dot"/><g transform="translate(' + (all || MAP_P[cur.n][0] > 200 ? 40 : -40) + ' 0)"><rect x="-22" y="-12" width="44" height="24" rx="12"/><text y="5" text-anchor="middle">You</text></g></g></svg>';
   const cards = STAGES.map(s => { const q = MAP_P[s.n], side = q[0] > 200 ? 'l' : 'r', done = passed(s), now = !all && s.id === cur.id, top = (q[1] / MAP_H * 100).toFixed(2) + '%', rp = readyPct(s), gp = !done && !now && s.n < cur.n;
     const body = '<span class="cap">Stage ' + s.n + ' · ' + (done ? ic('check', 'sm') + 'Passed' : now ? 'Now' : gp ? ic('puzzle-piece', 'sm') + 'Gaps' : !stageOpen(s) ? ic('hourglass-medium', 'sm') + 'Soon' : ic('lock-simple', 'sm') + 'Locked') + '</span><b>' + esc(s.name) + '</b>' + (issuesOn(s) ? '<span class="mc-p">' + ic('warning', 'sm') + issuesOn(s) + ' of your problems</span>' : '') + (now || gp ? '<span class="mc-r"><span class="bar"><i style="width:' + rp + '%"></i></span><span class="cap">' + rp + '%</span></span>' : '') + (s.n > cur.n ? '<span class="mc-s cap" aria-live="polite"></span>' : '');
-    return !stageOpen(s) ? '<li><button class="mapc off soon ' + side + '" style="top:' + top + '" data-act="map-soon" data-n="' + s.n + '" aria-label="Stage ' + s.n + ', ' + esc(s.name) + ', coming soon">' + body + '</button></li>'
+    return !stageOpen(s) ? '<li><button class="mapc off csoon ' + side + '" style="top:' + top + '" data-act="map-soon" data-n="' + s.n + '" aria-label="Stage ' + s.n + ', ' + esc(s.name) + ', coming soon">' + body + '</button></li>'
       : s.n > cur.n ? '<li><button class="mapc off ' + side + '" style="top:' + top + '" data-act="map-lock" aria-label="Stage ' + s.n + ', ' + esc(s.name) + ', locked">' + body + '</button></li>'
       : '<li><a class="mapc ' + (now ? 'now' : gp ? 'gap' : 'done') + ' ' + side + '" style="top:' + top + '" href="#stage-' + s.n + '">' + body + '</a></li>'; }).join('');
   const tq = MAP_P[7], tc = '<li><div class="mapc trs l" style="top:' + (tq[1] / MAP_H * 100).toFixed(2) + '%"><span class="cap">' + (all ? 'You found it' : goalNow() ? 'Your goal' : 'The treasure') + '</span><b>' + esc(goalNow() || 'A profitable, scalable business') + '</b></div></li>';
@@ -2201,7 +2211,7 @@ function viewLocked(s){
 }
 function gatesStrip(s){
   return '<div class="gates" role="list" aria-label="The five gates">' + STAGES.slice(0, 5).map(g => { const p = passed(g), c = g.id === s.id;
-    return '<span role="listitem" class="gt' + (p ? ' open' : c ? ' cur' : '') + (stageOpen(g) ? '' : ' soon') + '" aria-label="Gate ' + g.n + (p ? ', passed' : c ? ', you are here' : stageOpen(g) ? ', locked' : ', coming soon') + '">' + (p ? ic('check', 'sm') : c ? ic('map-pin', 'sm') : ic(stageOpen(g) ? 'lock-simple' : 'hourglass-medium', 'sm')) + '<b>' + g.n + '</b></span>'; }).join('') + '</div>';
+    return '<span role="listitem" class="gt' + (p ? ' open' : c ? ' cur' : '') + (stageOpen(g) ? '' : ' csoon') + '" aria-label="Gate ' + g.n + (p ? ', passed' : c ? ', you are here' : stageOpen(g) ? ', locked' : ', coming soon') + '">' + (p ? ic('check', 'sm') : c ? ic('map-pin', 'sm') : ic(stageOpen(g) ? 'lock-simple' : 'hourglass-medium', 'sm')) + '<b>' + g.n + '</b></span>'; }).join('') + '</div>';
 }
 function viewSoon(s){
   const cur = currentStage(); let asked = false; try { asked = localStorage.getItem(NOTE_KEY) === '1'; } catch(e){}
@@ -2762,7 +2772,7 @@ function vidPP(){ const b = $('#vid [data-vact="pp"]'); if (b) { b.innerHTML = i
 function vidToggle(){ if (!V) return; if (!$('#vid .vid-end').hidden) return vidShow(0); if (V.play) { V.left = Math.max(300, V.left - (Date.now() - V.t0)); V.play = false; } else V.play = true; vidPP(); vidRun(); }
 function vidClose(){ const el = $('#vid'); if (V) clearTimeout(V.timer); const mv = el && el.querySelector('video'); if (mv) mv.pause(); if (el) el.remove(); document.body.classList.remove('vid-on'); const b = V && V.back; V = null; if (b && b.focus) try { b.focus({preventScroll:true}); } catch(e){} }
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-vact]'); if (!b || !V) return; const a = b.dataset.vact;
-  if (a === 'cont') { const go = !!(ob && ob.step === 'q' && (QS[PQ().qs[ob.i]] || {}).intro), cx = !!(ob && ob.step === 'ctx'); vidClose(); if (go) obNext(); else if (cx) { ob.step = 'pick'; obRender(); } return; }
+  if (a === 'cont') { const go = !!(ob && ob.step === 'q' && (QS[PQ().qs[ob.i]] || {}).intro), cx = !!(ob && ob.step === 'ctx'), ci = !!(ob && ob.step === 'cintro'); vidClose(); if (go) obNext(); else if (cx) { ob.step = 'pick'; obRender(); } else if (ci) { ob.step = 'gate'; ob.gate = 1; obRender(); } return; }
   if (a === 'close') vidClose(); else if (V.mp4) return; else if (a === 'pp') vidToggle(); else if (a === 'again') { V.play = true; vidPP(); vidShow(0); } else if (a === 'next') { V.play = true; vidPP(); vidShow(V.i + 1); } else if (a === 'prev') { V.play = true; vidPP(); vidShow(V.i - 1); } });
 document.addEventListener('keydown', ev => { if (!V) return; if (ev.key === 'Escape') return vidClose(); if (V.mp4) return; if (false) vidClose(); else if (ev.key === ' ') { ev.preventDefault(); vidToggle(); } else if (ev.key === 'ArrowRight') vidShow(V.i + 1); else if (ev.key === 'ArrowLeft') vidShow(V.i - 1); });
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#ob [data-act="vid"]'); if (b) { ev.stopPropagation(); vidOpen(b.dataset.v); } }, true);
@@ -2774,7 +2784,7 @@ function obSteps(){ const p = PQ(); return p ? p.qs.length + (p.check ? 1 : 0) :
 const WHY_KEY = 'startup-playbook-why-seen', whySeen = () => { try { return localStorage.getItem(WHY_KEY) === '1'; } catch(e){ return !!store.whySeen; } };
 /* The setup's key stages, as icons on one line (Phase 19). The current one glows; its segment fills as you go. */
 function msList(){ const v = state.venture; return ob && ob.only ? [] : v.start && v.start !== 'none' ? [['you', 'user-circle', 'About you'], ['check', 'list-checks', 'Quick check'], ['wnw', 'warning-circle', 'What’s not working'], ['path', 'map-trifold', 'Your path']] : [['you', 'user-circle', 'About you'], ['path', 'map-trifold', 'Your path']]; }
-function msAt(){ const s = ob ? ob.step : ''; return s === 'gate' ? 'check' : ['wnw', 'think', 'review'].includes(s) ? 'wnw' : ['place', 'build', 'done', 'first'].includes(s) ? 'path' : 'you'; }
+function msAt(){ const s = ob ? ob.step : ''; return s === 'gate' || s === 'cintro' ? 'check' : ['wnw', 'think', 'review'].includes(s) ? 'wnw' : ['place', 'build', 'done', 'first'].includes(s) ? 'path' : 'you'; }
 function msBar(done, total){ const L = msList(); if (!L.length) return '<span class="bar" aria-hidden="true"><i style="width:100%"></i></span>';
   const at = Math.max(0, L.findIndex(x => x[0] === msAt())), p = ob && ob.step === 'q' ? PQ() : null, f = p ? Math.min(1, (ob.i + 1) / p.qs.length) : ob && ob.step === 'gate' ? Math.min(1, ob.gate / Math.max(1, pathFloor(state.venture))) : ob && ob.step === 'review' ? .6 : .3;
   return '<div class="ms" role="progressbar" aria-label="Setup: ' + esc(L[at][2]) + ', step ' + (at + 1) + ' of ' + L.length + '" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + (at + 1) + '">' + L.map((x, i) => (i ? '<span class="ms-ln"><i style="width:' + (i < at ? 100 : i === at ? Math.round(f * 100) : 0) + '%"></i></span>' : '') + '<span class="ms-d' + (i < at ? ' done' : i === at ? ' on' : '') + '" title="' + esc(x[2]) + '">' + ic(i < at ? 'check' : x[1], 'sm') + (i === at ? '<b>' + esc(x[2]) + '</b>' : '') + '</span>').join('') + '</div>'; }
@@ -2802,7 +2812,7 @@ function obPick(){
   const v = state.venture;
   return obTop(0, 1, false)
     + '<div class="stack"><p class="cap">Your starting point</p><h1 tabindex="-1">Where are you now?</h1></div>'
-    + '<div class="opts">' + Object.keys(PATHS).map(k => k === 'stuck' && !allStages() ? '<button class="opt soon" data-act="ob-soon" aria-label="' + esc(PATHS[k].t) + ': coming soon"><span class="thumb">' + pic(PATHS[k].scene, '', true) + '</span><span class="ot"><b>' + PATHS[k].t + '</b><span class="soon-p">' + ic('hourglass-medium', 'sm') + 'Coming soon</span></span>' + ic('lock-simple', 'sm') + '</button>'
+    + '<div class="opts">' + Object.keys(PATHS).map(k => k === 'stuck' && !allStages() ? '<button class="opt csoon" data-act="ob-soon" aria-label="' + esc(PATHS[k].t) + ': coming soon"><span class="thumb">' + pic(PATHS[k].scene, '', true) + '</span><span class="ot"><b>' + PATHS[k].t + '</b><span class="soon-p">' + ic('hourglass-medium', 'sm') + 'Coming soon</span></span>' + ic('lock-simple', 'sm') + '</button>'
       : '<button class="opt" data-act="ob-path" data-path="' + k + '" aria-pressed="' + (v.start === k) + '"><span class="thumb">' + pic(PATHS[k].scene, '', true) + '</span><span class="ot"><b>' + PATHS[k].t + '</b><span>' + PATHS[k].d + '</span></span>' + ic('caret-right', 'sm') + '</button>').join('') + '</div>'
     + scout('A “problem” here means something other people struggle with, that a business could solve. Not sure which fits? Pick the closest: I’ll check the earlier stages with you.', '', '', 'tip')
     + (ob.fromWelcome ? '<div class="ob-foot nav"><button class="btn" data-act="ob-back">' + ic('arrow-left', 'sm') + 'Back</button></div>' : '');
@@ -2868,21 +2878,40 @@ function obQuestion(){
   return top + '<div class="stack">' + (q.iki ? '' : '<p class="cap">' + esc(cap) + '</p>') + '<h1 tabindex="-1" id="ob-h"' + (q.inputOnly ? ' class="h-sm"' : '') + '>' + esc(pre && QA[qk] ? QA[qk] : q.q) + '</h1>' + (q.inputOnly || q.scout || pre ? '' : '<p>' + esc(q.h) + '</p>') + '<div id="ob-scout">' + (q.scout && !pre ? scout(esc(q.scout)) : '') + '</div>' + (pre ? '<p class="pref" id="ob-pref">' + ic('pencil-simple', 'sm') + 'Scout filled this in from your material. Edit it freely, so it says exactly what you mean.</p>' : '') + '</div>' + field + obNav(null, true, midBtn(q, val));
 }
 const EV_SHORT = {
-  's1-e0':'I can say who has the problem, when it bites and what they do today', 's1-e1':'I know why I’m the right person to solve it', 's1-e2':'I’ve roughly sized my first group of customers, and it’s worth serving', 's1-e3':'I know what people use today and what it’s missing', 's1-e4':'I know the risky assumptions in my business and have ranked the riskiest',
-  's2-e0':'Most people I talk to (7 or 8 in 10) describe the problem without my prompting', 's2-e1':'They’ve already paid, built a workaround or searched for a fix', 's2-e2':'I know what made them act when they did', 's2-e3':'They recognise themselves when I describe the problem', 's2-e4':'Some gave me their time or an introduction',
-  's3-e0':'People I don’t know have committed: a deposit, pre-order, pilot or repeat use', 's3-e1':'Users can say what it does for them', 's3-e2':'Early users come back, or ask when it’s ready', 's3-e3':'I know the one or two things that matter most to them', 's3-e4':'I have a realistic way to build or deliver it',
-  's4-e0':'Customers pay my real price, with no favour discount', 's4-e1':'One channel brings me new customers week after week', 's4-e2':'A customer is worth about three times what it costs me to win them', 's4-e3':'Each sale leaves a margin after delivery', 's4-e4':'Someone else could follow my sales steps',
-  's5-e0':'A stable share of each new group of customers keeps paying', 's5-e1':'40% or more of active users would be very disappointed without it', 's5-e2':'More customers arrive by word of mouth', 's5-e3':'Demand is stretching what I can deliver', 's5-e4':'My numbers per customer hold as I grow'
+  's1-e0':'I can say who has the problem, and when it hits', 's1-e1':'I know why I’m the right person to solve it', 's1-e2':'My first group of {C} is big enough to serve', 's1-e3':'I know what people use today, and what it lacks', 's1-e4':'I’ve listed and ranked my riskiest assumptions',
+  's2-e0':'Most people I talk to name the problem unprompted', 's2-e1':'People with the problem already try to fix it', 's2-e2':'I know what pushes people to act on it', 's2-e3':'People recognise themselves when I describe it', 's2-e4':'Some gave me their time or an introduction',
+  's3-e0':'Strangers have committed: a deposit, pilot or repeat use', 's3-e1':'{Cc} get what my offer does for them', 's3-e2':'{Cc} come back, or ask when it’s ready', 's3-e3':'I know the 1 or 2 things {C} care about most', 's3-e4':'I can realistically build or deliver it',
+  's4-e0':'{Cc} pay my full price, with no favours', 's4-e1':'One channel brings new {C} every week', 's4-e2':'Each {C1} is worth 3x what it costs to win them', 's4-e3':'Each sale leaves a margin after delivery', 's4-e4':'Someone else could follow my sales steps',
+  's5-e0':'Most new {C} keep paying, month after month', 's5-e1':'40%+ of {C} would be very disappointed without it', 's5-e2':'More {C} arrive by word of mouth', 's5-e3':'Demand is stretching what I can deliver', 's5-e4':'My numbers per {C1} hold as I grow'
 };
-function gateMsg(s){ const v = state.venture, fl = pathFloor(v), ok = ' Unticked boxes are fine: they show me where to help.';
-  if (s.n < fl) return (v.start === 'stuck' && ob.gate === 1 && STUCK_GATE[v.stuckOn] ? 'You said “' + esc(optLabel('stuckOn', v.stuckOn)) + '”, so ' : 'As you chose, ') + 'you’ll start at Stage ' + fl + '. What can you already show from Stage ' + s.n + '?' + ok;
-  return 'The earlier stages look solid. Tick what you can show here too, and I may start you further along.' + ok; }
+/* The word for the people they serve, from what they told us: a service has clients, software has users */
+function custWord(){ const v = state.venture;
+  if (v.type) return v.type === 'service' ? 'clients' : v.type === 'deeptech' ? 'customers' : 'users';
+  return /freelanc|consult|agency|coach|tutor|service/i.test([v.idea, v.typeOther].join(' ')) ? 'clients' : 'customers'; }
+const evWord = s => { const C = custWord(), C1 = C.replace(/s$/, ''); return s.replace(/\{Cc\}/g, C.charAt(0).toUpperCase() + C.slice(1)).replace(/\{C1\}/g, C1).replace(/\{C\}/g, C); };
+
+function gateMsg(s){ const v = state.venture, fl = pathFloor(v), ok = ' Unticked is fine: it shows me where to help.';
+  if (s.n < fl) return 'Tick what you can already show from Stage ' + s.n + '.' + ok;
+  return 'The earlier stages look solid. Tick what you can show here too.' + ok; }
+function qBars(on){ const fl = pathFloor(state.venture);
+  return '<div class="qbars" aria-hidden="true">' + STAGES.map(s => { const op = stageOpen(s), rel = s.n <= Math.max(fl, on || 0);
+    return '<div class="qb' + (s.n === on ? ' on' : '') + (op ? '' : ' csoon') + (rel ? ' rel' : '') + '" data-n="' + s.n + '"><span class="qb-t" style="height:' + (40 + s.n * 10) + '%"><i class="qb-f" style="height:' + (op ? readyPct(s) : 0) + '%"></i>' + (op ? '' : ic('lock-simple', 'sm')) + '</span><b>' + s.n + '</b></div>'; }).join('') + '</div>'; }
+function qBarsSet(){ document.querySelectorAll('#ob .qb').forEach(b => { const s = STAGES[+b.dataset.n - 1], f = b.querySelector('.qb-f'); if (f && stageOpen(s)) f.style.height = readyPct(s) + '%'; }); }
+const CHECK_WHY = 'Every gap in an earlier stage is a leak: it quietly loses you customers, money and time. These checks find the leaks, so your playbook can help you fix them.';
+function obCintro(){
+  const v = state.venture, fl = pathFloor(v), n = obSteps();
+  return obTop(n - 1, n, false, CHECK_WHY) + (VIDS.check && VIDS.check.mp4 ? vidCard('check') : qBars(0))
+    + '<div class="stack"><p class="cap">Quick check</p><h1 tabindex="-1">Great, thanks. Now let’s see how far you’ve come</h1><p class="lede">A few ticks for each stage. Every gap is a leak that costs you customers, money or time, and your playbook will help you fix it.</p></div>'
+    + '<ul class="think qc-pts"><li>' + tile('list-checks') + '<span>Tick only what you can show. Unticked is fine.</span></li><li>' + tile('chart-bar') + '<span>The bars won’t fill here. Steps and tools in your dashboard fill the rest.</span></li></ul>'
+    + obNav('<button class="btn primary" data-act="ob-cgo"><span class="spark"></span>Start the checks</button>');
+}
 function obGate(){
   const s = STAGES[ob.gate - 1], n = obSteps();
-  return obTop(n - 1, n, false, 'Each stage ends in a gate: evidence that its riskiest part is proven. Ticking what you already have saves you repeating work, and anything unticked becomes your next step.') + pic(s.id, 'band')
+  const C = custWord(), who = (state.venture.customer || '').trim(), uses = s.evidence.some((_, i) => /\{C/.test(EV_SHORT[s.id + '-e' + i] || ''));
+  return obTop(n - 1, n, false, 'Each stage ends in a gate: evidence that its riskiest part is proven. Ticking what you already have saves you repeating work, and anything unticked becomes your next step.') + qBars(s.n)
     + '<div class="stack"><p class="cap">Quick check · Stage ' + s.n + ' · ' + esc(s.name) + '</p><h1 tabindex="-1">What can you already show?</h1>'
-    + scout(gateMsg(s), '', '', 'scan') + '</div>'
-    + '<ul class="win list check">' + s.evidence.map((x, i) => { const k = s.id + '-e' + i, on = !!state.progress.evidence[k], hint = (state.venture.evHint || {})[k]; return '<li><input type="checkbox" id="obk-' + k + '" data-obk="' + k + '"' + (on ? ' checked' : '') + '><label for="obk-' + k + '">' + esc(EV_SHORT[k] || x) + (hint ? '<span class="hint">' + ic('sparkle', 'sm') + 'Your material suggests this: ' + esc(hint) + '</span>' : '') + '</label></li>'; }).join('') + '</ul>'
+    + scout(gateMsg(s) + (uses && who ? ' By “' + C + '” I mean ' + esc(trunc(who, 60)) + '.' : ''), '', '', 'scan') + '</div>'
+    + '<ul class="win list check">' + s.evidence.map((x, i) => { const k = s.id + '-e' + i, on = !!state.progress.evidence[k], hint = (state.venture.evHint || {})[k]; return '<li><input type="checkbox" id="obk-' + k + '" data-obk="' + k + '"' + (on ? ' checked' : '') + '><label for="obk-' + k + '">' + esc(EV_SHORT[k] ? evWord(EV_SHORT[k]) : x) + (hint ? '<span class="hint">' + ic('sparkle', 'sm') + 'Your material suggests this: ' + esc(hint) + '</span>' : '') + '</label></li>'; }).join('') + '</ul>'
     + obNav('<button class="btn primary" data-act="ob-gate"><span class="spark"></span>Continue</button>');
 }
 function obBuild(){
@@ -2894,7 +2923,7 @@ const gapLine = G => G.length === 1 ? 'Stage ' + G[0].n + ' still has gaps.' : '
 function stepsSVG(cur){
   return '<svg class="steps6" viewBox="0 0 360 230" role="img" aria-label="Six stages. You are at stage ' + cur.n + '.">' + STAGES.map((s, i) => {
     const w = 46, x = 18 + i * 54, top = 156 - i * 24, h = 218 - top, on = s.id === cur.id, done = passed(s);
-    return '<g class="st6' + (on ? ' on' : done ? ' done' : s.n < cur.n ? ' gap' : '') + (stageOpen(s) ? '' : ' soon') + '"><path class="sd" d="M' + (x + w) + ' ' + top + 'l8 -8v' + h + 'l-8 8z"/><path class="sp" d="M' + x + ' ' + top + 'l8 -8h' + w + 'l-8 8z"/><rect class="sf" x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="3"/>'
+    return '<g class="st6' + (on ? ' on' : done ? ' done' : s.n < cur.n ? ' gap' : '') + (stageOpen(s) ? '' : ' csoon') + '"><path class="sd" d="M' + (x + w) + ' ' + top + 'l8 -8v' + h + 'l-8 8z"/><path class="sp" d="M' + x + ' ' + top + 'l8 -8h' + w + 'l-8 8z"/><rect class="sf" x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="3"/>'
       + '<svg x="' + (x + 11) + '" y="' + (top + 10) + '" width="24" height="24" viewBox="0 0 256 256" class="si">' + (ICONS[STAGE_ICON[s.id]] || '') + '</svg><text x="' + (x + w / 2) + '" y="' + (top + 50) + '" class="sn">' + s.n + '</text></g>';
   }).join('') + (() => { const i = cur.n - 1, x = 18 + i * 54 + 23, top = 156 - i * 24; return '<g class="you"><circle cx="' + x + '" cy="' + (top - 30) + '" r="9"/><path d="M' + (x - 9) + ' ' + (top - 12) + 'q9 -14 18 0z"/></g>'; })() + '</svg>';
 }
@@ -3269,11 +3298,11 @@ function obRender(){
   if (ob.step === 'q' && !QS[PQ().qs[ob.i]]) ob.i = Math.max(0, Math.min(ob.i, PQ().qs.length - 1));
   if (ob.step === 'q') { const key = PQ().qs[ob.i], q = QS[key]; if (q.list && ob.listFor !== key) { ob.listFor = key; ob.list = lines(state.venture[q.f]); const sg = ((state.venture.sugg || {})[q.f] || []).length; if (!ob.list.length || ob.list[ob.list.length - 1].trim()) ob.list.push(''); } }
   clearTimeout(store.buildT);
-  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'ctx' ? obCtx() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'place' ? placeHTML() : obDone();
+  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'ctx' ? obCtx() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'cintro' ? obCintro() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'place' ? placeHTML() : obDone();
   clearInterval(store.huntT); if (ob.step === 'first' && ob.hunt > 0) store.huntT = setInterval(() => { const c = $('#hunt-clock'); if (!ob || !c) return clearInterval(store.huntT); if (ob.hp != null) return; const l = Math.max(0, ob.hunt - Date.now()); c.textContent = Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0'); if (!l) { clearInterval(store.huntT); c.textContent = 'Time’s up'; c.classList.add('up'); } }, 1000);
   if (ob.step === 'build') { const sl = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })(); store.buildT = setTimeout(() => { if (ob && ob.step === 'build') { ob.step = 'done'; obRender(); } }, sl ? 900 : 3400); }
   el.innerHTML = '<div class="ob ob-in' + (ob.step === 'welcome' ? ' wel' : '') + (ob.step === 'q' && QS[PQ().qs[ob.i]].intro ? ' is-intro' : '') + '">' + h + '</div>';
-  if (['pick', 'q', 'gate'].includes(ob.step)) { const a = state.venture.obAt || {}; if (a.step !== ob.step || a.i !== ob.i || a.gate !== ob.gate) { state.venture.obAt = {step:ob.step, i:ob.i, gate:ob.gate}; save(); } }
+  if (['pick', 'q', 'gate', 'cintro'].includes(ob.step)) { const a = state.venture.obAt || {}; if (a.step !== ob.step || a.i !== ob.i || a.gate !== ob.gate) { state.venture.obAt = {step:ob.step, i:ob.i, gate:ob.gate}; save(); } }
   clearInterval(store.wnwT); clearInterval(store.thT); if (ob.step === 'wnw') wnwTick(); if (ob.step === 'think') thinkTick();
   el.scrollTop = 0; growAll(el); store.obT = Date.now(); idleArm();
   const wb = el.querySelector('.why-ic');
@@ -3285,7 +3314,7 @@ function obNext(){
   if (ob && ob.only) { const v = state.venture; if (ob.only === 'type') v.typeOk = true; if (ob.only === 'name' && v.name && v.name !== 'My business') v.noName = false; save(); obClose(); render(true); return; }
   const p = PQ();
   if (ob.i < p.qs.length - 1) { ob.i++; ob.step = 'q'; while (QS[p.qs[ob.i]].needsAI && !store.sample && ob.i < p.qs.length - 1) ob.i++; }
-  else if (p.check) { ob.step = 'gate'; ob.gate = 1; }
+  else if (p.check) { ob.step = 'cintro'; ob.gate = 1; }
   else obFinish();
   obRender();
 }
@@ -3373,6 +3402,7 @@ function obAction(act, b){
   if (act === 'ob-start') { if (!v.setup && v.obAt) obResume(); else obOpen('pick'); }
   else if (act === 'ob-go') { ob.step = 'ctx'; obRender(); }
   else if (act === 'ob-ctx') { ob.step = 'pick'; obRender(); }
+  else if (act === 'ob-cgo') { ob.step = 'gate'; ob.gate = 1; obRender(); }
   else if (act === 'ob-soon') soonOpen(LOCK_FROM, true);
   else if (act === 'ob-later') { if (ob.step === 'welcome') v.setup = true; save(); obClose(); render(); }
   else if (act === 'ob-path') { v.start = b.dataset.path; save(); ob.step = 'q'; ob.i = 0; obRender(); }
@@ -3435,7 +3465,8 @@ function obAction(act, b){
   else if (act === 'ob-back' && ob.only) { obClose(); render(true); return; }
   else if (act === 'ob-back') {
     if (ob.step === 'q') { const qs = PQ().qs; if (ob.i > 0) { ob.i--; while (ob.i > 0 && QS[qs[ob.i]].needsAI && !store.sample) ob.i--; } else ob.step = 'pick'; }
-    else if (ob.step === 'gate') { if (ob.gate > 1) ob.gate--; else { ob.step = 'q'; ob.i = PQ().qs.length - 1; } }
+    else if (ob.step === 'gate') { if (ob.gate > 1) ob.gate--; else ob.step = 'cintro'; }
+    else if (ob.step === 'cintro') { ob.step = 'q'; ob.i = PQ().qs.length - 1; }
     else if (ob.step === 'pick' && ob.fromWelcome) { ob.step = 'ctx'; }
     else if (ob.step === 'ctx') { ob.step = 'welcome'; ob.fromWelcome = true; }
     else if (ob.step === 'pick') { ob.step = 'welcome'; ob.fromWelcome = true; }
@@ -3472,7 +3503,7 @@ $('#ob').addEventListener('input', ev => {
   if (q.f === 'customer') { const n = $('#ob-nudge'); if (n) n.textContent = broadMsg(t.value); }
   if (t.tagName === 'TEXTAREA') grow(t);
 });
-$('#ob').addEventListener('change', ev => { const t = ev.target; if (t.id === 'ob-files') { const m = impState(), big = []; [...(t.files || [])].forEach(f => { if (f.size > 8 * 1024 * 1024) big.push(f.name); else if (m.files.length < 5) m.files.push(f); }); m.err = big.length ? 'Too big (over 8 MB): ' + big.join(', ') : ''; t.value = ''; obRender(); return; } if (t.id === 'ob-file') { obUpload(t.files && t.files[0]); t.value = ''; return; } if (t.dataset.obk) { state.progress.evidence[t.dataset.obk] = t.checked; save(); } });
+$('#ob').addEventListener('change', ev => { const t = ev.target; if (t.id === 'ob-files') { const m = impState(), big = []; [...(t.files || [])].forEach(f => { if (f.size > 8 * 1024 * 1024) big.push(f.name); else if (m.files.length < 5) m.files.push(f); }); m.err = big.length ? 'Too big (over 8 MB): ' + big.join(', ') : ''; t.value = ''; obRender(); return; } if (t.id === 'ob-file') { obUpload(t.files && t.files[0]); t.value = ''; return; } if (t.dataset.obk) { state.progress.evidence[t.dataset.obk] = t.checked; save(); qBarsSet(); } });
 $('#ob').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('rv-t')) { ev.preventDefault(); ev.target.blur(); return; } if (ev.key === 'Enter' && ev.target.classList.contains('li-in')) { ev.preventDefault(); const i = +ev.target.dataset.li; if (!ev.target.value.trim()) return; if (i === ob.list.length - 2 && !ob.list[i + 1].trim()) { const nx = $('#ob-list [data-li="' + (i + 1) + '"]'); if (nx) nx.focus(); } else listAdd(i); return; } if (ev.key === 'Enter' && ev.target.id === 'ob-in' && (ev.target.tagName === 'INPUT' || (ev.target.dataset.one && !ev.shiftKey))) { ev.preventDefault(); obNext(); } if (ev.key === 'Enter' && ev.target.id === 'ob-other-in') { ev.preventDefault(); const nb = $('#ob [data-act="ob-next"]'); if (nb && !nb.disabled) nb.click(); } });
 function celebrate(L){
   const s = STAGES[L - 1], nx = STAGES[L];
