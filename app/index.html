@@ -872,6 +872,25 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .qb.csoon .qb-t{border-style:dashed;opacity:.45;display:flex;align-items:center;justify-content:center}.qb.csoon .qb-t .ic{width:16px;height:16px;fill:var(--ash)}.qb.csoon b{opacity:.45}
 @media (prefers-reduced-motion:reduce){.qb-f{transition:none}}
 .qc-pts{margin-top:2px}
+.rpt{--lw:86px;margin:2px 0 4px;width:100%;align-self:stretch}
+.rpt-bars{display:flex;align-items:flex-end;gap:12px;height:150px;padding-left:calc(var(--lw) + 12px);transition:padding .9s ease}
+.rpt-b{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0;overflow:hidden;transition:flex .9s cubic-bezier(.6,0,.2,1),opacity .7s ease,margin .9s ease}
+.rpt-t{position:relative;display:block;width:min(100%,58px);margin:0 auto;border-radius:12px;border:1.5px solid rgba(236,230,218,.35);background:rgba(236,230,218,.04);overflow:hidden}
+.rpt-t i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#FFB24D,#FF8B45 60%,#e8692e)}
+.rpt-b b{text-align:center;font-weight:500;font-size:.86rem;color:var(--bone)}.rpt-b.now .rpt-t{border-color:var(--ember);box-shadow:0 0 18px rgba(255,139,69,.3)}.rpt-b.now b{color:var(--ember)}
+.rpt:not(.zoom) .rpt-bars{padding-left:0}.rpt-b.csoon .rpt-t{border-style:dashed;opacity:.45}.rpt.zoom .rpt-b.out{flex:0 0 0;opacity:0;margin-left:-12px}
+.rpt-g{display:grid;grid-template-columns:var(--lw) repeat(var(--n),1fr);gap:10px 12px;margin-top:14px;align-items:center}
+.rpt-l,.rpt-c{opacity:0;animation:rpIn .45s ease both;animation-delay:var(--d)}.rpt:not(.zoom) .rpt-l,.rpt:not(.zoom) .rpt-c{animation-play-state:paused}
+.rpt-l{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ash)}.rpt-l .ic{fill:var(--ash);flex:none}
+.rpt-c{display:flex;justify-content:center;align-items:center;min-height:38px;border-radius:12px;background:rgba(236,230,218,.05);font-size:.95rem;color:var(--bone-soft)}.rpt-c b{color:var(--bone);font-size:1.05rem}
+.rpt-i{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;height:28px;border-radius:14px;font-weight:700;border:0}
+.rpt-i .ic{width:16px;height:16px}.rpt-i.ok{background:#3fb87f}.rpt-i.ok .ic{fill:#0B1026}.rpt-i.now{background:rgba(255,139,69,.18)}.rpt-i.now .ic{fill:var(--ember)}
+.rpt-i.gap{background:#f5a524;color:#0B1026}.rpt-i.bad{background:#e5484d;color:#fff;padding:0 9px;cursor:pointer;font-size:.95rem}.rpt-i.bad em{font-style:normal;font-weight:600}.rpt-i.none{color:var(--ash);font-weight:400}
+@keyframes rpIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.rpt-list{margin-top:14px}.rpt-list .sech{align-items:center;margin-bottom:6px}.rpt-list .cap{margin:0}
+.rpt-after{width:100%;align-self:stretch;display:flex;flex-direction:column;gap:12px;opacity:0;animation:rpIn .5s ease 2.9s both}.rv-ht{margin:0}
+@media (max-width:420px){.rpt{--lw:72px}.rpt-l{font-size:.76rem}.rpt-g{gap:8px}}
+@media (prefers-reduced-motion:reduce){.rpt-b,.rpt-bars{transition:none}.rpt-l,.rpt-c,.rpt-after{animation:none;opacity:1}}
 .foot .credit{font-size:.68rem;opacity:.45}
 .btn.mid.pulse{animation:midpulse 14.8s ease-in-out infinite;border-color:rgba(255,138,0,.7)}
 @keyframes midpulse{0%,10.8%,21.6%,32.4%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}5.4%,16.2%,27%{box-shadow:0 0 0 9px rgba(255,138,0,0)}}
@@ -2253,7 +2272,7 @@ function forYou(s){
   return '<section><div class="win foru"><div class="sech">' + tile('target', 'sm') + '<span class="cap grow">Made for you</span></div>'
     + (tip ? '<p class="fy-g"><span class="cap">' + ic('flag-pennant', 'sm') + 'For your goal: ' + esc(lowFirst(goalNow())) + '</span>' + esc(tip) + '</p>' : '')
     + (I.length ? '<p class="cap fy-h">Problems in your business this stage tackles</p><ul class="fy-l">' + I.map(x => '<li><input type="checkbox" id="is-' + x.id + '" data-issue="' + x.id + '"' + (x.done ? ' checked' : '') + '><label for="is-' + x.id + '">' + esc(x.t) + (x.src === 'scout' ? '<span class="fy-sc"> · Scout’s guess</span>' : '') + '</label></li>').join('') + '</ul>' : '')
-    + (can ? '<button class="tl" data-act="ob-wnw-open">' + ic('arrows-clockwise', 'sm') + ((v.issues || []).length ? 'Run the 5-minute check again' : 'Run the 5-minute check: what isn’t working?') + '</button>' : '') + '</div></section>';
+    + (can ? '<button class="tl" data-act="ob-wnw-open">' + ic('arrows-clockwise', 'sm') + ((v.issues || []).length ? 'Run the 2-minute check again' : 'Run the 2-minute check: what isn’t working?') + '</button>' : '') + '</div></section>';
 }
 function gapNote(s){ const cur = currentStage();
   if (s.n < cur.n && !passed(s)) return '<section>' + scout('You started at Stage ' + cur.n + ', so this stage still has gaps. Fill them when you can: it helps me understand your business and makes your foundations stronger. It never blocks you.', '<div class="row"><a class="chip" href="#stage-' + cur.n + '">' + ic('arrow-right', 'sm') + 'Back to Stage ' + cur.n + '</a></div>', '', 'tip') + '</section>';
@@ -2293,7 +2312,7 @@ function viewLibrary(){
     + '<section><div class="win list" id="lib-list">' + libRows() + '</div></section>' + prLibrary();
 }
 function issuesFold(){ const I = state.venture.issues || [];
-  return fold('v-wnw', 'warning', 'What isn’t working', I.length ? String(I.filter(x => !x.done).length) : '', (I.length ? '<ul class="fy-l">' + I.map(x => '<li><input type="checkbox" id="vis-' + x.id + '" data-issue="' + x.id + '"' + (x.done ? ' checked' : '') + '><label for="vis-' + x.id + '">' + esc(x.t) + '</label><a class="chip" href="#stage-' + x.stage.slice(1) + '">Stage ' + x.stage.slice(1) + '</a></li>').join('') + '</ul>' : '<p class="cap">Nothing listed yet. Take five minutes to list what isn’t working, and Scout organises it.</p>') + '<div class="row"><button class="btn" data-act="ob-wnw-open">' + ic('arrows-clockwise', 'sm') + (I.length ? 'Run the 5-minute check again' : 'Run the 5-minute check') + '</button></div>'); }
+  return fold('v-wnw', 'warning', 'What isn’t working', I.length ? String(I.filter(x => !x.done).length) : '', (I.length ? '<ul class="fy-l">' + I.map(x => '<li><input type="checkbox" id="vis-' + x.id + '" data-issue="' + x.id + '"' + (x.done ? ' checked' : '') + '><label for="vis-' + x.id + '">' + esc(x.t) + '</label><a class="chip" href="#stage-' + x.stage.slice(1) + '">Stage ' + x.stage.slice(1) + '</a></li>').join('') + '</ul>' : '<p class="cap">Nothing listed yet. Take five minutes to list what isn’t working, and Scout organises it.</p>') + '<div class="row"><button class="btn" data-act="ob-wnw-open">' + ic('arrows-clockwise', 'sm') + (I.length ? 'Run the 2-minute check again' : 'Run the 2-minute check') + '</button></div>'); }
 function viewVenture(){
   const v = state.venture;
   const area = (f, label) => '<label class="f">' + label + '<textarea id="v-' + f + '" data-v="' + f + '" rows="3">' + esc(v[f] || '') + '</textarea></label>';
@@ -2498,7 +2517,7 @@ function fbId(){ try { let x = localStorage.getItem('startup-playbook-fb-id'); i
 function fbPage(){
   if (ob) { const Pt = PQ(); let s = 'Setup' + (Pt ? ' · ' + Pt.t : '');
     if (ob.step === 'q' && Pt) { const k = Pt.qs[ob.i], q = QS[k] || {}; s += ' · question ' + (ob.i + 1) + ': ' + (q.q || k); }
-    else s += ' · ' + ({welcome:'Welcome', pick:'Starting point', gate:'Quick check', build:'Building the playbook', first:'First move', wnw:'5-minute check', think:'Scout thinking', review:'Review your list', place:'Your path', done:'Playbook ready'}[ob.step] || ob.step);
+    else s += ' · ' + ({welcome:'Welcome', pick:'Starting point', gate:'Quick check', build:'Building the playbook', first:'First move', wnw:'2-minute check', think:'Scout thinking', review:'Review your list', place:'Your path', done:'Playbook ready'}[ob.step] || ob.step);
     return s; }
   const r = route(), s = r.tab === 'stage' ? STAGES.find(x => x.n === r.n) : null;
   let p = r.tab === 'stage' ? 'Stage ' + r.n + (s ? ': ' + s.name : '') : r.tab === 'roadmap' ? (r.page === 'rhythm' ? 'Weekly rhythm' : r.page === 'skill' ? 'Skill: ' + ((SKI[r.id] || {}).n || r.id) : r.page && r.page.indexOf('skills') === 0 ? ({skills:'Your skills', 'skills-focus':'Skills: choose directions', 'skills-estimate':'Skills: quick estimate', 'skills-test':'Skills: 10-minute test'}[r.page]) : 'Roadmap') : ({tests:'Tests', library:'Library', venture:'My venture', problems:'Problem Notebook', talks:'Conversations'}[r.tab] || r.tab);
@@ -2784,9 +2803,9 @@ function obSteps(){ const p = PQ(); return p ? p.qs.length + (p.check ? 1 : 0) :
 const WHY_KEY = 'startup-playbook-why-seen', whySeen = () => { try { return localStorage.getItem(WHY_KEY) === '1'; } catch(e){ return !!store.whySeen; } };
 /* The setup's key stages, as icons on one line (Phase 19). The current one glows; its segment fills as you go. */
 function msList(){ const v = state.venture; return ob && ob.only ? [] : v.start && v.start !== 'none' ? [['you', 'user-circle', 'About you'], ['check', 'list-checks', 'Quick check'], ['wnw', 'warning-circle', 'What’s not working'], ['path', 'map-trifold', 'Your path']] : [['you', 'user-circle', 'About you'], ['path', 'map-trifold', 'Your path']]; }
-function msAt(){ const s = ob ? ob.step : ''; return s === 'gate' || s === 'cintro' ? 'check' : ['wnw', 'think', 'review'].includes(s) ? 'wnw' : ['place', 'build', 'done', 'first'].includes(s) ? 'path' : 'you'; }
+function msAt(){ const s = ob ? ob.step : ''; return s === 'gate' || s === 'cintro' ? 'check' : ['wnw', 'think', 'review'].includes(s) ? 'wnw' : ['place', 'build', 'done', 'first', 'report'].includes(s) ? 'path' : 'you'; }
 function msBar(done, total){ const L = msList(); if (!L.length) return '<span class="bar" aria-hidden="true"><i style="width:100%"></i></span>';
-  const at = Math.max(0, L.findIndex(x => x[0] === msAt())), p = ob && ob.step === 'q' ? PQ() : null, f = p ? Math.min(1, (ob.i + 1) / p.qs.length) : ob && ob.step === 'gate' ? Math.min(1, ob.gate / Math.max(1, pathFloor(state.venture))) : ob && ob.step === 'review' ? .6 : .3;
+  const at = Math.max(0, L.findIndex(x => x[0] === msAt())), p = ob && ob.step === 'q' ? PQ() : null, f = p ? Math.min(1, (ob.i + 1) / p.qs.length) : ob && ob.step === 'gate' ? Math.min(1, ob.gate / Math.max(1, pathFloor(state.venture))) : ob && ob.step === 'review' ? .6 : ob && ob.step === 'report' ? .5 : ob && ob.step === 'first' ? 1 : .3;
   return '<div class="ms" role="progressbar" aria-label="Setup: ' + esc(L[at][2]) + ', step ' + (at + 1) + ' of ' + L.length + '" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + (at + 1) + '">' + L.map((x, i) => (i ? '<span class="ms-ln"><i style="width:' + (i < at ? 100 : i === at ? Math.round(f * 100) : 0) + '%"></i></span>' : '') + '<span class="ms-d' + (i < at ? ' done' : i === at ? ' on' : '') + '" title="' + esc(x[2]) + '">' + ic(i < at ? 'check' : x[1], 'sm') + (i === at ? '<b>' + esc(x[2]) + '</b>' : '') + '</span>').join('') + '</div>'; }
 function obTop(done, total, back, why){
   const fbB = '<button class="ib why-ic fb-ic" data-act="ob-why" aria-label="' + (why ? 'Why it matters, and feedback' : 'Feedback') + '" aria-expanded="false" aria-controls="why-pop">' + ic('chat-circle-text') + '</button>';
@@ -3298,12 +3317,13 @@ function obRender(){
   if (ob.step === 'q' && !QS[PQ().qs[ob.i]]) ob.i = Math.max(0, Math.min(ob.i, PQ().qs.length - 1));
   if (ob.step === 'q') { const key = PQ().qs[ob.i], q = QS[key]; if (q.list && ob.listFor !== key) { ob.listFor = key; ob.list = lines(state.venture[q.f]); const sg = ((state.venture.sugg || {})[q.f] || []).length; if (!ob.list.length || ob.list[ob.list.length - 1].trim()) ob.list.push(''); } }
   clearTimeout(store.buildT);
-  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'ctx' ? obCtx() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'cintro' ? obCintro() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'place' ? placeHTML() : obDone();
+  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'ctx' ? obCtx() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'cintro' ? obCintro() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'report' ? reportHTML() : ob.step === 'place' ? placeHTML() : obDone();
   clearInterval(store.huntT); if (ob.step === 'first' && ob.hunt > 0) store.huntT = setInterval(() => { const c = $('#hunt-clock'); if (!ob || !c) return clearInterval(store.huntT); if (ob.hp != null) return; const l = Math.max(0, ob.hunt - Date.now()); c.textContent = Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0'); if (!l) { clearInterval(store.huntT); c.textContent = 'Time’s up'; c.classList.add('up'); } }, 1000);
-  if (ob.step === 'build') { const sl = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })(); store.buildT = setTimeout(() => { if (ob && ob.step === 'build') { ob.step = 'done'; obRender(); } }, sl ? 900 : 3400); }
+  if (ob.step === 'build') { const sl = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })(); store.buildT = setTimeout(() => { if (ob && ob.step === 'build') { ob.step = 'report'; obRender(); } }, sl ? 900 : 3400); }
   el.innerHTML = '<div class="ob ob-in' + (ob.step === 'welcome' ? ' wel' : '') + (ob.step === 'q' && QS[PQ().qs[ob.i]].intro ? ' is-intro' : '') + '">' + h + '</div>';
   if (['pick', 'q', 'gate', 'cintro'].includes(ob.step)) { const a = state.venture.obAt || {}; if (a.step !== ob.step || a.i !== ob.i || a.gate !== ob.gate) { state.venture.obAt = {step:ob.step, i:ob.i, gate:ob.gate}; save(); } }
   clearInterval(store.wnwT); clearInterval(store.thT); if (ob.step === 'wnw') wnwTick(); if (ob.step === 'think') thinkTick();
+  if (ob.step === 'report') { const r = el.querySelector('.rpt'); if (r) setTimeout(() => r.classList.add('zoom'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900); }
   el.scrollTop = 0; growAll(el); store.obT = Date.now(); idleArm();
   const wb = el.querySelector('.why-ic');
   if (wb && !whySeen()) { const r = wb.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', '<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coach-h"><span class="ib why-ic coach-on" aria-hidden="true" style="position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' + ic('chat-circle-text') + '</span><div class="coach-tip" style="top:' + (r.bottom + 14) + 'px;left:' + Math.max(16, r.left) + 'px"><p class="coach-l" id="coach-h">Two things live here</p><div class="coach-two"><p>' + ic('info', 'sm') + '<span><b>Why it matters</b>How each step helps your business</span></p><p>' + ic('chat-circle-text', 'sm') + '<span><b>Your feedback</b>Tell Jakub what works and what doesn’t</span></p></div><button class="btn primary" data-act="ob-why-ok"><span class="spark"></span>OK, I understand</button></div></div>'); setTimeout(() => { const b = el.querySelector('[data-act="ob-why-ok"]'); if (b) b.focus(); }, 50); return; }
@@ -3323,15 +3343,14 @@ function obFinish(){ const v = state.venture; v.setup = true; v.obAt = null; v.l
   if (!v.type && (v.start === 'idea' || v.start === 'stuck') && (v.idea || v.customer)) { v.typeGuessed = true; typeGuess([v.idea, v.customer].filter(Boolean).join('. ')).then(k => { if (!state.venture.type) { state.venture.type = k; save(); } }); }
   autoTicks(); save(); store.lvl = levelOf(); ob.step = v.start && v.start !== 'none' ? 'wnw' : 'build'; }
 const WNW_WHY = 'Naming what isn’t working, in your own words, shows where to start. Often the real problem sits underneath the ones you notice first.';
-const wnwClock = () => { const w = ob && ob.w; if (!w || !w.t0) return '5:00'; const l = Math.max(0, 300000 - (Date.now() - w.t0)); return l ? Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0') : 'Time’s up'; };
+const wnwClock = () => { const w = ob && ob.w; if (!w || !w.t0) return '2:00'; const l = Math.max(0, 120000 - (Date.now() - w.t0)); return l ? Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0') : 'Time’s up'; };
 function wnwTick(){ store.wnwT = setInterval(() => { const c = $('#wnw-clock'); if (!ob || ob.step !== 'wnw' || !c) return clearInterval(store.wnwT); c.textContent = wnwClock(); c.classList.toggle('up', c.textContent === 'Time’s up'); }, 1000); }
 function wnwHTML(){
-  const v = state.venture; if (!ob.w) ob.w = {text:v.wnw || '', marks:{}, edits:{}};
+  const v = state.venture; if (!ob.w) ob.w = {text:v.wnw || (v.stuckNote ? v.stuckNote.trim() + '\n' : ''), marks:{}, edits:{}};
   const w = ob.w, n = lines(w.text).length;
   return obTop(1, 1, false, WNW_WHY) + '<picture class="pic band"><img src="/app/img/scout/scout-with-founder.webp" alt="The Founder reading his notebook, with Scout glowing beside him" decoding="async"></picture>'
-    + '<div class="stack"><p class="cap">' + (ob.solo ? 'The 5-minute check' : 'Last step · about 5 minutes') + '</p><h1 tabindex="-1" id="ob-h">What isn’t working, or is missing, in your business?</h1></div>'
-    + scout('List everything, big or small, one per line. Type or speak. I’ll organise it and look for the deeper problem underneath.', '', '', 'scan')
-    + '<p class="note wnw-n">' + ic('info', 'sm') + '<span>Problems inside your business, e.g. “no time for marketing” or “I don’t know what to charge”. Your customers’ own problems belong in the Problem Notebook.</span></p>'
+    + '<div class="stack"><p class="cap">' + (ob.solo ? 'The 2-minute check' : 'Last step · about 2 minutes') + '</p><h1 tabindex="-1" id="ob-h">' + (isRunning() ? 'What isn’t working, or is missing, in your business?' : 'What’s holding you back, or missing, so far?') + '</h1></div>'
+    + scout('One per line, big or small. Type or tap Speak. I’ll match each one to the stage where it gets fixed.', '', '', 'scan')
     + '<div class="wnw-box"><div class="wnw-bar"><span class="cap grow" id="wnw-c">' + (n ? n + ' noted' : (SRC ? 'Start typing, or tap Speak' : 'Start typing')) + '</span><span class="wnw-clock" id="wnw-clock">' + wnwClock() + '</span>' + (SRC ? '<button class="btn sm" data-act="ob-wnw-mic" id="wnw-mic" aria-pressed="false">' + ic('microphone', 'sm') + '<span>Speak</span></button>' : '') + '</div>'
     + '<textarea id="wnw-t" rows="6" aria-labelledby="ob-h" placeholder="e.g. Lots of likes on Instagram, but few sales&#10;I don’t know what to charge&#10;No time for marketing">' + esc(w.text) + '</textarea></div>'
     + '<div class="ob-foot"><button class="btn primary" data-act="ob-wnw-go" id="wnw-go"' + (w.text.trim().length >= 8 ? '' : ' disabled') + '><span class="spark"></span>Analyse it</button><button class="tl skip" data-act="ob-wnw-skip">' + (ob.solo ? 'Close' : 'Skip for now') + '</button></div>';
@@ -3356,8 +3375,35 @@ async function wnwRun(){
   if (!G.length) G = [{title:'Your list', items:lines(raw).slice(0, 12).map(x => ({t:x.slice(0, 180), stage:guessStage(x)}))}];
   w.res = {groups:G, deeper:w.ai ? D : []}; w.marks = {}; w.edits = {};
   G.forEach((g, i) => g.items.forEach((x, j) => { w.marks['g' + i + '-' + j] = true; }));
-  setTimeout(() => { if (ob === mine && ob.step === 'think') { ob.step = 'review'; obRender(); } }, Math.max(0, 2600 - (Date.now() - t0)));
+  setTimeout(() => { if (ob === mine && ob.step === 'think') { ob.step = 'report'; obRender(); } }, Math.max(0, 2600 - (Date.now() - t0)));
 }
+const RP_WHY = 'Shown: what you ticked in the quick check. Gaps: an earlier stage that isn’t proven yet. Problems: what you said isn’t working, matched to the stage where it gets fixed. Tap a red mark to see or edit them.';
+function rpItems(){ const w = ob.w, R = w && w.res; if (!R) return []; const L = []; R.groups.forEach((g, i) => g.items.forEach((x, j) => L.push({k:'g' + i + '-' + j, x}))); return L.filter(it => w.marks[it.k] !== false); }
+function rpCount(id){ return rpItems().filter(it => it.x.stage === id).length; }
+function rpList(id){ const w = ob.w, L = rpItems().filter(it => it.x.stage === id), s = stageById(id);
+  return '<div class="sech">' + tile(STAGE_ICON[id], 'sm') + '<p class="cap grow">Stage ' + s.n + ' · ' + esc(s.name) + '</p><button class="ib" data-act="ob-rp-x" aria-label="Close">' + ic('x', 'sm') + '</button></div>'
+    + (L.length ? '<ul>' + L.map(it => '<li class="rvi yes"><div class="rv-m"><textarea class="rv-t" rows="1" data-nomic="1" data-k="' + it.k + '" aria-label="Problem">' + esc(w.edits[it.k] != null ? w.edits[it.k] : it.x.t) + '</textarea></div><button class="yn-b n" data-act="ob-yn" data-k="' + it.k + '" data-v="0" aria-pressed="false" aria-label="Drop it">' + ic('x', 'sm') + '</button></li>').join('') + '</ul>' : '<p class="cap">None left here.</p>'); }
+function reportHTML(){
+  const v = state.venture, cur = currentStage(), w = ob.w, R = (w && w.res) || {groups:[], deeper:[]}, G = gapStages(), rel = STAGES.filter(s => s.n <= cur.n), hasP = !!(w && w.res);
+  let msg = G.length ? gapLine(G) + ' Fill them when you can: each one plugs a leak.' : cur.n === 1 ? 'Every business starts here: finding a problem worth solving.' : 'The earlier stages look solid.';
+  const back = hasP ? G.filter(g => rpCount(g.id)).sort((a, b) => rpCount(b.id) - rpCount(a.id))[0] : null;
+  if (back) msg += ' Most of your problems point back to Stage ' + back.n + '.';
+  const bars = '<div class="rpt-bars">' + STAGES.map(s => '<div class="rpt-b' + (s.n <= cur.n ? '' : ' out') + (s.id === cur.id ? ' now' : '') + (stageOpen(s) ? '' : ' csoon') + '"><span class="rpt-t" style="height:' + (40 + s.n * 10) + '%"><i style="height:' + (stageOpen(s) ? readyPct(s) : 0) + '%"></i></span><b>' + s.n + '</b></div>').join('') + '</div>';
+  const d = (r, c) => ' style="--d:' + (1.5 + r * .45 + c * .12).toFixed(2) + 's"';
+  const shown = (s, c) => '<span class="rpt-c"' + d(0, c) + '>' + (s.evidence ? '<b>' + evDone(s) + '</b>/' + s.evidence.length : '–') + '</span>';
+  const gaps = (s, c) => '<span class="rpt-c"' + d(1, c) + '>' + (passed(s) ? '<span class="rpt-i ok">' + ic('check', 'sm') + '</span>' : s.id === cur.id ? '<span class="rpt-i now">' + ic('map-pin', 'sm') + '</span>' : '<span class="rpt-i gap" title="Gaps to fill">!</span>') + '</span>';
+  const probs = (s, c) => { const n = hasP ? rpCount(s.id) : 0; return '<span class="rpt-c"' + d(2, c) + '>' + (n ? '<button class="rpt-i bad" data-act="ob-rp-p" data-s="' + s.id + '" data-c="' + s.id + '" aria-label="' + n + ' problems in Stage ' + s.n + '">!<em>' + n + '</em></button>' : '<span class="rpt-i none">–</span>') + '</span>'; };
+  const row = (r, ico, label, f) => '<span class="rpt-l"' + d(r, -1) + '>' + ic(ico, 'sm') + '<span>' + label + '</span></span>' + rel.map((s, c) => f(s, c)).join('');
+  const hunch = hasP && R.deeper.length ? R.deeper[0] : null, hm = hunch ? w.marks.d0 : undefined;
+  return obTop(1, 1, false, RP_WHY) + '<div class="stack"><p class="cap">Your path</p><h1 tabindex="-1">You start at Stage ' + cur.n + ': ' + esc(lowFirst(cur.name)) + '</h1></div>'
+    + '<div class="rpt" style="--n:' + rel.length + '">' + bars
+    + '<div class="rpt-g">' + row(0, 'check-circle', 'Shown', shown) + row(1, 'puzzle-piece', 'Gaps', gaps) + (hasP ? row(2, 'warning', 'Problems', probs) : '') + '</div>'
+    + '<div class="win list rv rpt-list" id="rpt-list" hidden></div></div>'
+    + '<div class="rpt-after">' + scout(msg, '', '', 'tip')
+    + (hunch ? '<div class="win rv deep rpt-h"><p class="cap">' + ic('magnifying-glass', 'sm') + 'Scout’s hunch: the root cause might be</p><ul><li class="rvi' + (hm === true ? ' yes' : hm === false ? ' no' : '') + '"><div class="rv-m"><p class="rv-ht">' + esc(hunch.t) + '</p></div><div class="yn" role="group" aria-label="Does this ring true?"><button class="yn-b y" data-act="ob-yn" data-k="d0" data-v="1" aria-pressed="' + (hm === true) + '" aria-label="Yes, it rings true">' + ic('check', 'sm') + '</button><button class="yn-b n" data-act="ob-yn" data-k="d0" data-v="0" aria-pressed="' + (hm === false) + '" aria-label="No">' + ic('x', 'sm') + '</button></div></li></ul></div>' : '')
+    + '<div class="ob-foot"><button class="btn primary" data-act="ob-rp-ok"><span class="spark"></span>' + (ob.solo ? 'Save' : 'Next') + '</button></div></div>';
+}
+function rpRefresh(){ document.querySelectorAll('#ob .rpt-c [data-c]').forEach(x => { const n = rpCount(x.dataset.c); if (!n) x.outerHTML = '<span class="rpt-i none">–</span>'; else { const e = x.querySelector('em'); if (e) e.textContent = n; } }); const box = $('#rpt-list'); if (box && ob.rpS && !box.hidden && !rpCount(ob.rpS)) box.innerHTML = rpList(ob.rpS); }
 function reviewHTML(){
   const w = ob.w, R = w.res || {groups:[], deeper:[]};
   const row = (k, x, deep) => { const m = w.marks[k]; return '<li class="rvi' + (m === true ? ' yes' : m === false ? ' no' : '') + '"><div class="rv-m"><textarea class="rv-t" rows="1" data-nomic="1" data-k="' + k + '" aria-label="Problem">' + esc(w.edits[k] != null ? w.edits[k] : x.t) + '</textarea>' + (deep && x.why ? '<p class="rv-w">' + esc(x.why) + '</p>' : '') + '<span class="rv-s">Stage ' + x.stage.slice(1) + '</span></div><div class="yn" role="group" aria-label="Is this right?"><button class="yn-b y" data-act="ob-yn" data-k="' + k + '" data-v="1" aria-pressed="' + (m === true) + '" aria-label="Yes, keep it">' + ic('check', 'sm') + '</button><button class="yn-b n" data-act="ob-yn" data-k="' + k + '" data-v="0" aria-pressed="' + (m === false) + '" aria-label="No, drop it">' + ic('x', 'sm') + '</button></div></li>'; };
@@ -3440,10 +3486,14 @@ function obAction(act, b){
   }
   else if (act === 'ob-sg') suggPick(+b.dataset.i, b.dataset.v === '1');
   else if (act === 'ob-wnw-go') { const x = $('#wnw-t'); if (x) ob.w.text = x.value; dictStop(); if (ob.w.text.trim().length >= 8) wnwRun(); }
-  else if (act === 'ob-wnw-skip') { dictStop(); if (ob.solo) { obClose(); render(); } else { ob.step = 'place'; obRender(); } }
+  else if (act === 'ob-wnw-skip') { dictStop(); if (ob.solo) { obClose(); render(); } else { ob.w = null; ob.step = 'report'; obRender(); } }
   else if (act === 'ob-wnw-mic') dictToggle($('#wnw-t'));
+  else if (act === 'ob-yn' && ob.step === 'report' && /^g/.test(b.dataset.k)) { ob.w.marks[b.dataset.k] = false; const li = b.closest('li'); if (li) li.remove(); rpRefresh(); }
   else if (act === 'ob-yn') { const k = b.dataset.k, on = b.dataset.v === '1', w = ob.w; w.marks[k] = w.marks[k] === on ? null : on; const li = b.closest('.rvi'); if (li) { li.classList.toggle('yes', w.marks[k] === true); li.classList.toggle('no', w.marks[k] === false); li.querySelectorAll('.yn-b').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === '1' ? w.marks[k] === true : w.marks[k] === false))); } }
   else if (act === 'ob-wnw-back') { ob.step = 'wnw'; obRender(); }
+  else if (act === 'ob-rp-ok') { if (ob.w && ob.w.res) wnwSave(); if (ob.solo) { obClose(); render(); } else { ob.placeShown = true; ob.step = 'first'; ob.fm = null; obRender(); } }
+  else if (act === 'ob-rp-p') { const box = $('#rpt-list'), id = b.dataset.s; if (!box) return; if (ob.rpS === id && !box.hidden) { box.hidden = true; ob.rpS = null; return; } ob.rpS = id; box.innerHTML = rpList(id); box.hidden = false; showNew(box); growAll(box); }
+  else if (act === 'ob-rp-x') { const box = $('#rpt-list'); if (box) box.hidden = true; ob.rpS = null; }
   else if (act === 'ob-wnw-ok') { wnwSave(); if (ob.solo) { obClose(); render(); } else { ob.step = 'place'; obRender(); } }
   else if (act === 'ob-place-ok') { ob.placeShown = true; ob.step = 'build'; obRender(); }
   else if (act === 'ob-ai') aiIdeas(b);
