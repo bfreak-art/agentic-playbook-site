@@ -850,6 +850,18 @@ p.pref{display:flex;gap:6px;align-items:center;color:var(--azure);font-size:.9re
 .soon-card{max-width:440px;display:flex;flex-direction:column;gap:12px}.soon-card .sech{align-items:flex-start}.soon-card h2{margin:2px 0 0}.soon-card p{margin:0}.soon-b{align-self:flex-start}
 .mapc.soon{opacity:.62}.mapc.soon .cap .ic{fill:#FFB24D}.mp-nd.soon .b{fill:#141c3c;stroke:rgba(144,151,171,.3);stroke-dasharray:3 3}.mp-nd.soon .mp-ic{fill:#FFB24D;opacity:.8}
 .gt.soon{opacity:.5}.bars .bg.soon{opacity:.35}.st6.soon{opacity:.3}.soon-pic{display:flex;justify-content:center}.soon-pic img{filter:grayscale(1) brightness(.7);max-height:240px;width:auto;max-width:100%;border-radius:16px}
+.ms{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.ms-d{display:inline-flex;align-items:center;gap:6px;flex:none;height:30px;min-width:30px;padding:0 7px;justify-content:center;border-radius:15px;border:1px solid var(--gline);background:rgba(236,230,218,.04)}
+.ms-d .ic{width:16px;height:16px;fill:var(--ash)}.ms-d b{font-weight:500;font-size:.8rem;white-space:nowrap;color:var(--bone)}
+.ms-d.on{border-color:rgba(255,139,69,.75);background:rgba(255,139,69,.14);box-shadow:0 0 14px rgba(255,139,69,.25);padding:0 11px 0 9px}.ms-d.on .ic{fill:var(--ember)}
+.ms-d.done{background:var(--ember);border-color:var(--ember)}.ms-d.done .ic{fill:var(--ink)}
+.ms-ln{flex:1;height:3px;border-radius:2px;background:rgba(236,230,218,.12);min-width:8px;overflow:hidden}.ms-ln i{display:block;height:100%;background:var(--ember);border-radius:2px;transition:width .4s}
+@media (max-width:420px){.ms-d.on b{font-size:.74rem}.ms{gap:4px}}
+.bring-why{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 -2px}.bring-why span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,139,69,.12);color:#FFC59A;font-size:.84rem}.bring-why .ic{fill:#FFB24D}
+.impc.rec{border-color:rgba(255,139,69,.6);box-shadow:0 0 18px rgba(255,139,69,.12)}
+.eg-own{display:inline-block;margin-top:6px;color:var(--bone-soft);font-size:.9rem}
+.later-w .row{gap:8px}.later-w h2{font-size:1.05rem;margin:2px 0 0}
+#ob-follow2{margin-top:14px}
 .foot .credit{font-size:.68rem;opacity:.45}
 .btn.mid.pulse{animation:midpulse 14.8s ease-in-out infinite;border-color:rgba(255,138,0,.7)}
 @keyframes midpulse{0%,10.8%,21.6%,32.4%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}5.4%,16.2%,27%{box-shadow:0 0 0 9px rgba(255,138,0,0)}}
@@ -2006,7 +2018,7 @@ function skAction(act, b){
 }
 function viewRoadmap(){
   const cur = currentStage();
-  let out = skToggle(false) + '<section class="duo">' + ideaHead() + nowCard() + '</section>';
+  let out = skToggle(false) + '<section class="duo">' + ideaHead() + nowCard() + '</section>' + laterCard();
   out += '<section class="mapduo"><div id="map-sec"><div class="sech">' + tile('map-trifold') + '<h2 class="grow">Your journey</h2><span class="pill lvl">' + ic('steps', 'sm') + levelLabel(levelOf()) + '</span></div>' + mapHTML() + '</div>'
     + '<div id="tracks"><div class="sech">' + tile('arrows-split') + '<h2>Alongside the journey</h2></div>' + scout('Four things to look after on the way. Each stage gives them a task.', '', '', 'tip') + '<div id="lanes">' + lanesHTML() + '</div><div class="row"><a class="btn" href="#rhythm">' + ic('repeat', 'sm') + 'Rhythm and all four tracks</a></div></div></section>';
   return out;
@@ -2474,7 +2486,7 @@ const FB_KINDS = ['Not working', 'Confusing', 'Idea', 'I like this'];
 let fbDraft = '', fbKind = '';
 function fbId(){ try { let x = localStorage.getItem('startup-playbook-fb-id'); if (!x) { x = 'T-' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem('startup-playbook-fb-id', x); } return x; } catch(e){ return 'T-unknown'; } }
 function fbPage(){
-  if (ob) { const Pt = PATHS[state.venture.start]; let s = 'Setup' + (Pt ? ' · ' + Pt.t : '');
+  if (ob) { const Pt = PQ(); let s = 'Setup' + (Pt ? ' · ' + Pt.t : '');
     if (ob.step === 'q' && Pt) { const k = Pt.qs[ob.i], q = QS[k] || {}; s += ' · question ' + (ob.i + 1) + ': ' + (q.q || k); }
     else s += ' · ' + ({welcome:'Welcome', pick:'Starting point', gate:'Quick check', build:'Building the playbook', first:'First move', wnw:'5-minute check', think:'Scout thinking', review:'Review your list', place:'Your path', done:'Playbook ready'}[ob.step] || ob.step);
     return s; }
@@ -2487,7 +2499,7 @@ function fbPage(){
 }
 function fbCtx(){
   const w = innerWidth, ua = navigator.userAgent, br = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Other', os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Other';
-  return {page:fbPage(), where:ob ? 'setup:' + ob.step + (ob.step === 'q' ? ':' + ((PATHS[state.venture.start] || {qs:[]}).qs[ob.i] || '') : '') : (location.hash || '#roadmap'), stage:currentStage().n, path:state.venture.start || '', device:(w < 700 ? 'Phone' : w < 1100 ? 'Tablet' : 'Desktop') + ' ' + w + '×' + innerHeight + ' · ' + br + ' · ' + os, version:FB_VER + (store.mode === 'db' ? ' review' : ''), tester:fbId(), sent:new Date().toISOString()};
+  return {page:fbPage(), where:ob ? 'setup:' + ob.step + (ob.step === 'q' ? ':' + ((PQ() || {qs:[]}).qs[ob.i] || '') : '') : (location.hash || '#roadmap'), stage:currentStage().n, path:state.venture.start || '', device:(w < 700 ? 'Phone' : w < 1100 ? 'Tablet' : 'Desktop') + ' ' + w + '×' + innerHeight + ' · ' + br + ' · ' + os, version:FB_VER + (store.mode === 'db' ? ' review' : ''), tester:fbId(), sent:new Date().toISOString()};
 }
 function fbForm(){
   return '<div class="fbf"><p class="fb-l"><b>Tell Jakub what you think</b><span>Every message helps make the playbook better.</span></p>'
@@ -2629,12 +2641,20 @@ const levelLabel = n => 'Level ' + (n + 1) + ' · ' + LEVELS[n];
 const IMGN = {hero:'01', s1:'02', s2:'03', s3:'04', s4:'05', s5:'06', s6:'07', none:'08', problem:'09', idea:'10', stuck:'11', cheer:'12', q_customer:'19', q_problem:'20', q_situation:'21', q_workaround:'22', q_whyMe:'23', q_idea:'24', q_sells:'25', q_type:'26', q_stuckOn:'27', q_bring:'28', q_talked:'29', q_diff:'30', q_tried:'31', q_customers:'32', q_revenue:'32', q_stuckNote:'33', q_unstuck:'34', think:'13', network:'14', runway:'15', why:'16', name:'17', steps:'18'};
 const IMGALT = {hero:'The Founder holding a tablet, with a glowing route of six points rising from it', s1:'The Founder circling one sticky note on a wall of problems with an orange marker', s2:'The Founder listening to a person across a café table, notebook open', s3:'The Founder watching a person try a paper prototype of an app', s4:'A first customer paying by card on a terminal the Founder holds', s5:'The Founder serving a queue of happy customers at a counter', s6:'The Founder and a small team on a balcony overlooking a glowing city', none:'The Founder sitting cross-legged with a blank notebook, an unlit bulb beside him', problem:'The Founder studying a tangled orange knot through a magnifying glass', idea:'The Founder on a stage holding up a glowing orange cube to rows of empty chairs', stuck:'The Founder on a treadmill with his laptop, calm but going nowhere', cheer:'The Founder striding through an open glass gate in orange confetti', think:'The Founder writing on a sticky note, surrounded by dozens of floating notes', network:'The Founder chatting with a circle of six people, glowing lines linking him to each', runway:'The Founder planning at a desk beside a glowing hourglass and a jar of coins', why:'The Founder holding a compass whose needle points to a bright star over a city', name:'The Founder about to write on a blank label on a glowing orange box', steps:'The Founder standing on the first of six glass steps, the top step glowing orange', q_customer:'The Founder pointing at one person picked out by light in a small crowd', q_problem:'The Founder taking notes as a frustrated person shows a pile of papers', q_situation:'Late at night, the Founder watches a stressed person at a cluttered desk', q_workaround:'The Founder studying a homemade contraption of tape, string and spreadsheets', q_whyMe:'The Founder standing with arms crossed in front of a shelf of his tools', q_idea:'The Founder sketching at a desk, a glowing cube floating above the page', q_sells:'The Founder handing a glowing orange gift box to a happy customer', q_type:'The Founder weighing up four glowing symbols: laptop, handshake, atom, coffee', q_stuckOn:'The Founder tapping a large dial whose needle sits in the low zone', q_bring:'The Founder feeding documents into a glass machine that turns them into answer cards', q_talked:'The Founder chatting with three people, speech bubbles above them', q_diff:'The Founder reaching out to help a person step from a crumbling bridge onto a glowing one', q_tested:'The Founder ticking off three experiments on a workbench', q_tried:'The Founder ticking off three experiments on a workbench', q_customers:'The Founder looking at a rising chart beside cheering customers holding boxes', q_revenue:'The Founder looking at a rising chart beside cheering customers holding boxes', q_stuckNote:'The Founder kneeling to find the rock blocking his cart', q_unstuck:'The Founder pinning a new note on a board of crossed-out attempts'};
 const pic = (k, cls, deco) => '<picture class="pic' + (cls ? ' ' + cls : '') + '"><img src="/app/img/' + (IMGN[k] || '01') + '-computer.webp" alt="' + (deco ? '' : esc(IMGALT[k] || '')) + '"' + (deco ? ' aria-hidden="true"' : '') + ' decoding="async"></picture>';
+const SHORT = true;
 const PATHS = {
-  none:{t:'No idea yet', d:'You haven’t picked a problem to solve yet', scene:'none', qs:['intro','think','knowAsk','know','passions','hunt','frustration','paid','network','runway','goal','why','name'], check:0},
-  problem:{t:'A problem to solve, no solution yet', d:'You know who struggles, and with what', scene:'problem', qs:['pintro','bring','customer','problem','situation','workaround','talked','whyMe','goal','name'], check:2},
-  idea:{t:'An idea, no customers yet', d:'You have a solution in mind', scene:'idea', qs:['pintro','bring','idea','customer','problem','workaround','diff','tried','type','goal','name'], check:3},
-  stuck:{t:'A business that feels stuck', d:'It has customers, but isn’t growing', scene:'stuck', qs:['pintro','bring','name','sells','customer','type','customers','revenue','stuckOn','stuckNote','unstuck','goal'], check:5}
+  none:{t:'No idea yet', d:'You haven’t picked a problem to solve yet', scene:'none', qs:['intro','think','knowAsk','know','passions','hunt','frustration','paid','network','runway','goal','why','name'], short:['intro','knowAsk','know','passions','hunt','frustration','paid','goal'], later:['network','runway','why','name'], check:0},
+  problem:{t:'A problem to solve, no solution yet', d:'You know who struggles, and with what', scene:'problem', qs:['pintro','bring','customer','problem','situation','workaround','talked','whyMe','goal','name'], short:['pintro','bring','customer','problem','workaround','talked','goal'], later:['situation','whyMe','name'], check:2},
+  idea:{t:'An idea, no customers yet', d:'You have a solution in mind', scene:'idea', qs:['pintro','bring','idea','customer','problem','workaround','diff','tried','type','goal','name'], short:['pintro','bring','idea','customer','problem','tried','goal'], later:['workaround','diff','name'], check:3},
+  stuck:{t:'A business that feels stuck', d:'It has customers, but isn’t growing', scene:'stuck', qs:['pintro','bring','name','sells','customer','type','customers','revenue','stuckOn','stuckNote','unstuck','goal'], short:['pintro','bring','sells','customer','customers','revenue','stuckOn','goal'], later:['unstuck','name'], check:5}
 };
+Object.values(PATHS).forEach(p => { p.full = p.qs; if (SHORT) p.qs = p.short; else p.later = []; });
+const PQ = () => ob && ob.only ? {t:'Add later', qs:[ob.only], check:0, later:[]} : PATHS[state.venture.start];
+const LATER_L = {network:['Who you can talk to', 'users-three'], runway:['How long you can give it', 'hourglass-medium'], why:['Why you’re doing this', 'compass'], name:['A name', 'tag'], situation:['When the problem bites', 'clock'], whyMe:['Why you', 'user-circle'], workaround:['What they do today', 'wrench'], diff:['Why they’d switch', 'arrows-left-right'], unstuck:['What you’ve tried', 'list-checks'], type:['Type of business', 'squares-four']};
+const laterLeft = () => { const v = state.venture, p = PATHS[v.start]; if (!p || !v.setup) return []; return (p.later || []).concat(v.typeGuessed ? ['type'] : []).filter(k => { const f = QS[k].f; return k === 'type' ? v.typeGuessed && !v.typeOk : !String(v[f] || '').trim() || (k === 'name' && v.noName); }); };
+function laterCard(){ const L = laterLeft(); if (!L.length) return '';
+  return '<section class="later"><div class="win later-w"><div class="sech">' + tile('plus') + '<div class="grow"><p class="cap">Add when you have a minute</p><h2>' + L.length + ' quick answer' + (L.length === 1 ? '' : 's') + ' Scout can use</h2></div></div><div class="row">'
+    + L.map(k => '<button class="chip" data-act="ob-laterq" data-k="' + k + '">' + ic(LATER_L[k][1], 'sm') + esc(LATER_L[k][0]) + (k === 'type' ? ': ' + esc(TYPES[state.venture.type] || '') + '?' : '') + '</button>').join('') + '</div></div></section>'; }
 const TALKED = [['0','No one yet','chats-circle'],['1-5','1 to 5 people','chats-circle'],['6-15','6 to 15 people','chats-circle'],['15+','More than 15','chats-circle']];
 const CUSTS = [['0','None yet','users-three'],['1-10','1 to 10','users-three'],['11-100','11 to 100','users-three'],['100+','More than 100','users-three']];
 const REVS = [['none','Nothing yet','coins'],['lt1k','Under £1,000','coins'],['1-10k','£1,000 to £10,000','coins'],['10k+','Over £10,000','coins']];
@@ -2690,7 +2710,7 @@ const QS = {
   idea:{f:'idea', scout:'As you’d tell a friend. A few lines, no pitch.', phs:['A tool that chases late invoices for freelancers','An app that finds allergy-safe restaurants nearby','Art workshops that fill quiet cafés'], scene:'notebook', q:'Describe your idea in a few lines', h:'As you would tell a friend. No pitch needed.', ph:'A simple tool that…', area:true, why:'Writing it down makes your assumptions visible, so you can test them before you build.'},
   sells:{f:'idea', scout:'What you sell, and what it does for people. One line is enough.', phs:['Booking software for small clinics','Meal prep for busy parents','Bookkeeping for freelancers'], scene:'sells', q:'What do you sell?', h:'The product or service, and what it does for people.', ph:'Booking software for small clinics', area:true, why:'A clear description of what you sell is the base for checking who buys it, and why.'},
   type:{f:'type', scene:'type', q:'What kind of venture is it?', h:'Pick the closest one. Each stage then adds notes for your kind of venture.', opts:Object.keys(TYPES).map(k => [k, TYPES[k], TYPE_IC[k]]), why:'Software, marketplaces, deep tech and services grow in different ways, so the advice differs too.'},
-  stuckOn:{f:'stuckOn', scene:'gauge', q:'Where does it feel stuck?', h:'Pick the closest. A quick check comes next.', opts:STUCK, why:'Naming where it stalls points to the gate that needs work. The quick check confirms it.'},
+  stuckOn:{f:'stuckOn', scene:'gauge', q:'Where does it feel stuck?', h:'Pick the closest, then say what happens.', opts:STUCK, why:'Naming where it stalls points to the gate that needs work. The quick check confirms it.'},
   goal:{f:'goal', scene:'steps', q:'What do you want this business to give you?', h:'Pick the closest. You can change it later.', opts:GOALS, why:'Your goal shapes the tips in every stage and the treasure at the end of your map. Not sure yet? You’ll follow the standard journey.'},
   name:{f:'name', scene:'name', q:'Give it a working name', h:'Only if you have one. You can change it any time.', scout:'Only if you have one. You can change it any time.', ph:'A name for now', why:'A working name makes it feel real and easier to track. It does not need to be final.'}
 };
@@ -2742,7 +2762,7 @@ function vidPP(){ const b = $('#vid [data-vact="pp"]'); if (b) { b.innerHTML = i
 function vidToggle(){ if (!V) return; if (!$('#vid .vid-end').hidden) return vidShow(0); if (V.play) { V.left = Math.max(300, V.left - (Date.now() - V.t0)); V.play = false; } else V.play = true; vidPP(); vidRun(); }
 function vidClose(){ const el = $('#vid'); if (V) clearTimeout(V.timer); const mv = el && el.querySelector('video'); if (mv) mv.pause(); if (el) el.remove(); document.body.classList.remove('vid-on'); const b = V && V.back; V = null; if (b && b.focus) try { b.focus({preventScroll:true}); } catch(e){} }
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-vact]'); if (!b || !V) return; const a = b.dataset.vact;
-  if (a === 'cont') { const go = !!(ob && ob.step === 'q' && (QS[PATHS[state.venture.start].qs[ob.i]] || {}).intro); vidClose(); if (go) obNext(); return; }
+  if (a === 'cont') { const go = !!(ob && ob.step === 'q' && (QS[PQ().qs[ob.i]] || {}).intro), cx = !!(ob && ob.step === 'ctx'); vidClose(); if (go) obNext(); else if (cx) { ob.step = 'pick'; obRender(); } return; }
   if (a === 'close') vidClose(); else if (V.mp4) return; else if (a === 'pp') vidToggle(); else if (a === 'again') { V.play = true; vidPP(); vidShow(0); } else if (a === 'next') { V.play = true; vidPP(); vidShow(V.i + 1); } else if (a === 'prev') { V.play = true; vidPP(); vidShow(V.i - 1); } });
 document.addEventListener('keydown', ev => { if (!V) return; if (ev.key === 'Escape') return vidClose(); if (V.mp4) return; if (false) vidClose(); else if (ev.key === ' ') { ev.preventDefault(); vidToggle(); } else if (ev.key === 'ArrowRight') vidShow(V.i + 1); else if (ev.key === 'ArrowLeft') vidShow(V.i - 1); });
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#ob [data-act="vid"]'); if (b) { ev.stopPropagation(); vidOpen(b.dataset.v); } }, true);
@@ -2750,12 +2770,18 @@ let ob = null;
 const fine = () => { try { return matchMedia('(pointer:fine)').matches; } catch(e){ return false; } };
 function obOpen(step){ ob = {step:step || 'welcome', i:0, gate:1, fromWelcome:step === 'welcome'}; document.body.classList.add('ob-open'); $('#ob').hidden = false; obRender(); }
 function obClose(){ clearTimeout(store.buildT); ob = null; document.body.classList.remove('ob-open'); $('#ob').hidden = true; $('#ob').innerHTML = ''; try { fabSync(); } catch(e){} }
-function obSteps(){ const p = PATHS[state.venture.start]; return p ? p.qs.length + (p.check ? 1 : 0) : 1; }
+function obSteps(){ const p = PQ(); return p ? p.qs.length + (p.check ? 1 : 0) : 1; }
 const WHY_KEY = 'startup-playbook-why-seen', whySeen = () => { try { return localStorage.getItem(WHY_KEY) === '1'; } catch(e){ return !!store.whySeen; } };
+/* The setup's key stages, as icons on one line (Phase 19). The current one glows; its segment fills as you go. */
+function msList(){ const v = state.venture; return ob && ob.only ? [] : v.start && v.start !== 'none' ? [['you', 'user-circle', 'About you'], ['check', 'list-checks', 'Quick check'], ['wnw', 'warning-circle', 'What’s not working'], ['path', 'map-trifold', 'Your path']] : [['you', 'user-circle', 'About you'], ['path', 'map-trifold', 'Your path']]; }
+function msAt(){ const s = ob ? ob.step : ''; return s === 'gate' ? 'check' : ['wnw', 'think', 'review'].includes(s) ? 'wnw' : ['place', 'build', 'done', 'first'].includes(s) ? 'path' : 'you'; }
+function msBar(done, total){ const L = msList(); if (!L.length) return '<span class="bar" aria-hidden="true"><i style="width:100%"></i></span>';
+  const at = Math.max(0, L.findIndex(x => x[0] === msAt())), p = ob && ob.step === 'q' ? PQ() : null, f = p ? Math.min(1, (ob.i + 1) / p.qs.length) : ob && ob.step === 'gate' ? Math.min(1, ob.gate / Math.max(1, pathFloor(state.venture))) : ob && ob.step === 'review' ? .6 : .3;
+  return '<div class="ms" role="progressbar" aria-label="Setup: ' + esc(L[at][2]) + ', step ' + (at + 1) + ' of ' + L.length + '" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + (at + 1) + '">' + L.map((x, i) => (i ? '<span class="ms-ln"><i style="width:' + (i < at ? 100 : i === at ? Math.round(f * 100) : 0) + '%"></i></span>' : '') + '<span class="ms-d' + (i < at ? ' done' : i === at ? ' on' : '') + '" title="' + esc(x[2]) + '">' + ic(i < at ? 'check' : x[1], 'sm') + (i === at ? '<b>' + esc(x[2]) + '</b>' : '') + '</span>').join('') + '</div>'; }
 function obTop(done, total, back, why){
   const fbB = '<button class="ib why-ic fb-ic" data-act="ob-why" aria-label="' + (why ? 'Why it matters, and feedback' : 'Feedback') + '" aria-expanded="false" aria-controls="why-pop">' + ic('chat-circle-text') + '</button>';
   return '<div class="ob-top">' + (why ? fbB : back ? '<button class="ib" data-act="ob-back" aria-label="Back">' + ic('arrow-left') + '</button>' + fbB : fbB)
-    + '<span class="bar" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + pct(done, total) + '%"></i></span>'
+    + msBar(done, total)
     + '<button class="ib" data-act="ob-later" aria-label="Finish later">' + ic('x') + '</button></div>'
     + '<div class="why-pop" id="why-pop" role="region" aria-label="' + (why ? 'Why it matters, and feedback' : 'Feedback') + '" hidden>' + (why ? '<p class="cap">' + ic('info', 'sm') + 'Why it matters</p><p>' + esc(why) + '</p><hr class="fb-hr">' : '') + fbForm() + '</div>';
 }
@@ -2766,6 +2792,11 @@ function obWelcome(){
     + '<picture class="hero"><source media="(min-width:900px)" srcset="/app/img/01-computer.webp"><img src="/app/img/01-computer.webp" alt="' + IMGALT.hero + '" decoding="async"></picture>'
     + '<div class="w-b"><p class="lede wl">Your clear path from your first idea to a growing business.</p>'
     + '<div class="ob-foot w-foot"><button class="btn primary" data-act="ob-go"><span class="spark"></span>Start</button><p class="cap">' + ic('clock', 'sm') + '3 to 10 minutes. Faster if you add your documents.</p><p class="cap">' + ic('lock-simple', 'sm') + where + '</p></div></div>';
+}
+function obCtx(){
+  return '<div class="ob-top"><span></span>' + msBar(0, 1) + '<button class="ib" data-act="ob-later" aria-label="Finish later">' + ic('x') + '</button></div>' + (VIDS.ctx && VIDS.ctx.mp4 ? vidCard('ctx') : pic('q_problem', 'band'))
+    + '<div class="stack intro-txt intro-p"><p class="cap">Before you start</p><h1 tabindex="-1">Every business starts with a problem</h1><p class="lede">Someone struggles with it. A business creates value by solving it, and people pay. So we start with the <em class="hl">problem</em>, not the idea: it stops you building something nobody needs.</p></div>'
+    + '<div class="ob-foot nav"><button class="btn" data-act="ob-back">' + ic('arrow-left', 'sm') + 'Back</button><button class="btn primary" data-act="ob-ctx"><span class="spark"></span>Next</button></div>';
 }
 function obPick(){
   const v = state.venture;
@@ -2806,7 +2837,7 @@ const isQ = k => !QS[k].intro && !QS[k].ask && !QS[k].info && !QS[k].bring;
 const obCount = p => p.qs.filter(isQ).length;
 const obNum = p => p.qs.slice(0, ob.i + 1).filter(isQ).length;
 function obQuestion(){
-  const v = state.venture, p = PATHS[v.start], qk = p.qs[ob.i], q = qOf(qk), val = v[q.f] || '', pre = !!((v.pref || {})[q.f] && String(val).trim());
+  const v = state.venture, p = PQ(), qk = p.qs[ob.i], q = qOf(qk), val = v[q.f] || '', pre = !!((v.pref || {})[q.f] && String(val).trim());
   if (q.f === 'type' && ob.typeFor !== ob.i) { ob.typeFor = ob.i; ob.typeOther = !!v.typeOther; ob.typeHit = v.typeOther ? v.type : null; }
   if (q.pintro) return obTop(0, obSteps(), false) + vidCard(v.start) + '<div class="stack intro-txt intro-p"><p class="cap">' + esc(p.t) + '</p><h1 tabindex="-1">' + PINTRO[v.start][0] + '</h1><p class="lede">' + PINTRO[v.start].slice(1).join(' ') + '</p></div>'
     + obNav('<button class="btn primary late" data-act="ob-next"><span class="spark"></span>Next</button>');
@@ -2827,12 +2858,13 @@ function obQuestion(){
   else if (q.list) field = '<div id="ob-sugg">' + suggHTML(q) + '</div><div class="lst" id="ob-list">' + listRows(q) + '</div>' + aiAskHTML(q) + (q.upload ? uploadHTML() : '');
   else if (q.area || pre || String(val).length > 38) field = '<textarea id="ob-in" rows="' + (q.area ? 3 : 1) + '"' + (q.area ? '' : ' data-one="1" enterkeyhint="next"') + ' aria-labelledby="ob-h" placeholder="' + esc(egPh(q)) + '">' + esc(val) + '</textarea>';
   else field = '<input type="text" id="ob-in" aria-labelledby="ob-h" enterkeyhint="next" autocomplete="off" placeholder="' + esc(egPh(q)) + '" value="' + esc(val) + '">';
+  if (q.f === 'stuckOn' && !ob.only) field += '<div class="follow" id="ob-follow2"' + (v.stuckOn ? '' : ' hidden') + '><p class="cap">' + ic('chat-circle-text', 'sm') + 'What happens when you try to move forward?</p><textarea id="ob-in3" rows="2" aria-label="What happens when you try to move forward?" placeholder="The last time it stalled, in a sentence or two">' + esc(v.stuckNote || '') + '</textarea></div>';
   if (q.f === 'name' && !isRunning()) field += '<button class="btn sm noname" data-act="ob-noname">' + ic('caret-right', 'sm') + 'I don’t have a name yet</button>';
   if (q.f === 'customer') field += '<p class="nudge" id="ob-nudge" aria-live="polite">' + esc(broadMsg(val)) + '</p>';
   if (q.f === 'why') field += '<details class="fx"><summary>' + ic('lightbulb', 'sm') + 'How other founders answered</summary><ul>' + FOUNDER_WHY.map(x => '<li><a href="' + x[2] + '" target="_blank" rel="noopener"><b>' + esc(x[0]) + '</b></a><span>' + esc(x[1]) + '</span></li>').join('') + '</ul><p class="cap">Their reasons were personal and specific. Yours can be too.</p></details>';
   if (q.f === 'why' && v.whyQ) field += '<div class="follow" id="ob-follow"><p class="cap">' + ic('brain', 'sm') + 'One level deeper</p><p class="fq" id="ob-fq">' + esc(v.whyQ) + '</p><textarea id="ob-in2" rows="2" aria-labelledby="ob-fq" placeholder="Your answer">' + esc(v.whyDeep || '') + '</textarea></div>';
   const top = obTop(ob.i, obSteps(), false, q.why) + (q.iki ? ikiSVG(q.iki) : pic(IMGN['q_' + p.qs[ob.i]] ? 'q_' + p.qs[ob.i] : IMGN[q.scene] && !STAGES.some(s => s.id === q.scene) ? q.scene : state.venture.start, 'band'));
-  const cap = q.iki ? IKI[q.iki] : 'Question ' + obNum(p) + ' of ' + obCount(p);
+  const cap = q.iki && !ob.only ? IKI[q.iki] : ob.only ? 'Add to your playbook' : 'Question ' + obNum(p) + ' of ' + obCount(p);
   return top + '<div class="stack">' + (q.iki ? '' : '<p class="cap">' + esc(cap) + '</p>') + '<h1 tabindex="-1" id="ob-h"' + (q.inputOnly ? ' class="h-sm"' : '') + '>' + esc(pre && QA[qk] ? QA[qk] : q.q) + '</h1>' + (q.inputOnly || q.scout || pre ? '' : '<p>' + esc(q.h) + '</p>') + '<div id="ob-scout">' + (q.scout && !pre ? scout(esc(q.scout)) : '') + '</div>' + (pre ? '<p class="pref" id="ob-pref">' + ic('pencil-simple', 'sm') + 'Scout filled this in from your material. Edit it freely, so it says exactly what you mean.</p>' : '') + '</div>' + field + obNav(null, true, midBtn(q, val));
 }
 const EV_SHORT = {
@@ -2956,18 +2988,18 @@ function listRows(q){
   return ob.list.map((x, i) => '<div class="lrow' + (x.trim() ? '' : ' empty') + '"><textarea rows="1" class="li-in" data-li="' + i + '" placeholder="' + esc(i === 0 && firstEmpty ? (((state.venture.sugg || {})[q.f] || []).length ? 'Type any additional ones here' : (q.ph1 || 'Type your first one here')) : (q.more || 'What else?')) + '" aria-label="' + esc(q.q) + ', item ' + (i + 1) + '" enterkeyhint="next" autocomplete="off">' + esc(x) + '</textarea>'
     + (x.trim() ? '<button class="ib" data-act="ob-li-del" data-i="' + i + '" aria-label="Remove item ' + (i + 1) + '">' + ic('x', 'sm') + '</button>' : '') + '</div>').join('');
 }
-const lq = () => ob.step === 'first' ? HUNTQ : QS[PATHS[state.venture.start].qs[ob.i]];
+const lq = () => ob.step === 'first' ? HUNTQ : QS[PQ().qs[ob.i]];
 const HUNTQ = {f:'frustration', q:'Problems you noticed', ph1:'Something that annoyed you, or someone you know', more:'Another one'};
 const EG_KEY = 'sp-eg-seen', egSeen = k => { try { return (JSON.parse(localStorage.getItem(EG_KEY) || '[]')).includes(k); } catch(e){ return false; } };
 function egMark(k){ try { const L = JSON.parse(localStorage.getItem(EG_KEY) || '[]'); if (!L.includes(k)) { L.push(k); localStorage.setItem(EG_KEY, JSON.stringify(L.slice(-80))); } } catch(e){} }
 function hintShow(kind){
-  const q = ob && ob.step === 'q' ? QS[PATHS[state.venture.start].qs[ob.i]] : null, box = $('#ob-scout'); if (!q || !box) return;
-  const mb = $('#ob .btn.mid'); if (mb) mb.classList.remove('pulse'); egMark(PATHS[state.venture.start].qs[ob.i]);
+  const q = ob && ob.step === 'q' ? QS[PQ().qs[ob.i]] : null, box = $('#ob-scout'); if (!q || !box) return;
+  const mb = $('#ob .btn.mid'); if (mb) mb.classList.remove('pulse'); egMark(PQ().qs[ob.i]);
   if (kind === 'stuck' && q.helpers) { ob.hk = ((ob.hk == null ? -1 : ob.hk) + 1) % (q.helpers.length + 1); box.innerHTML = ob.hk === q.helpers.length ? scout('Others wrote things like: ' + q.phs.map(esc).join(' · '), '', '', 'tip') : scout('Try this: <b>' + esc(q.helpers[ob.hk]) + '</b>', '', '', 'tip'); }
-  else { ob.eg = !ob.eg; box.innerHTML = ob.eg ? scout('For example: ' + q.phs.map(esc).join(' · '), '', '', 'tip') : (q.scout ? scout(esc(q.scout)) : ''); }
+  else { ob.eg = !ob.eg; box.innerHTML = ob.eg ? scout('Other founders wrote things like: ' + q.phs.map(esc).join(' · ') + '<br><span class="eg-own">Yours will be different. Write what’s true for you.</span>', '', '', 'tip') : (q.scout ? scout(esc(q.scout)) : ''); }
   showNew(box);
 }
-function idleArm(){ clearTimeout(store.idleT); const mb = $('#ob .btn.mid'); if (mb) mb.classList.remove('pulse'); if (!ob || ob.step !== 'q' || !mb || egSeen(PATHS[state.venture.start].qs[ob.i])) return; store.idleT = setTimeout(() => { const b = $('#ob .btn.mid'); if (b) b.classList.add('pulse'); }, 40000); }
+function idleArm(){ clearTimeout(store.idleT); const mb = $('#ob .btn.mid'); if (mb) mb.classList.remove('pulse'); if (!ob || ob.step !== 'q' || !mb || egSeen(PQ().qs[ob.i])) return; store.idleT = setTimeout(() => { const b = $('#ob .btn.mid'); if (b) b.classList.add('pulse'); }, 40000); }
 const AI_ASK = {
   passions:{n:6, w:'1 to 4 words', what:'causes, topics or activities this person might happily spend years working on', eg:'Adventure travel'},
   frustration:{n:6, w:'5 to 12 words', what:'specific, everyday problems or frustrations that people in their world (their fields, hobbies, communities) run into. Write each as a short concrete problem statement', eg:'Travellers waste hours finding somewhere with good wifi'},
@@ -2979,9 +3011,9 @@ function aiAskHTML(q){
   const own = ob.list.some(x => x.trim()), used = ((state.venture.aiN || {})[q.f] || 0), left = 2 - used;
   return '<div class="ai-ask" id="ob-ai" data-own="' + (own ? 1 : 0) + '">' + (left > 0 && own ? '<button class="btn sm ai" data-act="ob-ai">' + SCOUT_SVG + (used ? 'Ask Scout for more' : 'Ask Scout for ideas') + '</button>' : '') + '<p class="cap" id="ob-ai-st" aria-live="polite"></p></div>';
 }
-function aiRefresh(){ const box = $('#ob-ai'); if (!box || !ob) return; const own = ob.list.some(x => x.trim()) ? '1' : '0'; if (box.dataset.own !== own) box.outerHTML = aiAskHTML(QS[PATHS[state.venture.start].qs[ob.i]]); }
+function aiRefresh(){ const box = $('#ob-ai'); if (!box || !ob) return; const own = ob.list.some(x => x.trim()) ? '1' : '0'; if (box.dataset.own !== own) box.outerHTML = aiAskHTML(QS[PQ().qs[ob.i]]); }
 async function aiIdeas(b){
-  const q = QS[PATHS[state.venture.start].qs[ob.i]], spec = AI_ASK[q.f], v = state.venture, st = $('#ob-ai-st'), say = m => { if (st) st.textContent = m; };
+  const q = QS[PQ().qs[ob.i]], spec = AI_ASK[q.f], v = state.venture, st = $('#ob-ai-st'), say = m => { if (st) st.textContent = m; };
   if (!spec || !store.sample) return;
   if (((v.aiN || {})[q.f] || 0) >= 2) return;
   b.disabled = true; say('Scout is thinking…'); const st0 = $('#ob-ai-st'); if (st0) st0.innerHTML = '<span class="scout-think">' + scoutImg('thinking') + '</span>Scout is thinking…';
@@ -2991,7 +3023,7 @@ async function aiIdeas(b){
   let r;
   try { r = await store.sample.json(prompt, {modelTier:'default'}); }
   catch(e){ b.disabled = false; return say(e && e.code === 'rate_limited' ? 'Scout is busy right now. Try again in a minute.' : 'That didn’t work. Try again.'); }
-  if (!ob || ob.step !== 'q' || QS[PATHS[v.start].qs[ob.i]] !== q) return;
+  if (!ob || ob.step !== 'q' || QS[PQ().qs[ob.i]] !== q) return;
   const seen = new Set(have.map(x => x.toLowerCase())), ideas = (Array.isArray(r && r.ideas) ? r.ideas : []).filter(x => typeof x === 'string').map(x => x.replace(/\s+/g, ' ').trim().slice(0, 90)).filter(x => x && !seen.has(x.toLowerCase()) && (!spec.w || x.split(' ').length <= +spec.w.split(' ')[2] + 1)).slice(0, spec.n);
   b.disabled = false;
   if (!ideas.length) return say('No new ideas this time. Try again, or add more of your own.');
@@ -3158,7 +3190,7 @@ const optLabel = (f, val) => { if (val === 'other' && f === 'stuckOn') return (s
 function impState(){ if (!ob.imp) ob.imp = {phase:'form', files:[], url:state.venture.site || '', text:'', filled:[], failed:[]}; return ob.imp; }
 const impHas = m => m.files.length || /\S/.test(m.url) || m.text.trim().length > 20;
 function obBring(q){
-  const v = state.venture, p = PATHS[v.start], m = impState(), web = store.webOK;
+  const v = state.venture, p = PQ(), m = impState(), web = store.webOK;
   if (store.sample && web === undefined && !store.webAsk) { store.webAsk = true; Promise.resolve(store.sample.limits ? store.sample.limits() : null).then(l => { store.webOK = !!(l && l.webSearch); if (ob && ob.step === 'q' && QS[p.qs[ob.i]].bring && impState().phase === 'form') obRender(); }).catch(() => { store.webOK = false; }); }
   const top = obTop(ob.i, obSteps(), false, q.why);
   if (m.phase === 'busy') return top + '<div class="build imp-busy" role="status" aria-live="polite"><div class="scan">' + ['files', 'globe', 'note-pencil'].map((x, i) => '<span style="--i:' + i + '">' + ic(x) + '</span>').join('') + '</div><p class="cap">Scout is reading</p><p class="lede" id="ob-imp-st">Getting started…</p><span class="bbar slow"><i></i></span>' + quoteBox() + '<p class="cap ed" id="ob-imp-ed" hidden>' + ic('pencil-simple', 'sm') + 'You can edit everything afterwards, so Scout understands your business.</p></div>';
@@ -3172,13 +3204,14 @@ function obBring(q){
       + '<div class="ob-foot nav"><button class="btn" data-act="imp-again">' + ic('arrow-left', 'sm') + 'Add more</button><button class="btn primary" data-act="ob-next"><span class="spark"></span>Check them one by one</button></div>';
   }
   const chips = m.files.map((f, i) => '<span class="fchip">' + ic('file-arrow-up', 'sm') + '<span>' + esc(trunc(f.name, 28)) + '</span><button class="ib" data-act="imp-rm" data-i="' + i + '" aria-label="Remove ' + esc(f.name) + '">' + ic('x', 'sm') + '</button></span>').join('');
-  return top + pic('q_bring', 'band') + '<div class="stack"><h1 tabindex="-1" id="ob-h">Bring what you already have</h1>' + scout('Add what you have. It helps me design the right path and understand your business. Your ideas stay yours: I never share or sell them.') + '</div>'
+  return top + pic('q_bring', 'band') + '<div class="stack"><h1 tabindex="-1" id="ob-h">Bring what you already have</h1>' + scout('The fastest way: add a file or your website, and I’ll fill in your answers for you to check. Your ideas stay yours: I never share or sell them.') + '</div>'
+    + '<div class="bring-why"><span>' + ic('lightning', 'sm') + 'Faster</span><span>' + ic('target', 'sm') + 'Fits your business</span><span>' + ic('pencil-simple', 'sm') + 'You check every answer</span></div>'
     + '<div class="imp">'
-    + '<div class="impc"><div class="impt">' + tile('files') + '<div><b>Relevant files</b><span>e.g. CV, pitch deck, business plan</span></div><button class="btn sm" data-act="imp-pick">' + ic('file-arrow-up', 'sm') + (m.files.length ? 'Add' : 'Choose') + '</button></div>' + (chips ? '<div class="fchips">' + chips + '</div>' : '') + '<input type="file" id="ob-files" multiple accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden></div>'
+    + '<div class="impc rec"><div class="impt">' + tile('files') + '<div><b>Relevant files</b><span>e.g. CV, pitch deck, business plan</span></div><button class="btn sm" data-act="imp-pick">' + ic('file-arrow-up', 'sm') + (m.files.length ? 'Add' : 'Choose') + '</button></div>' + (chips ? '<div class="fchips">' + chips + '</div>' : '') + '<input type="file" id="ob-files" multiple accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden></div>'
     + '<div class="impc impw"><div class="impt">' + tile('globe') + '<div><b>Website</b>' + (web === false ? '<span>Not available here. Paste text from it below.</span>' : '') + '</div></div><input type="url" id="imp-url" inputmode="url" autocomplete="url" aria-label="Your website address" placeholder="Your website address" value="' + esc(m.url) + '"' + (web === false ? ' disabled' : '') + '></div>'
-    + '<div class="impc"><div class="impt">' + tile('note-pencil') + '<div><b>Optional notes</b><span>e.g. a description, an email to an investor</span></div></div><textarea id="imp-text" rows="2" aria-label="Paste anything about your business" placeholder="Paste anything about your business">' + esc(m.text) + '</textarea></div>'
+    + '<div class="impc"><div class="impt">' + tile('note-pencil') + '<div><b>Optional notes</b><span>e.g. a short description of your business</span></div></div><textarea id="imp-text" rows="2" aria-label="Paste anything about your business" placeholder="Paste anything about your business">' + esc(m.text) + '</textarea></div>'
     + '</div>' + (store.viaServer ? '<p class="cap priv">' + ic('lock-simple', 'sm') + 'Only the text is sent to Claude (Anthropic) to fill in your answers. The Startup Playbook doesn’t keep a copy.</p>' : '') + (m.err ? '<p class="nudge">' + esc(m.err) + '</p>' : '')
-    + '<div class="ob-foot nav"><button class="btn" data-act="ob-back">' + ic('arrow-left', 'sm') + 'Back</button><button class="btn primary" data-act="imp-go" id="imp-go"' + (impHas(m) ? '' : ' disabled') + '><span class="spark"></span>Fill in my answers</button><button class="tl skip" data-act="ob-skip">I’ll answer myself</button></div>';
+    + '<div class="ob-foot nav"><button class="btn" data-act="ob-back">' + ic('arrow-left', 'sm') + 'Back</button><button class="btn primary" data-act="imp-go" id="imp-go"' + (impHas(m) ? '' : ' disabled') + '><span class="spark"></span>Fill in my answers</button><button class="tl skip" data-act="ob-skip">No files yet? Answer yourself</button></div>';
 }
 /* Quotes checked against their sources on 26 Dec 2026 */
 const QUOTES = [
@@ -3201,7 +3234,7 @@ function impPrompt(p, docs){
     + '\n- "assumptions": up to 4 things that must be true for this business to work and are not yet proven, each as {"text":"…","impact":1-5,"uncertainty":1-5}.\n- "summary": one plain sentence describing the business, or null.\n\nReply with JSON only, in this shape: {"fields":{…},"evidence":{"s1-e0":"…"},"assumptions":[…],"summary":"…"}\n\n' + docs;
 }
 async function impRun(){
-  const m = impState(), v = state.venture, p = PATHS[v.start], sm = store.sample; if (!sm || !impHas(m)) return;
+  const m = impState(), v = state.venture, p = PQ(), sm = store.sample; if (!sm || !impHas(m)) return;
   m.phase = 'busy'; m.err = ''; m.failed = []; obRender(); quoteRun();
   const say = x => { const e = $('#ob-imp-st'); if (e) e.textContent = x; if (/^Filling/.test(x)) { const d = $('#ob-imp-ed'); if (d) d.hidden = false; } };
   let docs = '';
@@ -3233,12 +3266,13 @@ async function impRun(){
 }
 function obRender(){
   const el = $('#ob');
-  if (ob.step === 'q') { const key = PATHS[state.venture.start].qs[ob.i], q = QS[key]; if (q.list && ob.listFor !== key) { ob.listFor = key; ob.list = lines(state.venture[q.f]); const sg = ((state.venture.sugg || {})[q.f] || []).length; if (!ob.list.length || ob.list[ob.list.length - 1].trim()) ob.list.push(''); } }
+  if (ob.step === 'q' && !QS[PQ().qs[ob.i]]) ob.i = Math.max(0, Math.min(ob.i, PQ().qs.length - 1));
+  if (ob.step === 'q') { const key = PQ().qs[ob.i], q = QS[key]; if (q.list && ob.listFor !== key) { ob.listFor = key; ob.list = lines(state.venture[q.f]); const sg = ((state.venture.sugg || {})[q.f] || []).length; if (!ob.list.length || ob.list[ob.list.length - 1].trim()) ob.list.push(''); } }
   clearTimeout(store.buildT);
-  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'place' ? placeHTML() : obDone();
+  const h = ob.step === 'welcome' ? obWelcome() : ob.step === 'ctx' ? obCtx() : ob.step === 'pick' ? obPick() : ob.step === 'q' ? obQuestion() : ob.step === 'gate' ? obGate() : ob.step === 'build' ? obBuild() : ob.step === 'first' ? obFirst() : ob.step === 'wnw' ? wnwHTML() : ob.step === 'think' ? thinkHTML() : ob.step === 'review' ? reviewHTML() : ob.step === 'place' ? placeHTML() : obDone();
   clearInterval(store.huntT); if (ob.step === 'first' && ob.hunt > 0) store.huntT = setInterval(() => { const c = $('#hunt-clock'); if (!ob || !c) return clearInterval(store.huntT); if (ob.hp != null) return; const l = Math.max(0, ob.hunt - Date.now()); c.textContent = Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0'); if (!l) { clearInterval(store.huntT); c.textContent = 'Time’s up'; c.classList.add('up'); } }, 1000);
   if (ob.step === 'build') { const sl = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })(); store.buildT = setTimeout(() => { if (ob && ob.step === 'build') { ob.step = 'done'; obRender(); } }, sl ? 900 : 3400); }
-  el.innerHTML = '<div class="ob ob-in' + (ob.step === 'welcome' ? ' wel' : '') + (ob.step === 'q' && QS[PATHS[state.venture.start].qs[ob.i]].intro ? ' is-intro' : '') + '">' + h + '</div>';
+  el.innerHTML = '<div class="ob ob-in' + (ob.step === 'welcome' ? ' wel' : '') + (ob.step === 'q' && QS[PQ().qs[ob.i]].intro ? ' is-intro' : '') + '">' + h + '</div>';
   if (['pick', 'q', 'gate'].includes(ob.step)) { const a = state.venture.obAt || {}; if (a.step !== ob.step || a.i !== ob.i || a.gate !== ob.gate) { state.venture.obAt = {step:ob.step, i:ob.i, gate:ob.gate}; save(); } }
   clearInterval(store.wnwT); clearInterval(store.thT); if (ob.step === 'wnw') wnwTick(); if (ob.step === 'think') thinkTick();
   el.scrollTop = 0; growAll(el); store.obT = Date.now(); idleArm();
@@ -3248,7 +3282,8 @@ function obRender(){
   if (inp && fine()) inp.focus({preventScroll:true}); else if (h1) h1.focus({preventScroll:true});
 }
 function obNext(){
-  const p = PATHS[state.venture.start];
+  if (ob && ob.only) { const v = state.venture; if (ob.only === 'type') v.typeOk = true; if (ob.only === 'name' && v.name && v.name !== 'My business') v.noName = false; save(); obClose(); render(true); return; }
+  const p = PQ();
   if (ob.i < p.qs.length - 1) { ob.i++; ob.step = 'q'; while (QS[p.qs[ob.i]].needsAI && !store.sample && ob.i < p.qs.length - 1) ob.i++; }
   else if (p.check) { ob.step = 'gate'; ob.gate = 1; }
   else obFinish();
@@ -3256,6 +3291,7 @@ function obNext(){
 }
 function obFinish(){ const v = state.venture; v.setup = true; v.obAt = null; v.lockV = 1; v.placed = placedFrom(state); v.landed = Math.min(allStages() ? 6 : LOCK_FROM - 1, Math.max(pathFloor(v), v.placed + 1));
   if ((v.start === 'problem' || v.start === 'idea') && (v.problem || '').trim()) { const pre = (v.customer || '').trim() ? v.customer.trim() + ': ' : '', F = lines(v.frustration), add = lines(v.problem).map(x => pre + x).filter(p => !F.some(x => x.toLowerCase() === p.toLowerCase())); if (add.length) v.frustration = add.concat(F).join('\n'); }
+  if (!v.type && (v.start === 'idea' || v.start === 'stuck') && (v.idea || v.customer)) { v.typeGuessed = true; typeGuess([v.idea, v.customer].filter(Boolean).join('. ')).then(k => { if (!state.venture.type) { state.venture.type = k; save(); } }); }
   autoTicks(); save(); store.lvl = levelOf(); ob.step = v.start && v.start !== 'none' ? 'wnw' : 'build'; }
 const WNW_WHY = 'Naming what isn’t working, in your own words, shows where to start. Often the real problem sits underneath the ones you notice first.';
 const wnwClock = () => { const w = ob && ob.w; if (!w || !w.t0) return '5:00'; const l = Math.max(0, 300000 - (Date.now() - w.t0)); return l ? Math.floor(l / 60000) + ':' + String(Math.floor(l / 1000) % 60).padStart(2, '0') : 'Time’s up'; };
@@ -3330,25 +3366,29 @@ function obAction(act, b){
   if (['ob-next', 'ob-opt', 'ob-path', 'ob-skip', 'ob-gate', 'ob-first', 'ob-noname'].includes(act) && Date.now() - (store.obT || 0) < 350) return;
   if (act === 'cele-close') return celeClose();
   if (act === 'cele-go') { celeClose(); location.hash = b.dataset.to; return; }
+  if (act === 'ob-laterq') { dictStop(); if (ob) obClose(); obOpen('q'); ob.only = b.dataset.k; ob.i = 0; obRender(); return; }
   if (act === 'ob-again') { dictStop(); if (ob) obClose(); obOpen('pick'); return; }
   if (!ob && act !== 'ob-start') return;
   const v = state.venture;
   if (act === 'ob-start') { if (!v.setup && v.obAt) obResume(); else obOpen('pick'); }
-  else if (act === 'ob-go') { ob.step = 'pick'; obRender(); }
+  else if (act === 'ob-go') { ob.step = 'ctx'; obRender(); }
+  else if (act === 'ob-ctx') { ob.step = 'pick'; obRender(); }
   else if (act === 'ob-soon') soonOpen(LOCK_FROM, true);
   else if (act === 'ob-later') { if (ob.step === 'welcome') v.setup = true; save(); obClose(); render(); }
   else if (act === 'ob-path') { v.start = b.dataset.path; save(); ob.step = 'q'; ob.i = 0; obRender(); }
-  else if (act === 'ob-opt') { const q = QS[PATHS[v.start].qs[ob.i]];
+  else if (act === 'ob-opt') { const q = QS[PQ().qs[ob.i]];
     if (OTH[q.f]) { othMark(false); const w = $('#ob-other'); if (w) w.hidden = true; }
     if (q.f === 'type') { ob.typeOther = false; ob.typeHit = null; delete v.typeOther; }
-    v[q.f] = b.dataset.v; if (v.pref) delete v.pref[q.f]; save(); optMark(b); const i0 = ob.i; setTimeout(() => { if (ob && ob.step === 'q' && ob.i === i0) obNext(); }, 420); }
+    v[q.f] = b.dataset.v; if (v.pref) delete v.pref[q.f]; save(); optMark(b); const i0 = ob.i;
+    if (q.f === 'stuckOn' && !ob.only) { const w = $('#ob-follow2'); if (w) { w.hidden = false; const ta = $('#ob-in3'); if (ta) ta.focus({preventScroll:true}); showNew(w); } return; }
+    setTimeout(() => { if (ob && ob.step === 'q' && ob.i === i0) obNext(); }, 420); }
   else if (act === 'ob-skip') obNext();
   else if (act === 'imp-pick') { const f = $('#ob-files'); if (f) f.click(); }
   else if (act === 'imp-rm') { impState().files.splice(+b.dataset.i, 1); obRender(); }
   else if (act === 'imp-go') impRun();
   else if (act === 'imp-again') { impState().phase = 'form'; obRender(); }
   else if (act === 'ob-next') {
-    const q = ob.step === 'q' ? QS[PATHS[v.start].qs[ob.i]] : null, a = (v.why || '').trim();
+    const q = ob.step === 'q' ? QS[PQ().qs[ob.i]] : null, a = (v.why || '').trim();
     if (q && q.f === 'type' && ob.typeOther && !ob.typeHit) {
       const inp = $('#ob-other-in'), tx = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
       if (!tx) { if (inp) inp.focus(); return; }
@@ -3392,14 +3432,17 @@ function obAction(act, b){
   else if (act === 'ob-hunt-done') { ob.hunt = -1; listSave(); obRender(); }
   else if (act === 'ob-li-del') { ob.list.splice(+b.dataset.i, 1); if (!ob.list.length || ob.list[ob.list.length - 1].trim()) ob.list.push(''); listSave(); listRedraw(); }
   else if (act === 'ob-upload') { const f = $('#ob-file'); if (f) f.click(); }
+  else if (act === 'ob-back' && ob.only) { obClose(); render(true); return; }
   else if (act === 'ob-back') {
-    if (ob.step === 'q') { const qs = PATHS[v.start].qs; if (ob.i > 0) { ob.i--; while (ob.i > 0 && QS[qs[ob.i]].needsAI && !store.sample) ob.i--; } else ob.step = 'pick'; }
-    else if (ob.step === 'gate') { if (ob.gate > 1) ob.gate--; else { ob.step = 'q'; ob.i = PATHS[v.start].qs.length - 1; } }
+    if (ob.step === 'q') { const qs = PQ().qs; if (ob.i > 0) { ob.i--; while (ob.i > 0 && QS[qs[ob.i]].needsAI && !store.sample) ob.i--; } else ob.step = 'pick'; }
+    else if (ob.step === 'gate') { if (ob.gate > 1) ob.gate--; else { ob.step = 'q'; ob.i = PQ().qs.length - 1; } }
+    else if (ob.step === 'pick' && ob.fromWelcome) { ob.step = 'ctx'; }
+    else if (ob.step === 'ctx') { ob.step = 'welcome'; ob.fromWelcome = true; }
     else if (ob.step === 'pick') { ob.step = 'welcome'; ob.fromWelcome = true; }
     obRender();
   }
   else if (act === 'ob-gate') {
-    const p = PATHS[v.start], fl = pathFloor(v), full = STAGES.slice(0, ob.gate).every(evFull);
+    const p = PQ(), fl = pathFloor(v), full = STAGES.slice(0, ob.gate).every(evFull);
     if (ob.gate < fl - 1 || (full && ob.gate < p.check)) ob.gate++; else obFinish();
     obRender();
   }
@@ -3417,14 +3460,15 @@ $('#ob').addEventListener('input', ev => {
   if (t.classList.contains('rv-t') && ob && ob.w) { ob.w.edits[t.dataset.k] = t.value.replace(/\n/g, ' '); grow(t); return; }
   if (t.classList.contains('li-in') && ob) { const i = +t.dataset.li, was = (ob.list[i] || '').trim(); ob.list[i] = t.value.replace(/\n/g, ' '); listSave(); grow(t); idleArm(); if (ob.step === 'first') { const hc = $('#ob .hunt-t .cap'); if (hc) { const n = lines(state.venture.frustration).length; hc.textContent = n + ' noted so far'; } } if (!was !== !t.value.trim() || (t.value.trim() && i === ob.list.length - 1)) { if (i === ob.list.length - 1 && t.value.trim() && ob.list.length < 20) ob.list.push(''); listRedraw(i); } if (ob.step === 'q') aiRefresh(); return; }
   if ((t.id === 'imp-url' || t.id === 'imp-text') && ob) { const m = impState(); if (t.id === 'imp-url') m.url = t.value; else { m.text = t.value; grow(t); } const g = $('#imp-go'); if (g) g.disabled = !impHas(m); return; }
+  if (t.id === 'ob-in3' && ob) { state.venture.stuckNote = t.value.slice(0, 600); save(); grow(t); return; }
   if (t.id === 'ob-in2' && ob) { state.venture.whyDeep = t.value; save(); grow(t); return; }
-  if (t.id === 'ob-other-in' && ob) { const q = QS[(PATHS[state.venture.start] || {qs:[]}).qs[ob.i]] || {}, O2 = OTH[q.f], has = !!t.value.trim(), v = state.venture; if (!O2) return;
+  if (t.id === 'ob-other-in' && ob) { const q = QS[(PQ() || {qs:[]}).qs[ob.i]] || {}, O2 = OTH[q.f], has = !!t.value.trim(), v = state.venture; if (!O2) return;
     if (q.f === 'type') { ob.typeOther = has; if (ob.typeHit) { ob.typeHit = null; const r = $('#ob-other-r'); if (r) r.innerHTML = ''; } if (has) v.typeOther = t.value.slice(0, 120); }
     else { if (has) { v[q.f] = 'other'; v[O2.fld] = t.value.slice(0, 160); if (v.pref) delete v.pref[q.f]; } else if (v[q.f] === 'other') v[q.f] = ''; }
-    othMark(has); save(); return; }
+    othMark(has); if (q.f === 'stuckOn') { const w = $('#ob-follow2'); if (w && has) w.hidden = false; } save(); return; }
   if (t.id !== 'ob-in' || !ob) return;
   if (t.dataset.one && /\n/.test(t.value)) t.value = t.value.replace(/\n+/g, ' ');
-  const q = QS[PATHS[state.venture.start].qs[ob.i]]; state.venture[q.f] = t.value; if (state.venture.pref && state.venture.pref[q.f]) { delete state.venture.pref[q.f]; const pb = $('#ob-pref'); if (pb) pb.remove(); } save();
+  const q = QS[PQ().qs[ob.i]]; state.venture[q.f] = t.value; if (state.venture.pref && state.venture.pref[q.f]) { delete state.venture.pref[q.f]; const pb = $('#ob-pref'); if (pb) pb.remove(); } save();
   if (q.f === 'customer') { const n = $('#ob-nudge'); if (n) n.textContent = broadMsg(t.value); }
   if (t.tagName === 'TEXTAREA') grow(t);
 });
@@ -3442,7 +3486,7 @@ function celebrate(L){
 function celeClose(){ $('#cele').hidden = true; $('#cele').innerHTML = ''; if (!ob) document.body.classList.remove('ob-open'); }
 $('#cele').addEventListener('click', ev => { if (ev.target.id === 'cele') celeClose(); });
 const ideaEmpty = d => { const v = d.venture; return !(v.name || v.customer || v.problem || v.idea || v.know || v.start || v.passions || v.paid) && !Object.values(d.progress.evidence).some(Boolean) && !Object.values(d.progress.actions).some(Boolean) && !d.assumptions.items.length && !d.experiments.items.length; };
-function obResume(){ const v = state.venture, a = v.obAt || {}, p = PATHS[v.start]; obOpen('pick'); ob.fromWelcome = true;
+function obResume(){ const v = state.venture, a = v.obAt || {}, p = PQ(); obOpen('pick'); ob.fromWelcome = true;
   if (a.step === 'q' && p && a.i >= 0 && a.i < p.qs.length) { ob.step = 'q'; ob.i = a.i; }
   else if (a.step === 'gate' && p && p.check) { ob.step = 'gate'; ob.gate = Math.max(1, Math.min(p.check, a.gate || 1)); }
   obRender(); }
