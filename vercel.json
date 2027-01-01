@@ -25,5 +25,10 @@
       "source": "/startup-playbook",
       "destination": "/"
     }
-  ]
+  ],
+  "functions": {
+    "api/claude.js": {
+      "maxDuration": 60
+    }
+  }
 }

@@ -1,6 +1,6 @@
 // The Startup Playbook: a small server that lets the app ask Claude on Vercel.
 // Needs the environment variable ANTHROPIC_API_KEY (set it in Vercel > Settings > Environment Variables).
-// Optional: CLAUDE_MODEL (default claude-sonnet-5-6), CLAUDE_MODEL_QUICK (default claude-haiku-5-5),
+// Optional: CLAUDE_MODEL (default claude-sonnet-5-5), CLAUDE_MODEL_QUICK (default claude-haiku-5-5),
 // HOURLY_LIMIT (requests per access code per hour, default 40).
 // Access: a tester's access code, or a paying subscriber's Supabase sign-in (see _billing.js).
 const crypto = require('crypto');
@@ -9,7 +9,8 @@ const londonToday = () => new Date().toLocaleDateString('en-CA', {timeZone:'Euro
 function codeState(h){ if (!Object.prototype.hasOwnProperty.call(CODES, h)) return ''; const e = CODES[h]; return !e || londonToday() <= e ? 'ok' : 'expired'; }
 const B = require('./_billing.js');
 
-const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-6';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+const FALLBACK = 'claude-sonnet-5-5'; // used if the model named in CLAUDE_MODEL doesn't exist
 const MODEL_QUICK = process.env.CLAUDE_MODEL_QUICK || 'claude-haiku-5-5';
 const LIMIT = +process.env.HOURLY_LIMIT || 40;
 const MAX_PROMPT = 40000;
@@ -61,13 +62,14 @@ module.exports = async (req, res) => {
   const messages = toMessages(body.input);
   if (!messages) return send(res, 400, {code:'bad_request'});
   const web = !!body.webSearch;
-  const req0 = {model:body.tier === 'quick' ? MODEL_QUICK : MODEL, max_tokens:web ? 3000 : 2000, messages};
+  const req0 = {model:body.tier === 'quick' ? MODEL_QUICK : MODEL, max_tokens:web ? 6000 : 5000, messages};
   if (web) req0.tools = [{type:'web_search_20250305', name:'web_search', max_uses:3}];
   try {
     let msgs = messages, text = '', sources = [];
     for (let turn = 0; turn < 3; turn++) {
       const r = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', headers:{'x-api-key':process.env.ANTHROPIC_API_KEY, 'anthropic-version':'2023-06-01', 'content-type':'application/json'}, body:JSON.stringify(Object.assign({}, req0, {messages:msgs}))});
       const d = await r.json();
+      if (!r.ok && r.status === 404 && req0.model !== FALLBACK) { console.error('anthropic model not found', req0.model); req0.model = FALLBACK; turn--; continue; }
       if (!r.ok) { const busy = r.status === 429 || r.status === 529; console.error('anthropic', r.status, d && d.error); return send(res, busy ? 429 : 502, {code:busy ? 'rate_limited' : 'upstream', message:'Claude could not answer right now.'}); }
       (d.content || []).forEach(b => {
         if (b.type === 'text') text += b.text;
