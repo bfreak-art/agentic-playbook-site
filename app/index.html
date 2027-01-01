@@ -105,7 +105,8 @@ html:not(.sp-open) body{overflow:hidden}
       // Phase 27: each code keeps its own work on this device. If this code was used here before, put its work back and reload.
       var ws = null; try { ws = JSON.parse(localStorage.getItem('sp-ws-' + spSha(norm(i.value)).slice(0, 16)) || 'null'); } catch(e) {}
       try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {}
-      if (ws && ws.keys) { try { Object.keys(ws.keys).forEach(function(k){ if (ws.keys[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, ws.keys[k]); }); localStorage.removeItem('sp-ws-' + spSha(norm(i.value)).slice(0, 16)); } catch(e) {} location.replace(location.pathname); return; }
+      if (ws && ws.keys) { try { Object.keys(ws.keys).forEach(function(k){ if (ws.keys[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, ws.keys[k]); }); localStorage.removeItem('sp-ws-' + spSha(norm(i.value)).slice(0, 16)); } catch(e) {} }
+      if (/^https?:$/.test(location.protocol)) { try { localStorage.removeItem('sp-ws-at'); } catch(e) {} html.classList.add('sp-open'); location.replace(location.pathname + location.hash); return; }
       window.spGate.end = endOf(i.value); window.spGate.expired = ''; html.classList.add('sp-open'); er.textContent=''; }
     else if (endOf(i.value) !== null) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} window.spGate.expired = endOf(i.value); er.textContent = ''; if (window.spGateExpired) window.spGateExpired(); }
     else { er.textContent = 'That code doesn\u2019t work. Check it, or ask Jakub for a new one.'; }
@@ -410,6 +411,12 @@ a.stat:hover{filter:brightness(1.12)}
 .trow{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 0;color:var(--fg);text-decoration:none}
 .trow:hover .ft>span:first-child{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:5px}
 .trow .car{transform:none}
+.tile.on{background:#FF8B45!important}.tile.on .ic{fill:var(--ink)}.tile.on .ic .t{fill:var(--ink);opacity:.3}
+.lib-f{display:flex;gap:6px;align-items:center}.lib-f .chip{flex:none;justify-content:center;padding:0 14px;min-height:40px}.lib-f .chip.n{flex:1 1 0;min-width:34px;max-width:64px;padding:0;font-variant-numeric:tabular-nums}
+.lib-f .chip[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.lib-g+.lib-g{margin-top:6px;padding-top:8px;border-top:1px solid var(--gline)}.lib-h{padding:8px 0 2px}
+details.fold>summary>.pill{max-width:46%;min-width:0;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:28px}details.fold>summary>.ft{min-width:96px}
+.v-sent{flex-direction:row;align-items:flex-start;gap:12px}.v-sent .lede{flex:1;min-width:0}.v-sent-b{flex:none;width:40px!important;height:40px!important}.v-sent-b .ic{width:20px;height:20px}
 .meta-row .pill .ic{width:16px;height:16px}
 .meta-row .pill{white-space:normal;text-align:left}
 .iconline{display:flex;gap:10px;align-items:flex-start;color:var(--text)}
@@ -1171,7 +1178,8 @@ body.ob-open #fb-fab,body.vid-on #fb-fab,body.fb-on #fb-fab{display:none}
 .logo-s{flex:none;width:56px;height:56px;border-radius:16px;border:1.5px dashed rgba(236,230,218,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:.7rem;cursor:pointer;overflow:hidden;background:rgba(255,255,255,.03)}
 .logo-s:hover,.logo-s:focus-within{border-color:var(--ember);color:var(--bone)}
 .logo-s.has{border:0;background:#fff}
-.logo-s img{width:100%;height:100%;object-fit:contain}
+.logo-s img{width:100%;height:100%;object-fit:cover}
+button.logo-s{padding:0;font:inherit}.logo-w{position:relative;flex:none}.logo-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:6;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:var(--lift);box-shadow:var(--shadow);min-width:150px}.logo-pop .chip{justify-content:flex-start}
 .logo-s.lg{width:64px;height:64px}
 .v-name{display:flex;align-items:flex-end;gap:14px}.v-name label.f{flex:1}
 /* Phase 12: map */
@@ -1315,6 +1323,82 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
 .acbk-c .btn{width:100%;justify-content:center}
 .acbk .btn.primary .ic,.acp .ac-book .ic{fill:currentColor}.acbk .btn.primary .ic .t,.acp .ac-book .ic .t{fill:currentColor;opacity:.2}
 .acp .ac-book{width:100%;justify-content:center;text-decoration:none}
+/* Phase 28: the roadmap path */
+.rm-head .rm-hn{display:flex;align-items:center;gap:10px;min-width:0}
+.rm-head h1{min-width:0;flex:1;font-size:clamp(1.3rem,5vw,1.8rem);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.rm-av{flex:none;width:40px;height:40px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(236,230,218,.14);color:var(--bone);font-size:1.05rem}
+.rm-av img{width:100%;height:100%;object-fit:cover;background:#fff}
+.rm-head .rm-ed{width:38px;height:38px;flex:none}.rm-head .rm-ed .ic{width:19px;height:19px}
+.rm-hs{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.rm-hs .ft{display:flex;flex-direction:column;min-width:0}.rm-hs b{font-weight:500;color:var(--bone)}
+.rm-head .pill.lvl{align-self:flex-start}
+.rm{position:relative;display:flex;flex-direction:column;gap:16px;padding:6px 0 18px}
+.rm-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+#rm-l0{fill:none;stroke:url(#rm-fade);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 13}
+#rm-l1{fill:none;stroke:#FF8B45;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,139,69,.5))}
+.rm-start,.rm-end{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rm-end b{font-weight:500;color:var(--bone);max-width:280px}
+.rm-u{position:relative;display:flex;flex-direction:column;gap:10px;border-radius:26px;padding:10px 0 14px;border:1px solid transparent}
+.rm-u.u-done{background:linear-gradient(180deg,rgba(255,139,69,.16),rgba(255,139,69,.05));border-color:rgba(255,139,69,.3)}
+.rm-bn{position:relative;z-index:3;display:flex;align-items:center;gap:12px;margin:0 4px;padding:12px 12px 12px 14px;border-radius:20px;background:rgba(20,28,62,.92);border:1px solid var(--gline);box-shadow:0 10px 28px rgba(2,4,14,.35)}
+.rm-bn h2{font-size:1.12rem}.rm-bn .cap{font-size:.8rem}
+.rm-bi{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(236,230,218,.08)}.rm-bi .ic{width:23px;height:23px}
+.rm-pc{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--bone);flex:none}
+.rm-ib{width:38px!important;height:38px!important;flex:none}.rm-ib .ic{width:20px;height:20px}
+.rm-u.u-done .rm-bn{background:linear-gradient(135deg,#FF9A5C,#FF8B45);border-color:transparent;color:var(--ink);--fg:var(--ink)}
+.rm-u.u-done .rm-bn h2,.rm-u.u-done .rm-bn .cap{color:var(--ink)}.rm-u.u-done .rm-bn .cap{opacity:.72}.rm-u.u-done .rm-bi{background:rgba(11,16,38,.14)}.rm-u.u-done .rm-bn .ic{fill:var(--ink)}.rm-u.u-done .rm-ib{background:rgba(11,16,38,.12);border-color:rgba(11,16,38,.2)}
+.rm-u.u-now .rm-bn{border-color:rgba(255,139,69,.65);background:radial-gradient(120% 140% at 0% 0%,rgba(255,139,69,.28),transparent 60%),rgba(20,28,62,.94)}
+.rm-u.u-now .rm-bi{background:#FF8B45}.rm-u.u-now .rm-bi .ic{fill:var(--ink)}
+.rm-u.u-gap .rm-bi{box-shadow:inset 0 0 0 2px #F2C46D}
+.rm-u.u-off .rm-bn,.rm-u.u-soon .rm-bn{background:rgba(14,20,46,.92);color:var(--ash)}.rm-u.u-off .rm-bn h2,.rm-u.u-soon .rm-bn h2{color:var(--ash)}
+.rm-ns{list-style:none;margin:0;padding:8px 0 2px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rm-n{position:relative;z-index:2;transform:translateX(calc(var(--x,0) * min(76px, 19vw)))}
+.rm-b{position:relative;width:62px;height:62px;border-radius:50%;border:0;display:grid;place-items:center;font:500 1.2rem/1 inherit;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--bone);background:#26336A;box-shadow:0 5px 0 rgba(3,6,20,.55),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s ease,box-shadow .15s ease}
+span.rm-b{cursor:default}
+.rm-b .ic{width:28px;height:28px;fill:currentColor}.rm-b .ic .t{opacity:0}.rm-bi .ic .t{opacity:.25}
+.rm-b:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(3,6,20,.55)}
+.rm-start .rm-b{width:48px;height:48px;background:rgba(236,230,218,.12);color:var(--bone)}.rm-start .rm-b .ic{width:22px;height:22px}
+.rm-end .rm-b{width:70px;height:70px;border-radius:22px;background:#26336A;color:#F2C46D}.rm-end.got .rm-b{background:linear-gradient(135deg,#FFC36B,#FF8B45);color:var(--ink)}
+.rm-n.d .rm-b{background:linear-gradient(180deg,#FFA36B,#FF8B45);color:var(--ink);box-shadow:0 5px 0 #B8581C,0 0 0 4px rgba(255,139,69,.16)}
+.rm-n.c .rm-b{width:74px;height:74px;background:linear-gradient(180deg,#FFA36B,#FF8B45);color:var(--ink);box-shadow:0 6px 0 #B8581C,0 0 0 7px rgba(255,139,69,.22),0 0 34px rgba(255,139,69,.55);animation:rmGlow 2.4s ease-in-out infinite}
+.rm-n.c .rm-b .ic{width:32px;height:32px}.rm-n.c .rm-b span{font-size:1.5rem}
+@keyframes rmGlow{50%{box-shadow:0 6px 0 #B8581C,0 0 0 11px rgba(255,139,69,.12),0 0 44px rgba(255,139,69,.7)}}
+.rm-go{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 12px;border-radius:12px;background:var(--bone);color:#C2571A;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px rgba(2,4,14,.35);animation:rmBob 1.8s ease-in-out infinite;pointer-events:none}
+.rm-go::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--bone)}
+@keyframes rmBob{50%{transform:translate(-50%,-4px)}}
+.rm-n.c.pop .rm-b{animation:rmPop .7s cubic-bezier(.3,1.6,.5,1),rmGlow 2.4s ease-in-out .7s infinite}
+@keyframes rmPop{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.rm-n.g .rm-b{background:#2A3160;color:#F2C46D;box-shadow:0 5px 0 rgba(3,6,20,.55),inset 0 0 0 3px #F2C46D}
+.rm-n.a .rm-b{background:#26336A;color:rgba(236,230,218,calc(.9 - var(--f,0) * .5));box-shadow:0 5px 0 rgba(3,6,20,.55),inset 0 0 0 3px rgba(255,139,69,calc(.55 - var(--f,0) * .55));opacity:calc(1 - var(--f,0) * .45)}
+.rm-n.l .rm-b,.rm-n.s .rm-b{background:#1B2347;color:rgba(236,230,218,.34);box-shadow:0 4px 0 rgba(3,6,20,.5);opacity:.6}
+.rm-n.k-read .rm-b{width:52px;height:52px}.rm-n.k-read .rm-b .ic{width:24px;height:24px}
+.rm-n.k-gate .rm-b{border-radius:22px;width:68px;height:68px}.rm-n.k-gate.c .rm-b{width:76px;height:76px}
+.rm-n.k-as .rm-b,.rm-n.k-fork .rm-b{width:56px;height:56px;border-radius:18px}
+.rm-say{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:3;white-space:nowrap;padding:6px 12px;border-radius:12px;background:var(--lift);color:var(--bone);font-size:.82rem;box-shadow:0 8px 20px rgba(2,4,14,.4)}
+.rm-cw{list-style:none;position:relative;z-index:3;align-self:stretch;margin-top:-2px}
+.rm-card{position:relative;background:rgba(20,28,62,.96)!important;padding-top:20px}
+.rm-card::before{content:'';position:absolute;top:-9px;left:calc(50% + var(--x,0) * min(76px, 19vw) - 9px);width:18px;height:18px;transform:rotate(45deg);background:inherit;border-left:1px solid var(--gline);border-top:1px solid var(--gline)}
+.rm-card.now{border-color:rgba(255,139,69,.7)!important;box-shadow:0 0 0 1px rgba(255,139,69,.25),0 18px 44px rgba(2,4,14,.45)}
+.rm-card.now::before{border-color:rgba(255,139,69,.7)}
+.rm-card h2{padding-right:44px}.rm-card .rm-cap{margin-bottom:-4px}
+.rm-x{position:absolute!important;top:12px;right:12px;width:36px!important;height:36px!important}.rm-x .ic{width:18px;height:18px}
+.rm-card section{display:flex;flex-direction:column;gap:12px}
+.rm-card .rps{gap:6px}.rm-card .rps .rp{flex:1 1 0}
+.rm-info{margin:0 4px}.rm-bn+.rm-info{margin-top:-2px}
+.rm-u>section{margin:0 4px;position:relative;z-index:3}
+.rm-info{position:relative;z-index:3}
+.rm-n.x .rm-b{background:#2A3160;color:rgba(236,230,218,.6);box-shadow:0 5px 0 rgba(3,6,20,.55),inset 0 0 0 2px rgba(255,139,69,.35)}
+/* Phase 28: the tracks tab */
+.trk4{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:760px){.trk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trk-c h2{font-size:1.2rem}.trk-now{color:var(--bone);font-size:1.02rem;margin-top:-6px}
+.trk-c.none .trk-now{color:var(--ash)}
+.trk-dots{display:flex;gap:5px;margin-top:6px}.trk-dots i{width:22px;height:6px;border-radius:3px;background:rgba(236,230,218,.14)}
+.trk-dots i.on{background:rgba(255,139,69,.45)}.trk-dots i.on.done{background:#FF8B45}.trk-dots i.now{box-shadow:0 0 0 2px var(--bone)}.trk-dots i.no{background:rgba(236,230,218,.06)}
+.trk-all summary{padding:6px 0;min-height:40px}.trk-all .trk li.now{color:var(--bone)}
+.trk-rh{min-height:60px}
+@media (min-width:760px){.rm{width:100%;max-width:660px;margin-inline:auto}.rm-n{transform:translateX(calc(var(--x,0) * 96px))}.rm-card::before{left:calc(50% + var(--x,0) * 96px - 9px)}}
+
 </style>
 
 <header class="top">
@@ -1336,7 +1420,7 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
 <footer class="foot wrap"><span class="cap credit">Icons: Phosphor (MIT)</span></footer>
 <nav class="tabs" aria-label="Sections"><div class="tb">
   <a href="#roadmap" data-tab="roadmap"><span data-ic="map-trifold"></span>Roadmap</a>
-  <a href="#stage-1" data-tab="stage"><span data-ic="steps"></span>Stage</a>
+  <a href="#tracks" data-tab="tracks"><span data-ic="arrows-split"></span>Tracks</a>
   <a href="#tests" data-tab="tests"><span data-ic="flask"></span>Tests</a>
   <a href="#library" data-tab="library"><span data-ic="books"></span>Library</a>
   <a href="#venture" data-tab="venture"><span data-ic="lightbulb"></span>Venture</a>
@@ -1508,7 +1592,55 @@ function loadLocal(){
     return true;
   } catch(e){ ideas = {}; useIdea(null); return false; }
 }
-function saveLocal(){ if (window.__spOut) return true; try { localStorage.setItem('startup-playbook-v1', JSON.stringify({active:activeId, ideas})); return true; } catch(e){ return false; } }
+function saveLocal(){ if (window.__spOut) return true; try { localStorage.setItem('startup-playbook-v1', JSON.stringify({active:activeId, ideas})); csTouch(); return true; } catch(e){ return false; } }
+/* ---------- Phase 28: your access code is your login ----------
+   Work is saved online under the code (api/ws.js), so the same code opens the same work on any device.
+   When two devices both changed something, the most recent edit wins. Until the online store is connected,
+   the server says so and work stays in this browser as before. */
+const CS_AT = 'sp-ws-at';
+const csCode = () => { try { return localStorage.getItem('sp-access-code') || ''; } catch(e){ return ''; } };
+const csKeys = () => AC_KEYS.filter(k => k !== 'sp-access-code').concat(['sp-eg-seen', 'startup-playbook-other-sent', 'sp-rm-day']);
+const csOn = () => { try { return /^https?:$/.test(location.protocol) && !window.__spOut && !!csCode() && !Object.keys(localStorage).some(k => /^sp-auth/.test(k)); } catch(e){ return false; } };
+function csSnap(){ const o = {}; csKeys().forEach(k => { let v = null; try { v = localStorage.getItem(k); } catch(e){} o[k] = v; }); return o; }
+function csApply(keys){ const K = csKeys(); Object.keys(keys || {}).forEach(k => { if (!K.includes(k)) return; try { if (keys[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, keys[k]); } catch(e){} }); }
+const csBase = () => { try { return +(localStorage.getItem(CS_AT) || 0); } catch(e){ return 0; } };
+const csSetBase = at => { try { localStorage.setItem(CS_AT, String(at)); } catch(e){} };
+async function csCall(body, ms, keep){ const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 6000);
+  try { const r = await fetch('/api/ws', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({code:csCode()}, body)), signal:c.signal, keepalive:!!keep}); const d = await r.json().catch(() => ({})); return {s:r.status, d}; }
+  catch(e){ return {s:0, d:{}}; } finally { clearTimeout(t); } }
+async function csPull(live){
+  if (!csOn()) { store.cloud = ''; return false; }
+  store.csPulled = Date.now();
+  const r = await csCall({op:'get'}, live ? 6000 : 3500);
+  if (r.s === 503) { store.cloud = 'off'; return false; }
+  if (r.s !== 200) { if (!live) store.cloud = r.s ? '' : 'fail'; return false; }
+  store.cloud = 'on';
+  const at = +r.d.at || 0, base = csBase(), dirty = store.csLast != null && JSON.stringify(csSnap()) !== store.csLast;
+  if (r.d.keys && at > base && !(dirty && (store.csEdit || 0) > at)) { csApply(r.d.keys); csSetBase(at); store.csLast = JSON.stringify(csSnap()); store.csEdit = 0; return true; }
+  if (store.csLast == null) store.csLast = r.d.keys && at === base ? JSON.stringify(csSnap()) : '';
+  if (!r.d.keys || dirty || base > at) { store.csEdit = store.csEdit || Date.now(); csPushSoon(400); }
+  return false;
+}
+let csT = 0, csBusy = false;
+function csPushSoon(ms){ if (store.cloud !== 'on') return; clearTimeout(csT); csT = setTimeout(() => csPush(), ms == null ? 2500 : ms); }
+async function csPush(keep, force){
+  if (store.cloud !== 'on' || !csOn()) return; if (csBusy) return csPushSoon(1500);
+  const snap = csSnap(), js = JSON.stringify(snap); if (js === store.csLast && !force) return;
+  const at = store.csEdit || Date.now(); csBusy = true;
+  const r = await csCall({op:'put', at, base:csBase(), keys:snap, force:!!force}, 9000, keep && js.length < 60000); csBusy = false;
+  if (r.s === 200) { csSetBase(at); if (JSON.stringify(csSnap()) === js) { store.csLast = js; store.csEdit = 0; } else csPushSoon(); return; }
+  if (r.s === 409 && r.d.keys) { if (at > (+r.d.at || 0)) return csPush(false, true);
+    csApply(r.d.keys); csSetBase(+r.d.at || 0); store.csLast = JSON.stringify(csSnap()); store.csEdit = 0; if (!ob) location.reload(); return; }
+  if (r.s === 503) store.cloud = 'off';
+}
+const csTouch = () => { if (store.cloud !== 'on') return; store.csEdit = Date.now(); csPushSoon(); };
+setInterval(() => { if (store.cloud !== 'on' || document.hidden || store.csLast == null) return; if (JSON.stringify(csSnap()) !== store.csLast) { if (!store.csEdit) store.csEdit = Date.now(); csPushSoon(600); } }, 15000);
+document.addEventListener('visibilitychange', async () => {
+  if (store.cloud !== 'on') return;
+  if (document.hidden) { clearTimeout(csT); if (store.csLast != null && JSON.stringify(csSnap()) !== store.csLast) { if (!store.csEdit) store.csEdit = Date.now(); csPush(true); } return; }
+  if (Date.now() - (store.csPulled || 0) < 20000 || ob) return;
+  if (await csPull(true)) location.reload();
+});
 async function initStore(){
   try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(s => { store.sample = s || null; const u = document.getElementById('ob-upl'); if (u && s) u.hidden = false; }).catch(() => {}); else serverSample(); } catch(e){}
   let db = null, user = null, id = null;
@@ -1547,8 +1679,8 @@ async function initStore(){
       if (changed) softRender();
     }, () => { clearTimeout(slow); goLocal(); });
   } else {
-    store.mode = 'local'; const ok = loadLocal();
-    store.localNote = ok ? 'Progress is kept in this browser only.' : 'Changes are not saved in this view.';
+    store.mode = 'local'; await csPull(); const ok = loadLocal();
+    store.localNote = !ok ? 'Changes are not saved in this view.' : store.cloud === 'on' ? '' : store.cloud === 'fail' ? 'Offline. Your work is kept here and saved online when you reconnect.' : 'Progress is kept in this browser only.';
     setStatus(store.localNote); render(); maybeOnboard();
   }
 }
@@ -1725,12 +1857,21 @@ document.getElementById('app').addEventListener('keydown', ev => { if ((ev.key =
 /* ---------- views ---------- */
 const ARCS = '<svg class="arcs" viewBox="0 0 150 150" aria-hidden="true"><circle cx="120" cy="30" r="30"/><circle cx="120" cy="30" r="60"/><circle cx="120" cy="30" r="90"/></svg>';
 /* An optional logo (Phase 12): picked from the device, shrunk to 160 px and kept with the idea. */
-const logoSlot = big => { const v = state.venture; return '<label class="logo-s' + (v.logo ? ' has' : '') + (big ? ' lg' : '') + '" title="' + (v.logo ? 'Change your logo' : 'Add a logo (optional)') + '"><input type="file" accept="image/*" data-logo hidden>' + (v.logo ? '<img src="' + esc(v.logo) + '" alt="Your logo">' : ic('image', 'sm') + '<span>Logo</span>') + '</label>'; };
+/* Phase 28: logos saved before this were fitted inside the square with empty sides; crop those to fill it, once */
+function logoFix(){ const v = state.venture; if (!v.logo || v.logoSq || store.logoFixing) return; store.logoFixing = true; const im = new Image();
+  im.onload = () => { store.logoFixing = false; try { const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const a = D[(y * W + i) * 4 + 3]; if (a > 12) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < 0) { v.logoSq = 1; return save(); } const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    if (bw >= W - 2 && bh >= H - 2) { v.logoSq = 1; return save(); }
+    const side = Math.min(bw, bh), sx = x0 + (bw - side) / 2, sy = y0 + (bh - side) / 2, S = 240, o = document.createElement('canvas'); o.width = o.height = S; o.getContext('2d').drawImage(c, sx, sy, side, side, 0, 0, S, S);
+    let d = o.toDataURL('image/webp', .86); if (!/^data:image\/webp/.test(d)) d = o.toDataURL('image/png'); v.logo = d; v.logoSq = 1; save(); const yy = window.scrollY; render(); window.scrollTo(0, yy); } catch(e){ v.logoSq = 1; save(); } };
+  im.onerror = () => { store.logoFixing = false; }; im.src = v.logo; }
+const logoSlot = big => { const v = state.venture; if (v.logo && big) return '<span class="logo-w"><button class="logo-s has lg" data-act="logo-menu" aria-haspopup="menu" aria-expanded="' + !!store.logoMenu + '" aria-label="Your logo: replace or remove"><img src="' + esc(v.logo) + '" alt="Your logo"></button>' + (store.logoMenu ? '<span class="logo-pop" role="menu"><label class="chip" role="menuitem"><input type="file" accept="image/*" data-logo hidden>' + ic('image', 'sm') + 'Replace</label><button class="chip" role="menuitem" data-act="logo-del">' + ic('trash', 'sm') + 'Remove</button></span>' : '') + '</span>'; return '<label class="logo-s' + (v.logo ? ' has' : '') + (big ? ' lg' : '') + '" title="' + (v.logo ? 'Change your logo' : 'Add a logo (optional)') + '"><input type="file" accept="image/*" data-logo hidden>' + (v.logo ? '<img src="' + esc(v.logo) + '" alt="Your logo">' : ic('image', 'sm') + '<span>Logo</span>') + '</label>'; };
 function logoRead(file){
   if (!file || !/^image\//.test(file.type)) return;
   const url = URL.createObjectURL(file), im = new Image();
-  im.onload = () => { const S = 160, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), k = Math.min(S / im.width, S / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, (S - w) / 2, (S - h) / 2, w, h); URL.revokeObjectURL(url);
-    let d = c.toDataURL('image/webp', .86); if (!/^data:image\/webp/.test(d)) d = c.toDataURL('image/png'); state.venture.logo = d; save(); const y = window.scrollY; render(); window.scrollTo(0, y); };
+  im.onload = () => { const S = 240, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), k = Math.max(S / im.width, S / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, (S - w) / 2, (S - h) / 2, w, h); URL.revokeObjectURL(url);
+    let d = c.toDataURL('image/webp', .86); if (!/^data:image\/webp/.test(d)) d = c.toDataURL('image/png'); state.venture.logo = d; state.venture.logoSq = 1; store.logoMenu = false; save(); const y = window.scrollY; render(); window.scrollTo(0, y); };
   im.onerror = () => URL.revokeObjectURL(url); im.src = url;
 }
 function ideaHead(){
@@ -2081,7 +2222,7 @@ function skAction(act, b){
   else return false;
   return true;
 }
-function viewRoadmap(){
+function viewRoadmapOld(){
   const cur = currentStage();
   let out = skToggle(false) + '<section class="duo">' + ideaHead() + nowCard() + '</section>' + laterCard();
   out += '<section class="mapduo"><div id="map-sec"><div class="sech">' + tile('map-trifold') + '<h2 class="grow">Your journey</h2><span class="pill lvl">' + ic('steps', 'sm') + levelLabel(levelOf()) + '</span></div>' + mapHTML() + '</div>'
@@ -2226,7 +2367,7 @@ function prText(p){
   return 'I’m a founder and I’d like your help with my business.\n\nAbout my business:\n' + L.join('\n') + (more.length ? '\n' + more.join('\n') : '') + '\n\nWhat I need:\n' + p.task + '\n\n' + PR_RULES;
 }
 function prRow(k){ const p = PR_AT[k]; if (!p) return ''; const u = (state.venture.prUsed || {})[p.id];
-  return '<button class="lrow2 spr' + (u ? ' used' : '') + '" data-act="pr-open" data-id="' + p.id + '"><span class="spr-i">' + ic('sparkle', 'sm') + '</span><span class="ft"><span>Scout prompt: ' + esc(p.t) + '</span><span class="fs">' + (u ? 'Copied. Use it again any time' : 'Copy into Claude, ChatGPT or Gemini') + '</span></span>' + ic(u ? 'check' : 'caret-right', 'sm') + '</button>'; }
+  return '<button class="lrow2 spr' + (u ? ' used' : '') + '" data-act="pr-open" data-id="' + p.id + '"><span class="spr-i">' + ic('sparkle', 'sm') + '</span><span class="ft"><span>Scout prompt: ' + esc(p.t) + '</span><span class="fs">' + (u ? 'Copied. Use it again any time' : 'Copy to your preferred AI model') + '</span></span>' + ic(u ? 'check' : 'caret-right', 'sm') + '</button>'; }
 const PR_AI = [['Claude', 'https://claude.ai/new'], ['ChatGPT', 'https://chatgpt.com/'], ['Gemini', 'https://gemini.google.com/app']];
 function prOpen(id){
   const p = prById(id); if (!p) return; prClose();
@@ -2247,12 +2388,12 @@ document.addEventListener('click', ev => { const b = ev.target.closest && ev.tar
   const a = b.dataset.pr;
   if (a === 'close') prClose();
   else if (a === 'copy') { const p = prById(b.dataset.id); if (!p) return; copyText(prText(p), b); const v = state.venture; v.prUsed = Object.assign({}, v.prUsed, {[p.id]:Date.now()}); save();
-    const r = document.querySelector('.spr[data-id="' + p.id + '"]'); if (r) { r.classList.add('used'); const fs = r.querySelector('.fs'); if (fs) fs.textContent = 'Copied. Use it again any time'; } } });
+    document.querySelectorAll('.spr[data-id="' + p.id + '"]').forEach(r => { r.classList.add('used'); const fs = r.querySelector('.fs'); if (fs && !r.closest('.prl')) fs.textContent = 'Copied. Use it again any time'; }); } });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#prs')) prClose(); });
 function prLibrary(){
   const cur = currentStage(), open = PR.filter(p => +p.at.slice(1, 2) <= cur.n), later = PR.length - open.length;
-  return '<section id="lib-pr"><div class="sech">' + tile('sparkle') + '<div class="grow"><p class="cap">Copy into Claude, ChatGPT or Gemini</p><h2>Scout prompts</h2></div><span class="pill">' + open.length + ' of ' + PR.length + '</span></div>'
-    + '<div class="win list prl">' + open.map(p => prRow(p.at).replace('Scout prompt: ', '').replace(/<span class="fs">[^<]*/, '<span class="fs">Stage ' + p.at.slice(1, 2) + ((state.venture.prUsed || {})[p.id] ? ' · Copied' : ''))).join('') + '</div>'
+  return '<section id="lib-pr"><div class="sech">' + tile('sparkle') + '<div class="grow"><h2>Scout prompts</h2><p class="cap">Copy to your preferred AI model</p></div><span class="pill">' + open.length + ' of ' + PR.length + '</span></div>'
+    + '<div class="win list prl">' + open.map(p => prRow(p.at).replace('Scout prompt: ', '').replace(/<span class="fs">[^<]*/, '<span class="fs">' + esc(p.g))).join('') + '</div>'
     + (later ? '<p class="cap">' + later + ' more open as you reach later stages.</p>' : '') + '</section>';
 }
 function practiseHTML(ids){
@@ -2380,14 +2521,16 @@ function toolFacts(t){ return '<dl><div><dt>Use when</dt><dd>' + esc(up(t.use)) 
 function libRows(){
   const q = libQ.trim().toLowerCase();
   const ids = Object.keys(TOOLS).filter(id => stageOpen(stageById(TOOLS[id].s)) && (libFilter === 'all' || (libFilter === 'ws' ? !!toolUpdated(id) : TOOLS[id].s === libFilter)) && (!q || (TOOLS[id].n + ' ' + TOOLS[id].b + ' ' + TOOLS[id].use).toLowerCase().includes(q)));
-  return ids.length ? ids.map(id => { const t = TOOLS[id]; return '<a class="trow" href="#tool-' + id + '">' + tile(TOOL_ICON[id] || 'wrench', 'sm') + '<span class="ft"><span>' + esc(t.n) + '</span><span class="fs">Stage ' + t.s.slice(1) + ' · ' + wsLabel(id) + '</span></span>' + (toolUpdated(id) ? '<span class="pill">In use</span>' : '') + ic('caret-right', 'sm car') + '</a>'; }).join('') : '<p class="cap" style="padding:16px 0">' + (libFilter === 'ws' ? 'No tools in use yet. Open any tool to start.' : 'No tool matches that search.') + '</p>';
+  const row = id => { const t = TOOLS[id], u = !!toolUpdated(id); return '<a class="trow' + (u ? ' used' : '') + '" href="#tool-' + id + '"' + (u ? ' aria-label="' + esc(t.n) + ', in use"' : '') + '>' + tile(TOOL_ICON[id] || 'wrench', 'sm' + (u ? ' on' : '')) + '<span class="ft"><span>' + esc(t.n) + '</span><span class="fs">' + wsLabel(id) + '</span></span>' + ic('caret-right', 'sm car') + '</a>'; };
+  if (!ids.length) return '<p class="cap" style="padding:16px 0">' + (libFilter === 'ws' ? 'No tools in use yet. Open any tool to start.' : 'No tool matches that search.') + '</p>';
+  return STAGES.map(st => { const L = ids.filter(id => TOOLS[id].s === st.id); return L.length ? '<div class="lib-g"><p class="cap lib-h">Stage ' + st.n + ' · ' + esc(st.name) + '</p>' + L.map(row).join('') + '</div>' : ''; }).join('');
 }
 function toolHTML(id){ const t = TOOLS[id]; return '<div class="tool"><div class="sech">' + tile(TOOL_ICON[id] || 'wrench', 'lg') + '<div class="grow"><p class="cap">Stage ' + t.s.slice(1) + ' tool</p><h2>' + esc(t.n) + '</h2></div></div><p>' + esc(t.b) + '</p>' + toolFacts(t) + wsLink(id, true) + '</div>'; }
 function viewLibrary(){
   if (libFilter === null) { const c = currentStage(); libFilter = Object.values(TOOLS).some(x => x.s === c.id) ? c.id : 'all'; }
   return '<section id="lib-top"><div class="sech">' + tile('books', 'lg') + '<div class="grow"><p class="cap">' + Object.keys(TOOLS).filter(id => stageOpen(stageById(TOOLS[id].s))).length + ' tools so far, by stage</p><h1>Tool library</h1></div></div>'
     + '<input type="search" id="lib-q" placeholder="Search tools" aria-label="Search tools" value="' + esc(libQ) + '">'
-    + '<div class="row">' + [['all','All'],['ws','In use']].concat(STAGES.filter(s => stageOpen(s) && Object.values(TOOLS).some(x => x.s === s.id)).map(s => [s.id, 'Stage ' + s.n])).map(f => '<button class="chip" data-act="lib-filter" data-f="' + f[0] + '" aria-pressed="' + (libFilter === f[0]) + '">' + f[1] + '</button>').join('') + '</div></section>'
+    + '<div class="lib-f" role="group" aria-label="Show tools">' + [['all','All'],['ws','In use']].concat(STAGES.filter(s => stageOpen(s) && Object.values(TOOLS).some(x => x.s === s.id)).map(s => [s.id, String(s.n), 'Stage ' + s.n])).map(f => '<button class="chip' + (f[2] ? ' n' : '') + '" data-act="lib-filter" data-f="' + f[0] + '" aria-pressed="' + (libFilter === f[0]) + '"' + (f[2] ? ' aria-label="' + f[2] + '"' : '') + '>' + f[1] + '</button>').join('') + '</div></section>'
     + '<section><div class="win list" id="lib-list">' + libRows() + '</div></section>' + prLibrary();
 }
 function issuesFold(){ const I = state.venture.issues || [];
@@ -2397,11 +2540,13 @@ function viewVenture(){
   const area = (f, label) => '<label class="f">' + label + '<textarea id="v-' + f + '" data-v="' + f + '" rows="3">' + esc(v[f] || '') + '</textarea></label>';
   const sel = (f, label, opts) => '<label class="f">' + label + '<select id="v-' + f + '" data-v="' + f + '">' + opts.map(o => '<option value="' + o[0] + '"' + ((v[f] || '') === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
   const inp = (f, label, ph) => '<label class="f">' + label + '<input type="text" id="v-' + f + '" data-v="' + f + '" value="' + esc(v[f] || '') + '" placeholder="' + esc(ph || '') + '"></label>';
-  return '<section><div class="sech">' + tile('lightbulb', 'lg') + '<div class="grow"><p class="cap">Only you can see this</p><h1>My venture</h1></div></div>'
+  logoFix(); const L = laterLeft();
+  return '<section><div class="sech">' + tile('lightbulb', 'lg') + '<div class="grow"><p class="cap">Only you can see this</p><h1>My venture</h1></div>' + (ventureStarted() ? '<button class="chip" data-act="ob-again">' + ic('arrow-counter-clockwise', 'sm') + 'Set up again</button>' : '') + '</div>'
+    + (L.length ? scout(L.length === 1 ? 'One thing about your business is still missing. It takes a minute.' : 'A few things about your business are still missing. ' + L.length + ' quick questions.', '<div class="row"><button class="btn primary sm" data-act="ob-later-all"><span class="spark"></span>Answer ' + (L.length === 1 ? 'it' : L.length + ' questions') + '</button></div>', 'v-later', 'tip') : '')
     + (v.draft ? '<div class="win tint"><p>Drafted from the description you gave. Check every line and change anything that is not how you would say it.</p><div class="row"><button class="btn" data-act="dismiss-draft">I have checked it</button></div></div>' : '')
-    + '<div class="win"><div class="v-name">' + logoSlot(true) + inp('name','Working name','A name you can change later') + '</div>' + (v.logo ? '<div class="row"><button class="tl" data-act="logo-del">' + ic('trash', 'sm') + 'Remove logo</button></div>' : '<p class="cap">Tap Logo to add one. Optional.</p>') + '</div></section>'
-    + '<section><div class="sech">' + tile('note-pencil') + '<h2>The problem in one sentence</h2></div><div class="win light"><p class="lede" id="v-sentence">' + sentenceHTML() + '</p></div>'
-    + '<div class="win"><div class="grid2">' + inp('customer','Customer (plural)','e.g. Freelance designers') + inp('problem','Struggle with','The problem, in their words') + inp('situation','When','The situation in which it bites') + inp('workaround','Today they','What they do instead') + '</div></div></section>'
+    + '<div class="win"><div class="v-name">' + logoSlot(true) + inp('name','Working name','A name you can change later') + '</div></div></section>'
+    + '<section><div class="sech">' + tile('note-pencil') + '<h2 class="grow">The problem in one sentence</h2></div><div class="win light v-sent"><p class="lede" id="v-sentence">' + sentenceHTML() + '</p><button class="ib v-sent-b" data-act="v-sent" aria-expanded="' + !!store.vSent + '" aria-label="' + (store.vSent ? 'Done editing' : 'Edit the sentence') + '">' + ic(store.vSent ? 'check' : 'pencil-simple') + '</button></div>'
+    + (store.vSent ? '<div class="win"><div class="grid2">' + inp('customer','Customer (plural)','e.g. Freelance designers') + inp('problem','Struggle with','The problem, in their words') + inp('situation','When','The situation in which it bites') + inp('workaround','Today they','What they do instead') + '</div></div>' : '') + '</section>'
     + '<section><div class="win list">'
     + fold('v-start', 'compass', 'Your starting point', v.start && PATHS[v.start] ? esc(PATHS[v.start].t) : '', sel('start', 'Where you started', [['', 'Not set']].concat(Object.keys(PATHS).map(k => [k, PATHS[k].t]))) + sel('goal', 'Your goal', [['', 'Not set']].concat(GOALS.map(o => [o[0], o[1]])))
         + area('know', 'What you know well, one per line') + area('passions', 'What you are passionate about, one per line') + area('paid', 'What people could pay you for, one per line') + area('network', 'Who you can reach, one per line') + inp('frustration', 'What keeps going wrong', 'e.g. ' + QS.frustration.ph)
@@ -2414,8 +2559,179 @@ function viewVenture(){
     + '</div>' + '<div class="row"><button class="tl" data-act="ask-del-idea" data-id="' + activeId + '">' + ic('trash', 'sm') + 'Delete this idea</button></div>' + '</section>';
 }
 
+/* ---------- Phase 28: the roadmap as one long path, like units and lessons.
+   All six stages with their steps, a reading stop and a gate. Done is orange, the current step is open
+   at the top of the screen, and the way ahead fades to grey. On the first visit of the day the orange
+   line draws itself from the start to where you are. ---------- */
+const RM_DAY = 'sp-rm-day', RM_X = [0, .62, 1, .62, 0, -.62, -1, -.62];
+const rmToday = () => new Date().toLocaleDateString('en-CA');
+function rmNodes(s){
+  const L = (s.actions || []).map((a, i) => ({k:s.id + '-a' + i, kind:'step', i}));
+  if (s.id === 's1' && showAssumptions()) L.push({k:'as-s1', kind:'as'});
+  if (s.fork) L.push({k:'fork', kind:'fork'});
+  L.push({k:'read-' + s.id, kind:'read'});
+  if (s.evidence) L.push({k:'gate-' + s.id, kind:'gate'});
+  return L;
+}
+function rmFocus(){
+  if (mapAll()) return '';
+  const cur = currentStage(), i = (cur.actions || []).findIndex((a, j) => !state.progress.actions[cur.id + '-a' + j]);
+  return i >= 0 ? cur.id + '-a' + i : 'gate-' + cur.id;
+}
+const rmStage = (s, cur) => !stageOpen(s) ? 'soon' : passed(s) ? 'done' : s.id === cur.id ? 'now' : s.n < cur.n ? 'gap' : 'off';
+function rmSt(s, nd, sst, focus){
+  if (nd.k === focus) return 'c';
+  if (sst === 'soon') return 's'; if (sst === 'off') return 'l';
+  const v = state.venture, done = nd.kind === 'step' ? !!state.progress.actions[nd.k] : nd.kind === 'gate' ? passed(s) : nd.kind === 'fork' ? v.funding === 'bootstrap' || v.funding === 'raise' : nd.kind === 'as' ? state.assumptions.items.filter(a => (a.text || '').trim()).length >= 3 : sst === 'done';
+  return done ? 'd' : sst === 'gap' ? 'g' : sst === 'done' ? 'x' : 'a';
+}
+function rmLabel(s, nd){
+  if (nd.kind === 'step') { const a = actView(nd.k, s.actions[nd.i]); return 'Stage ' + s.n + ', step ' + (nd.i + 1) + ': ' + a.t; }
+  return {gate:'Stage ' + s.n + ' gate: prove it', read:'Stage ' + s.n + ': worth reading', as:'Your assumptions', fork:'The funding fork'}[nd.kind];
+}
+function rmNode(s, nd, st, f, j){
+  const inner = nd.kind === 'step' ? (st === 'd' ? ic('check') : '<span>' + (nd.i + 1) + '</span>') : ic({gate:st === 'd' ? 'seal-check' : 'flag-checkered', read:'book-open-text', as:'list-numbers', fork:'arrows-split'}[nd.kind]);
+  const lab = rmLabel(s, nd) + ({d:', done', c:', now', g:', a gap to fill', x:', skipped', l:', locked', s:', coming soon'}[st] || '');
+  return '<li class="rm-n ' + st + ' k-' + nd.kind + '" style="--x:' + RM_X[j % 8] + (f ? ';--f:' + f.toFixed(2) : '') + '"><button class="rm-b" data-act="rm-open" data-k="' + nd.k + '" data-s="' + s.n + '" aria-label="' + esc(lab) + '" aria-expanded="' + (store.rmOpenK === nd.k) + '">' + inner + '</button>'
+    + (st === 'c' ? '<span class="rm-go" aria-hidden="true">' + (nd.kind === 'gate' ? 'Gate' : 'Now') + '</span>' : '') + '</li>';
+}
+function stepBody(sid, i, a0){
+  const k = sid + '-a' + i, on = !!state.progress.actions[k], a = actView(k, a0), ok = sid + '-o' + i, ph = ACT_OUT[k];
+  return (a.how ? '<p class="how"><b>' + esc(a.how) + '</b> ' + esc(a.d) + '</p>' : '<p>' + esc(a.d) + '</p>') + (a.list ? '<ul class="plain">' + a.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+    + (a.tools && a.tools.length ? practiseHTML(a.tools) : '') + prRow(k) + (a.go ? '<div class="row"><a class="tl" href="#' + a.go[0] + '">' + esc(a.go[1]) + '</a></div>' : '')
+    + (k === 's1-a7' ? '<p class="note">Your assumptions list is the next stop on your path.</p>' : '')
+    + (['s1-a1', 's1-a3', 's1-a4'].includes(k) ? '<a class="btn sm pnb-go" href="#problems">' + ic('notebook', 'sm') + (k === 's1-a4' ? 'Score them in your Problem Notebook' : 'Open your Problem Notebook') + '</a>' : '')
+    + (TK_STEP[k] ? '<a class="btn sm pnb-go" href="#talks">' + ic('chats-circle', 'sm') + TK_STEP[k] + '</a>' : '')
+    + '<label class="f out"><span>' + ic('pencil-simple', 'sm') + 'Your result</span><textarea id="nt-' + ok + '" data-note="' + ok + '" rows="2" placeholder="' + esc(ph ? 'e.g. ' + ph : 'What you did, and what you found') + '">' + esc(state.progress.notes[ok] || '') + '</textarea></label>'
+    + '<div class="row">' + (on ? '<span class="done-l">' + ic('check', 'sm') + 'Done</span><button class="tl" data-act="act-done" data-id="' + k + '">Mark as not done</button>' : '<button class="btn primary" data-act="act-done" data-id="' + k + '"><span class="spark"></span>Mark as done</button>') + '</div>';
+}
+function readFolds(s){
+  return '<div class="wr">' + learnFold(s) + thinkFold(s.id, s.think)
+    + fold(s.id + '-stop', 'signpost', s.stopLabel || 'Pivot or stop when', '', '<ul class="plain">' + s.stop.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' + (s.stopNote ? '<p>' + esc(s.stopNote) + '</p>' : ''))
+    + fold(s.id + '-mistakes', 'warning', 'Common mistakes', String(s.mistakes.length), '<ul class="plain">' + s.mistakes.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>')
+    + fold(s.id + '-time', 'timer', 'Time-box and rhythm', esc(s.time), '<p>' + esc(s.timeNote) + '</p><p><span class="cap">Repeats</span><br>' + esc(s.repeats) + '</p><div class="row"><a class="tl" href="#tracks">' + ic('arrows-split', 'sm') + 'What runs alongside</a></div>')
+    + (s.disagree ? fold(s.id + '-disagree', 'scales', 'Where good sources disagree', '', '<p class="lede">' + esc(s.disagree.q) + '</p><div class="two">' + [s.disagree.a, s.disagree.b].map(x => '<div><strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span><span class="cap">' + esc(x[2]) + '</span></div>').join('') + '</div><p>' + esc(s.disagree.both) + '</p>') : '')
+    + fold(s.id + '-cases', 'book-open-text', 'Three short cases', '', s.cases.map(c => '<p><strong>' + esc(c[0]) + '.</strong> ' + esc(c[1]) + '</p>').join(''))
+    + fold(s.id + '-terms', 'graduation-cap', 'New to this?', '', '<ul class="plain">' + s.terms.map(t => '<li><strong>' + esc(t[0]) + ':</strong> ' + esc(t[1]) + '</li>').join('') + '</ul>' + (s.src ? '<p class="cap">Sources: ' + esc(s.src) + '</p>' : ''))
+    + '</div>';
+}
+function rmCard(s, nd, st, j){
+  const cap = t => '<p class="cap rm-cap">' + t + '</p>';
+  let h = '';
+  if (nd.kind === 'step') { const a = actView(nd.k, s.actions[nd.i]);
+    h = cap((st === 'c' ? 'Now · ' : '') + 'Step ' + (nd.i + 1) + ' of ' + s.actions.length + (st === 'd' ? ' · Done' : st === 'g' ? ' · A gap to fill' : '')) + '<h2>' + esc(a.t) + '</h2>' + (a.sub && st === 'c' ? '<p class="fs">' + esc(a.sub) + '</p>' : '') + stepBody(s.id, nd.i, s.actions[nd.i]); }
+  else if (nd.kind === 'gate') { const P = readyParts(s), row = (icn, label, p) => '<span class="rp' + (p[0] >= p[1] && p[1] ? ' ok' : '') + '">' + ic(p[0] >= p[1] && p[1] ? 'check' : icn, 'sm') + '<b>' + p[0] + '/' + p[1] + '</b>' + label + '</span>';
+    h = cap('Gate ' + s.n + (passed(s) ? ' · Passed' : ' · ' + readyPct(s) + '%')) + '<h2>' + (s.n < 6 ? 'Prove your gate' : 'Healthy growth') + '</h2><p>' + esc(s.gate) + '</p>'
+      + '<div class="row rps">' + row('list-checks', 'steps', P.steps) + row('wrench', 'tools', P.tools) + row('seal-check', 'proven', P.ev) + '</div><span class="bar big"><i style="width:' + readyPct(s) + '%"></i></span>'
+      + (evOpen(s) ? evidenceHTML(s, 'Your evidence') : '<p class="cap">' + ic('lock-simple', 'sm') + ' Opens after your first ' + EV_AFTER + ' steps.</p>'); }
+  else if (nd.kind === 'read') h = cap('Stage ' + s.n) + '<h2>Worth reading before you move on</h2>' + readFolds(s);
+  else if (nd.kind === 'as') h = assumptionsBlock();
+  else if (nd.kind === 'fork') h = forkHTML();
+  return '<li class="rm-cw" style="--x:' + RM_X[j % 8] + '"><div class="win rm-card k-' + nd.kind + (st === 'c' ? ' now' : '') + '"' + (st === 'c' ? ' id="rm-now"' : ' id="rm-card"') + '>' + h + '<button class="ib rm-x" data-act="rm-open" data-k="' + nd.k + '" aria-label="Close">' + ic('x') + '</button></div></li>';
+}
+function rmInfo(s){
+  const v = state.venture, br = v.type && BRANCH[v.type] && BRANCH[v.type][s.id], fn = s.fundNote && s.fundNote[v.funding];
+  return '<div class="win light rm-info">' + (EXP[s.id] ? '<p>' + esc(EXP[s.id]) + '</p>' : '') + '<p><span class="cap">Goal</span><br>' + esc(s.goal) + '</p><p><span class="cap">' + (s.n < 6 ? 'You move on when' : 'Healthy growth looks like') + '</span><br>' + esc(s.gate) + '</p><p><span class="cap">Time-box</span><br>' + esc(s.time) + '</p>'
+    + (br ? '<p class="note"><span class="cap">For a ' + esc(TYPES[v.type].toLowerCase()) + '</span><br>' + esc(br) + '</p>' : '') + (fn ? '<p class="note"><span class="cap">Your funding path</span><br>' + esc(fn) + '</p>' : '')
+    + (s.n === 1 ? '<div class="row"><button class="btn sm" data-act="vid" data-v="s1">' + ic('play', 'sm') + 'How Stage 1 works · ' + vidLen('s1') + '</button></div>' : '') + '</div>' + forYou(s);
+}
+function rmBanner(s, sst){
+  const lab = {done:'Passed', now:'You are here', gap:'Gaps to fill', off:'Locked', soon:'Coming soon'}[sst];
+  return '<div class="rm-bn" id="rm-' + s.id + '"><span class="rm-bi">' + ic(sst === 'done' ? 'check' : sst === 'soon' ? 'hourglass-medium' : sst === 'off' ? 'lock-simple' : STAGE_ICON[s.id]) + '</span><div class="grow"><p class="cap">Stage ' + s.n + ' · ' + lab + '</p><h2>' + esc(s.name) + '</h2></div>'
+    + (sst === 'now' || sst === 'gap' ? '<span class="rm-pc">' + readyPct(s) + '%</span>' : '')
+    + (sst === 'soon' ? '<button class="ib rm-ib" data-act="map-soon" data-n="' + s.n + '" aria-label="Stage ' + s.n + ' is coming soon">' + ic('hourglass-medium') + '</button>' : sst === 'off' ? '' : '<button class="ib rm-ib" data-act="rm-info" data-s="' + s.id + '" aria-expanded="' + (store.rmInfo === s.id) + '" aria-label="About Stage ' + s.n + '">' + ic('info') + '</button>') + '</div>'
+    + (store.rmInfo === s.id ? rmInfo(s) : '');
+}
+function rmHead(){
+  const v = state.venture, cur = currentStage(); logoFix();
+  if (!ventureStarted()) return nowCard();
+  const av = v.logo ? '<img src="' + esc(v.logo) + '" alt="">' : '<b>' + esc((v.name || 'M').trim().slice(0, 1).toUpperCase()) + '</b>';
+  return '<div class="win accent nowc rm-head"><div class="nowt"><div class="rm-hn"><span class="rm-av">' + av + '</span><h1>' + esc(v.name || 'Untitled idea') + '</h1><a class="ib rm-ed" href="#venture" aria-label="Edit your business">' + ic('pencil-simple') + '</a></div>'
+    + '<button class="rm-hs" data-act="rm-here">' + tile(STAGE_ICON[cur.id], 'sm') + '<span class="ft"><span class="cap">' + (mapAll() ? 'All six stages done' : 'Stage ' + cur.n + ' of 6') + '</span><b>' + esc(cur.name) + '</b></span></button>'
+    + '<span class="pill lvl">' + ic('steps', 'sm') + levelLabel(levelOf()) + '</span></div>' + pic(cur.id, 'nowp', true) + '</div>';
+}
+function viewRoadmap(){
+  autoTicks();
+  const cur = currentStage(), focus = rmFocus();
+  store.rmOpenK = store.rmOpen == null ? (ventureStarted() ? focus : '') : store.rmOpen;
+  let h = '';
+  STAGES.forEach(s => { const sst = rmStage(s, cur), N = rmNodes(s); let fi = -1;
+    h += '<div class="rm-u u-' + sst + '">' + rmBanner(s, sst) + '<ol class="rm-ns">';
+    N.forEach((nd, j) => { const st = rmSt(s, nd, sst, focus);
+      let f = 0; if (st === 'a') { if (fi < 0) fi = j; f = Math.min(1, (j - fi + (s.id === cur.id ? 1 : 3)) / 7); } else if (st === 'l' || st === 's') f = 1;
+      h += rmNode(s, nd, st, f, j) + (store.rmOpenK === nd.k && st !== 'l' && st !== 's' ? rmCard(s, nd, st, j) : ''); });
+    h += '</ol></div>'; });
+  const all = mapAll();
+  return skToggle(false) + '<section>' + rmHead() + '</section>'
+    + '<section class="rm" id="rm" aria-label="Your journey: six stages and their steps"><svg class="rm-svg" aria-hidden="true" focusable="false"><defs><linearGradient id="rm-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#FF8B45" stop-opacity=".55"/><stop offset="1" stop-color="#ECE6DA" stop-opacity=".16"/></linearGradient></defs><path id="rm-l0"/><path id="rm-l1"/></svg>'
+    + '<div class="rm-start"><span class="cap">Start</span><span class="rm-b">' + ic('flag-banner') + '</span></div>' + h
+    + '<div class="rm-end' + (all ? ' got' : '') + '"><span class="rm-b">' + ic('treasure-chest') + '</span><span class="cap">' + (all ? 'You made it' : goalNow() ? 'Your goal' : 'The treasure') + '</span><b>' + esc(goalNow() || 'A profitable, scalable business') + '</b></div></section>';
+}
+/* the line: one curve through every stop, orange up to where you are */
+function rmPts(){
+  const box = $('#rm'); if (!box) return null; const b = box.getBoundingClientRect(), E = [...box.querySelectorAll('.rm-start .rm-b, .rm-n .rm-b, .rm-end .rm-b')];
+  return {E, P:E.map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; }), W:b.width, H:box.offsetHeight};
+}
+const rmD = P => P.map((p, i) => { if (!i) return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); const q = P[i - 1], dy = (p[1] - q[1]) / 2; return ' C' + q[0].toFixed(1) + ' ' + (q[1] + dy).toFixed(1) + ' ' + p[0].toFixed(1) + ' ' + (p[1] - dy).toFixed(1) + ' ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+let rmRO = null, rmRaf = 0, rmCam = false;
+function rmDraw(mode){
+  const G = rmPts(); if (!G || !G.P.length) return; const svg = $('#rm .rm-svg'), l0 = $('#rm-l0'), l1 = $('#rm-l1'), gr = $('#rm-fade');
+  svg.setAttribute('viewBox', '0 0 ' + G.W.toFixed(0) + ' ' + G.H.toFixed(0)); svg.setAttribute('width', G.W.toFixed(0)); svg.setAttribute('height', G.H.toFixed(0));
+  let fi = G.E.findIndex(e => e.parentNode.classList.contains('c')); if (fi < 0) fi = mapAll() ? G.P.length - 1 : 0;
+  l0.setAttribute('d', rmD(G.P.slice(fi))); l1.setAttribute('d', rmD(G.P.slice(0, fi + 1)));
+  gr.setAttribute('y1', G.P[fi][1].toFixed(0)); gr.setAttribute('y2', (G.P[fi][1] + 640).toFixed(0));
+  const L = fi ? l1.getTotalLength() : 0, from = mode === 'anim' ? 0 : mode === 'grow' && store.rmLen != null && store.rmLen < L ? store.rmLen : L;
+  store.rmLen = L; cancelAnimationFrame(rmRaf);
+  if (from >= L || matchMedia('(prefers-reduced-motion: reduce)').matches) { l1.style.strokeDasharray = ''; l1.style.strokeDashoffset = ''; if (mode === 'anim') rmLand(); return; }
+  const dur = mode === 'anim' ? Math.min(3800, 1100 + (L - from) * .85) : 700, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, hd = $('.top');
+  l1.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 10).toFixed(1); l1.style.strokeDashoffset = (L - from).toFixed(1);
+  rmCam = mode === 'anim'; $('#rm').classList.add('drawing');
+  const stopCam = () => { rmCam = false; }; ['wheel', 'touchstart', 'keydown'].forEach(e => window.addEventListener(e, stopCam, {once:true, passive:true}));
+  const step = now => { if (!l1.isConnected) return; const k = Math.min(1, (now - t0) / dur), p = from + (L - from) * ease(k); l1.style.strokeDashoffset = (L - p).toFixed(1);
+    if (rmCam) { const pt = l1.getPointAtLength(p), y = $('#rm').getBoundingClientRect().top + window.scrollY + pt.y, want = y - innerHeight * .46; if (want > window.scrollY) window.scrollTo(0, want); }
+    if (k < 1) rmRaf = requestAnimationFrame(step); else { l1.style.strokeDasharray = ''; l1.style.strokeDashoffset = ''; const r = $('#rm'); if (r) r.classList.remove('drawing'); if (mode === 'anim') rmLand(); } };
+  rmRaf = requestAnimationFrame(step);
+}
+function rmLand(){ const n = $('#rm .rm-n.c'); if (n) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); } if (rmCam) { rmCam = false; rmGo(); } }
+/* put the current step (or a chosen stage or stop) at the top of the screen */
+function rmGo(k, smooth){
+  const hd = $('.top'), off = (hd ? hd.offsetHeight : 0) + 16;
+  let el = k && /^s\d$/.test(k) ? $('#rm-' + k) : null;
+  if (!el) { const n = [...document.querySelectorAll('#rm .rm-b[data-k]')].find(b => b.dataset.k === (k || rmFocus())) || $('#rm .rm-n.c .rm-b'); el = n ? n.closest('li') : null; }
+  if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY - off - (el.classList.contains('rm-n') ? 48 : 0);
+  if (!k && y < innerHeight * .45) return window.scrollTo({top:0, behavior:smooth ? 'smooth' : 'auto'});
+  window.scrollTo({top:Math.max(0, y), behavior:smooth ? 'smooth' : 'auto'});
+}
+function rmAfter(arrive, r){
+  if (!$('#rm')) return;
+  if (!rmRO && 'ResizeObserver' in window) rmRO = new ResizeObserver(() => { if (!$('#rm')) return; if (!$('#rm').classList.contains('drawing')) rmDraw(''); });
+  if (rmRO) { rmRO.disconnect(); rmRO.observe($('#rm')); }
+  let day = ''; try { day = localStorage.getItem(RM_DAY) || ''; } catch(e){}
+  const anim = arrive && !r.go && !r.open && state.venture.setup && day !== rmToday() && tourAt < 0 && !ob && !mapAll();
+  if (anim) { try { localStorage.setItem(RM_DAY, rmToday()); } catch(e){} window.scrollTo(0, 0); requestAnimationFrame(() => rmDraw('anim')); return; }
+  rmDraw(store.rmGrow ? 'grow' : ''); store.rmGrow = false;
+  if (arrive) rmGo(r.open || (r.go ? 's' + r.go : ''));
+}
+function rmSay(li, t){ const o = li.querySelector('.rm-say'); if (o) o.remove(); li.insertAdjacentHTML('beforeend', '<span class="rm-say" role="status">' + esc(t) + '</span>'); setTimeout(() => { const x = li.querySelector('.rm-say'); if (x) x.remove(); }, 2600); }
+function rmShow(){ const c = $('#rm #rm-card') || $('#rm #rm-now'); if (!c) return; const li = c.closest('li').previousElementSibling || c, hd = $('.top'), off = (hd ? hd.offsetHeight : 0) + 12, r = li.getBoundingClientRect(); if (r.top < off || r.top > innerHeight * .5) window.scrollTo({top:Math.max(0, r.top + window.scrollY - off), behavior:'smooth'}); }
+
+/* ---------- Phase 28: Alongside the journey, its own tab ---------- */
+function viewTracks(){
+  const cur = currentStage(), names = TRACKS.s1.map(x => x[0]);
+  const card = (nm, i) => { const x = (TRACKS[cur.id] || [])[i] || [nm, 'Nothing new at this stage.'], none = trkNone(x[1]), parts = x[1].split(/(?<=\.)\s+/);
+    const dots = STAGES.map(s => { const y = (TRACKS[s.id] || [])[i], has = y && !trkNone(y[1]); return '<i class="' + (has ? 'on' : 'no') + (s.id === cur.id ? ' now' : passed(s) ? ' done' : '') + '" title="Stage ' + s.n + '"></i>'; }).join('');
+    const all = STAGES.filter(stageOpen).map(s => { const y = (TRACKS[s.id] || [])[i]; return y ? '<li class="' + (s.id === cur.id ? 'now' : passed(s) ? 'done' : '') + '"><span class="cap">Stage ' + s.n + (s.id === cur.id ? ' · now' : '') + '</span><span>' + esc(trkNone(y[1]) ? 'Nothing new at this stage.' : y[1]) + '</span></li>' : ''; }).join('');
+    return '<div class="win trk-c' + (none ? ' none' : '') + '"><div class="sech">' + tile(TRACK_ICON[nm]) + '<div class="grow"><h2>' + esc(TRK_SHORT[nm] || nm) + '</h2><span class="trk-dots" aria-hidden="true">' + dots + '</span></div></div>'
+      + '<p class="cap">Now · Stage ' + cur.n + '</p><p class="trk-now">' + esc(none ? 'Nothing new at this stage.' : parts[0]) + '</p>'
+      + '<details class="fold trk-all"><summary><span class="ft"><span>Every stage</span></span>' + ic('caret-down', 'car') + '</summary><div class="in"><ol class="trk">' + all + '</ol></div></details></div>'; };
+  return '<section id="trk-top"><div class="sech">' + tile('arrows-split', 'lg') + '<div class="grow"><p class="cap">Alongside the journey</p><h1>Four tracks</h1></div></div>'
+    + '<p class="lede">Four things to look after while you work through the stages. Each stage gives each track one small task.</p></section>'
+    + '<section class="trk4">' + names.map(card).join('') + '</section>'
+    + '<section><a class="lrow2 trk-rh" href="#rhythm">' + tile('repeat', 'sm') + '<span class="ft"><span>Your weekly rhythm</span><span class="fs">Choose, run, review, decide</span></span>' + ic('caret-right', 'sm') + '</a></section>';
+}
+
 /* ---------- render and routing ---------- */
-function route(){ const h = (location.hash || '#roadmap').slice(1); if (h === 'admin') return {tab:'admin'}; const m = /^stage-(\d)$/.exec(h); if (m) return {tab:'stage', n:+m[1]}; if (h === 'assumptions') return {tab:'stage', n:1, anchor:'assumptions'}; if (h === 'fork') return {tab:'stage', n:4, anchor:'fork'}; if (h === 'rhythm') return {tab:'roadmap', page:'rhythm'}; if (['skills', 'skills-focus', 'skills-estimate', 'skills-test'].includes(h)) return {tab:'roadmap', page:h}; const sk = /^skill-([a-z]+)$/.exec(h); if (sk) return {tab:'roadmap', page:'skill', id:sk[1]}; if (['tests','library','venture','problems','talks'].includes(h)) return {tab:h}; const tm = /^tool-([a-z0-9-]+)$/.exec(h); if (tm) return {tab:'library', tool:tm[1]}; return {tab:'roadmap'}; }
+function route(){ const h = (location.hash || '#roadmap').slice(1); if (h === 'admin') return {tab:'admin'}; const m = /^stage-(\d)$/.exec(h); if (m) return {tab:'roadmap', go:+m[1]}; const gm = /^gate-(\d)$/.exec(h); if (gm) return {tab:'roadmap', open:'gate-s' + gm[1]}; if (h === 'evidence') return {tab:'roadmap', open:'gate-' + currentStage().id}; if (h === 'steps') return {tab:'roadmap'}; if (h === 'assumptions') return {tab:'roadmap', open:'as-s1'}; if (h === 'fork') return {tab:'roadmap', open:'fork'}; if (h === 'rhythm') return {tab:'tracks', page:'rhythm'}; if (h === 'tracks') return {tab:'tracks'}; if (['skills', 'skills-focus', 'skills-estimate', 'skills-test'].includes(h)) return {tab:'roadmap', page:h}; const sk = /^skill-([a-z]+)$/.exec(h); if (sk) return {tab:'roadmap', page:'skill', id:sk[1]}; if (['tests','library','venture','problems','talks'].includes(h)) return {tab:h}; const tm = /^tool-([a-z0-9-]+)$/.exec(h); if (tm) return {tab:'library', tool:tm[1]}; return {tab:'roadmap'}; }
 /* ---------- Problem Notebook: venture.probs [{id,t,pain,freq,pay,ai,why}], kept in step with venture.frustration */
 const PCRIT = [['pain', 'lightning', 'Painful', 'How much it hurts when it happens'], ['freq', 'repeat', 'Frequent', 'How often it happens'], ['pay', 'coins', 'Act or pay', 'People already spend time or money on it']];
 const scored = p => PCRIT.every(c => p[c[0]] > 0);
@@ -2677,25 +2993,27 @@ function fabSync(){ try { fbSync(); } catch(e){}
   setTimeout(fabFit, 60); setTimeout(fabFit, 500);
 }
 /* the floating notebook button steps aside while it would cover the next-step button */
-function fabFit(){ const f = $('#pnb-fab'); if (!f || f.hidden) return; if (f.classList.contains('pin')) return f.classList.remove('tuck'); const A = ['#nextc .btn', '.nowc .btn', '.mapc.now', '#mp-you', '.mp-nd.now'].map(q => document.querySelector(q)).filter(Boolean); if (!A.length) return f.classList.remove('tuck'); const a = f.getBoundingClientRect(); f.classList.toggle('tuck', A.some(nb => { const c = nb.getBoundingClientRect(); return !(a.right < c.left || a.left > c.right || a.bottom < c.top - 8 || a.top > c.bottom + 8); })); }
+function fabFit(){ const f = $('#pnb-fab'); if (!f || f.hidden) return; if (f.classList.contains('pin')) return f.classList.remove('tuck'); const A = ['#nextc .btn', '.nowc .btn', '#rm-now .btn.primary', '#rm-card .btn.primary', '.rm-n.c .rm-b'].map(q => document.querySelector(q)).filter(Boolean); if (!A.length) return f.classList.remove('tuck'); const a = f.getBoundingClientRect(); f.classList.toggle('tuck', A.some(nb => { const c = nb.getBoundingClientRect(); return !(a.right < c.left || a.left > c.right || a.bottom < c.top - 8 || a.top > c.bottom + 8); })); }
 window.addEventListener('scroll', () => requestAnimationFrame(fabFit), {passive:true}); window.addEventListener('resize', () => requestAnimationFrame(fabFit));
 function render(scrollTop){
   store.pendingRender = false; skCache = null; const r = route(); const app = $('#app');
-  app.innerHTML = r.tab === 'admin' ? viewAdmin() : r.tab === 'talks' ? viewTalks() : r.tab === 'problems' ? viewProblems() : r.tab === 'stage' ? viewStage(r.n) : r.tab === 'tests' ? viewTests() : r.tab === 'library' ? (r.tool ? viewTool(r.tool) : viewLibrary()) : r.tab === 'venture' ? viewVenture() + viewMemory() : r.page === 'rhythm' ? viewRhythm() : r.page === 'skills' ? viewSkills() : r.page === 'skill' ? viewSkill(r.id) : r.page === 'skills-focus' ? viewSkillsFocus() : r.page === 'skills-estimate' ? viewSkillsEstimate() : r.page === 'skills-test' ? viewSkillsTest() : viewRoadmap();
-  document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === r.tab; if (on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if (a.dataset.tab === 'stage') a.setAttribute('href', '#stage-' + (r.tab === 'stage' ? r.n : currentStage().n)); });
+  if (scrollTop && r.tab === 'roadmap' && !r.page) { store.rmOpen = r.open || null; store.rmInfo = ''; }
+  if (r.tab !== 'roadmap' && UNLOCK[r.tab] && !(state.venture.unlockSeen || {})[r.tab] && state.venture.setup) { state.venture.unlockSeen = Object.assign({}, state.venture.unlockSeen, {[r.tab]:1}); save(); }
+  app.innerHTML = r.tab === 'admin' ? viewAdmin() : r.tab === 'talks' ? viewTalks() : r.tab === 'problems' ? viewProblems() : r.tab === 'stage' ? viewStage(r.n) : r.tab === 'tests' ? viewTests() : r.tab === 'library' ? (r.tool ? viewTool(r.tool) : viewLibrary()) : r.tab === 'venture' ? viewVenture() + viewMemory() : r.tab === 'tracks' ? (r.page === 'rhythm' ? viewRhythm() : viewTracks()) : r.page === 'rhythm' ? viewRhythm() : r.page === 'skills' ? viewSkills() : r.page === 'skill' ? viewSkill(r.id) : r.page === 'skills-focus' ? viewSkillsFocus() : r.page === 'skills-estimate' ? viewSkillsEstimate() : r.page === 'skills-test' ? viewSkillsTest() : viewRoadmap();
+  document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === r.tab; if (on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   growAll(app); focusApply(); tabsApply(); fabSync(); mapAnim(); setTimeout(unlockCheck, 0); setTimeout(scMaybe, 300); levelWatch();
   if (r.anchor) { const el = document.getElementById(r.anchor); if (el) el.scrollIntoView({block:'start'}); } else if (scrollTop) window.scrollTo(0, 0);
+  if (r.tab === 'roadmap' && !r.page) rmAfter(!!scrollTop, r);
   tourApply();
 }
 window.addEventListener('hashchange', ev => { if (location.hash !== '#talks') store.tk = null; });
 window.addEventListener('hashchange', ev => { try { const o = new URL(ev.oldURL).hash, n = location.hash; if (/^#tool-/.test(n) && !/^#tool-/.test(o)) store.navBack = o || '#roadmap'; } catch(e){} render(true); });
 const UNLOCK = {
-  venture:{t:'Your venture page is open', p:'Everything you have written about your idea, plus your key insights and decisions, in one place.', go:'#venture', ok:() => totalDone() >= 2 || currentStage().n >= 2},
   library:{t:'The tool library is open', p:'Every framework in the playbook, by stage. You meet them one at a time in your steps; come here to find one again.', go:'#library', ok:() => totalDone() >= 3 || Object.keys(state.work.tools).length > 0 || currentStage().n >= 2},
   tests:{t:'Tests are open', p:'Each test starts with a guess and a target number, and ends with a decision. You plan your first one for your riskiest assumption.', go:'#tests', ok:() => state.experiments.items.length > 0 || state.assumptions.items.some(a => !a.draft) || !!state.progress.actions['s1-a7'] || currentStage().n >= 2}
 };
 const totalDone = () => Object.values(state.progress.actions).filter(Boolean).length;
-function tabsApply(){ document.querySelectorAll('.tabs a').forEach(a => { const u = UNLOCK[a.dataset.tab]; a.hidden = !!u && !u.ok(); }); }
+function tabsApply(){ const seen = state.venture.unlockSeen || {}; document.querySelectorAll('.tabs a').forEach(a => { const u = UNLOCK[a.dataset.tab]; a.hidden = !!u && !u.ok(); a.classList.toggle('fresh', !!u && u.ok() && !seen[a.dataset.tab] && !!state.venture.setup); }); }
 const SC_KEY = 'startup-playbook-stage-coach';
 const SC = [
   {sel:'#nextc', t:'We’ll start here', p:'This is the one thing to do now. Do it in the real world, then mark it done. The next step appears by itself.'},
@@ -2724,7 +3042,8 @@ function scShow(){
 function scStep(d){ scAt += d; if (scAt >= SC.length) return scEnd(); scShow(); }
 function scEnd(){ const fb = $('#pnb-fab'); if (fb) fb.classList.remove('pin'); document.documentElement.style.scrollBehavior = ''; scAt = -1; const o = $('#scoach'); if (o) o.remove(); document.body.classList.remove('sc-on'); try { localStorage.setItem(SC_KEY, '1'); } catch(e){ store.scSeen = true; } window.scrollTo(0, 0); }
 function unlockCheck(){
-  tabsApply(); if (!state.venture.setup || ob || scAt >= 0 || !['stage', 'roadmap'].includes(route().tab)) return;
+  tabsApply(); return;
+  if (!state.venture.setup || ob || scAt >= 0 || !['stage', 'roadmap'].includes(route().tab)) return;
   const k = Object.keys(UNLOCK).find(x => UNLOCK[x].ok() && !(state.venture.unlockSeen || {})[x]); if (!k || $('#unl')) return;
   const u = UNLOCK[k], tab = document.querySelector('.tabs a[data-tab="' + k + '"]'); if (tab) tab.classList.add('fresh');
   const unlEl = $('#nextc') || $('.nowc'), unlHost = unlEl ? unlEl.closest('section') : null;
@@ -2984,7 +3303,7 @@ function obQuestion(){
   if (q.f === 'why') field += '<details class="fx"><summary>' + ic('lightbulb', 'sm') + 'How other founders answered</summary><ul>' + FOUNDER_WHY.map(x => '<li><a href="' + x[2] + '" target="_blank" rel="noopener"><b>' + esc(x[0]) + '</b></a><span>' + esc(x[1]) + '</span></li>').join('') + '</ul><p class="cap">Their reasons were personal and specific. Yours can be too.</p></details>';
   if (q.f === 'why' && v.whyQ) field += '<div class="follow" id="ob-follow"><p class="cap">' + ic('brain', 'sm') + 'One level deeper</p><p class="fq" id="ob-fq">' + esc(v.whyQ) + '</p><textarea id="ob-in2" rows="2" aria-labelledby="ob-fq" placeholder="Your answer">' + esc(v.whyDeep || '') + '</textarea></div>';
   const top = obTop(ob.i, obSteps(), false, q.why) + (q.iki ? ikiSVG(q.iki) : pic(IMGN['q_' + p.qs[ob.i]] ? 'q_' + p.qs[ob.i] : IMGN[q.scene] && !STAGES.some(s => s.id === q.scene) ? q.scene : state.venture.start, 'band'));
-  const cap = q.iki && !ob.only ? IKI[q.iki] : ob.only ? 'Add to your playbook' : 'Question ' + obNum(p) + ' of ' + obCount(p);
+  const cap = q.iki && !ob.only ? IKI[q.iki] : ob.only ? (ob.chainN > 1 ? 'Question ' + (ob.chainN - ob.chain.length) + ' of ' + ob.chainN : 'Add to your playbook') : 'Question ' + obNum(p) + ' of ' + obCount(p);
   return top + '<div class="stack">' + (q.iki ? '' : '<p class="cap">' + esc(cap) + '</p>') + '<h1 tabindex="-1" id="ob-h"' + (q.inputOnly ? ' class="h-sm"' : '') + '>' + esc(pre && QA[qk] ? QA[qk] : q.q) + '</h1>' + (q.inputOnly || q.scout || pre ? '' : '<p>' + esc(q.h) + '</p>') + '<div id="ob-scout">' + (q.scout && !pre ? scout(esc(q.scout)) : '') + '</div>' + (pre ? '<p class="pref" id="ob-pref">' + ic('pencil-simple', 'sm') + 'Scout filled this in from your material. Edit it freely, so it says exactly what you mean.</p>' : '') + '</div>' + field + obNav(null, true, midBtn(q, val));
 }
 const EV_SHORT = {
@@ -3449,7 +3768,9 @@ function obRender(){
   if (inp && fine()) inp.focus({preventScroll:true}); else if (h1) h1.focus({preventScroll:true});
 }
 function obNext(){
-  if (ob && ob.only) { const v = state.venture; if (ob.only === 'type') v.typeOk = true; if (ob.only === 'name' && v.name && v.name !== 'My business') v.noName = false; save(); obClose(); render(true); return; }
+  if (ob && ob.only) { const v = state.venture; if (ob.only === 'type') v.typeOk = true; if (ob.only === 'name' && v.name && v.name !== 'My business') v.noName = false; save();
+    if (ob.chain && ob.chain.length) { ob.only = ob.chain.shift(); ob.i = 0; obRender(); return; }
+    obClose(); render(true); return; }
   const p = PQ();
   if (ob.i < p.qs.length - 1) { ob.i++; ob.step = 'q'; while (QS[p.qs[ob.i]].needsAI && !store.sample && ob.i < p.qs.length - 1) ob.i++; }
   else if (p.check) { ob.step = 'cintro'; ob.gate = 1; }
@@ -4261,14 +4582,13 @@ function actList(sid, actions){
   autoTicks();
   const cur = actions.findIndex((a, i) => !state.progress.actions[sid + '-a' + i]);
   return '<ol class="win list journey">' + actions.map((a0, i) => {
-    const k = sid + '-a' + i, on = !!state.progress.actions[k], a = actView(k, a0), now = i === cur, ok = sid + '-o' + i, ph = ACT_OUT[k];
-    const body = (a.how ? '<p class="how"><b>' + esc(a.how) + '</b> ' + esc(a.d) + '</p>' : '<p>' + esc(a.d) + '</p>') + (a.list ? '<ul class="plain">' + a.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+    const k = sid + '-a' + i, on = !!state.progress.actions[k], a = actView(k, a0), now = i === cur;
+    const body = stepBody(sid, i, a0); const bodyOld = (a.how ? '<p class="how"><b>' + esc(a.how) + '</b> ' + esc(a.d) + '</p>' : '<p>' + esc(a.d) + '</p>') + (a.list ? '<ul class="plain">' + a.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
       + (a.tools && a.tools.length ? practiseHTML(a.tools) : '') + prRow(k) + (a.go ? '<div class="row"><a class="tl" href="#' + a.go[0] + '">' + esc(a.go[1]) + '</a></div>' : '')
       + (k === 's1-a7' ? '<p class="note">Your assumptions list has appeared below the steps.</p>' : '')
       + (['s1-a1', 's1-a3', 's1-a4'].includes(k) ? '<a class="btn sm pnb-go" href="#problems">' + ic('notebook', 'sm') + (k === 's1-a4' ? 'Score them in your Problem Notebook' : 'Open your Problem Notebook') + '</a>' : '')
       + (TK_STEP[k] ? '<a class="btn sm pnb-go" href="#talks">' + ic('chats-circle', 'sm') + TK_STEP[k] + '</a>' : '')
-      + '<label class="f out"><span>' + ic('pencil-simple', 'sm') + 'Your result</span><textarea id="nt-' + ok + '" data-note="' + ok + '" rows="2" placeholder="' + esc(ph ? 'e.g. ' + ph : 'What you did, and what you found') + '">' + esc(state.progress.notes[ok] || '') + '</textarea></label>'
-      + '<div class="row">' + (on ? '<span class="done-l">' + ic('check', 'sm') + 'Done</span><button class="tl" data-act="act-done" data-id="' + k + '">Mark as not done</button>' : '<button class="btn primary" data-act="act-done" data-id="' + k + '"><span class="spark"></span>Mark as done</button>') + '</div>';
+      + '';
     const open = opened.has(k);
     return '<li class="step' + (on ? ' on' : '') + (now ? ' now' : cur >= 0 && i > cur ? ' later' : '') + '"><details class="fold" data-fold="' + k + '"' + (open ? ' open' : '') + '><summary><span class="sx">' + (on ? ic('check', 'sm') : (i + 1)) + '</span><span class="ft"><span>' + esc(a.t) + '</span>' + (now ? '<span class="fs">' + esc(a.sub || 'Your next step') + '</span>' : '') + '</span>' + ic('caret-down', 'car') + '</summary><div class="in">' + body + '</div></details></li>';
   }).join('') + '</ol>';
@@ -4304,7 +4624,7 @@ function loopSVG(){
 }
 function viewRhythm(){
   const cur = currentStage(), R = RHYTHM, nm = id => id === 'fork' ? 'The funding fork' : STAGES.find(s => s.id === id).name;
-  let out = '<section><div class="row"><a class="chip" href="#roadmap">' + ic('caret-left', 'sm') + 'Roadmap</a></div><div class="sech">' + tile('repeat', 'lg') + '<div class="grow"><p class="cap">How the playbook runs</p><h1>Rhythm and tracks</h1></div></div>'
+  let out = '<section><div class="row"><a class="chip" href="#tracks">' + ic('caret-left', 'sm') + 'Tracks</a></div><div class="sech">' + tile('repeat', 'lg') + '<div class="grow"><p class="cap">How the playbook runs</p><h1>Rhythm and tracks</h1></div></div>'
     + '<p class="lede">One loop at every stage: test, learn, decide. Stage lengths are indicative; the gates do not move.</p></section>';
   out += '<section><div class="sech">' + tile('arrows-clockwise') + '<h2>The weekly loop</h2></div><div class="win fw">' + loopSVG() + '<div class="loop">' + R.loop.map((s, i) => '<div><span class="tile num sm">' + (i + 1) + '</span><span><b>' + s[0] + '.</b> ' + esc(s[2]) + '</span></div>').join('') + '</div></div></section>';
   out += '<section><div class="sech">' + tile('calendar-check') + '<h2>Rhythm by stage</h2></div><ol class="win tline">' + R.stages.map(r => { const s = STAGES.find(x => x.id === r[0]), now = s && s.id === cur.id, done = s && passed(s);
@@ -4536,7 +4856,7 @@ function profHTML(){
   const ago = ms => { const d = Math.round((Date.now() - ms) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
   const plan = v.plan || {}, planDoc = D.find(d => d.kind === 'plan'), planN = PLAN_F.filter(f => (plan[f[0]] || '').trim()).length;
   let h = '<div class="sech prof-h">' + (v.logo ? '<span class="prof-av"><img src="' + esc(v.logo) + '" alt=""></span>' : '<span class="prof-av">' + esc((v.name || 'Me').trim().slice(0, 1).toUpperCase()) + '</span>') + '<div class="grow"><h2 id="prof-t">' + esc(v.name || 'Your business') + '</h2><p class="cap">Stage ' + cur.n + ' · ' + esc(levelLabel(levelOf())) + '</p></div><button class="ib" data-pf="close" aria-label="Close">' + ic('x') + '</button></div>';
-  h += '<div class="prof-s"><p class="cap">' + ic('envelope-simple', 'sm') + 'Email</p>' + (mail ? '<p class="prof-v">' + esc(mail) + '</p>' : '<input type="email" id="prof-mail" autocomplete="email" placeholder="you@example.com" value="' + esc(v.email || '') + '" aria-label="Your email"><p class="cap prof-n">Kept in this browser only.</p>') + '</div>';
+  h += '<div class="prof-s"><p class="cap">' + ic('envelope-simple', 'sm') + 'Email</p>' + (mail ? '<p class="prof-v">' + esc(mail) + '</p>' : '<input type="email" id="prof-mail" autocomplete="email" placeholder="you@example.com" value="' + esc(v.email || '') + '" aria-label="Your email"><p class="cap prof-n">' + (store.cloud === 'on' ? 'Saved with your access code.' : 'Kept in this browser only.') + '</p>') + '</div>';
   h += '<div class="prof-s"><p class="cap">' + ic('files', 'sm') + 'Documents</p>' + (D.length ? '<ul class="prof-l">' + D.map(d => '<li>' + tile(d.kind === 'plan' ? 'clipboard-text' : 'file-arrow-up', 'sm') + '<span class="ft"><span>' + esc(trunc(d.name, 40)) + '</span><span class="fs">' + (d.kind === 'plan' ? 'Business plan · ' : '') + ago(d.at) + ' · ' + d.words + ' words</span></span><button class="ib" data-pf="rep" data-id="' + d.id + '" aria-label="Replace ' + esc(d.name) + '">' + ic('arrows-clockwise', 'sm') + '</button><button class="ib" data-pf="rm" data-id="' + d.id + '" aria-label="Remove ' + esc(d.name) + '">' + ic('trash', 'sm') + '</button></li>').join('') + '</ul>' : '<p class="cap prof-n">Your CV, pitch deck or business plan. Scout reads them to understand your business.</p>')
     + '<div class="row"><button class="btn sm" data-pf="add">' + ic('file-arrow-up', 'sm') + 'Add a document</button></div></div>';
   h += '<div class="prof-s"><p class="cap">' + ic('link', 'sm') + 'Links</p>' + ((v.site || '').trim() || Lk.length ? '<ul class="prof-l">' + ((v.site || '').trim() ? '<li>' + tile('globe', 'sm') + '<span class="ft"><span>Website</span><span class="fs">' + esc(trunc(v.site, 48)) + '</span></span></li>' : '') + Lk.map(l => '<li>' + tile('link', 'sm') + '<span class="ft"><a href="' + esc(/^https?:\/\//.test(l.url) ? l.url : 'https://' + l.url) + '" target="_blank" rel="noopener">' + esc(trunc(l.label || l.url, 40)) + '</a></span><button class="ib" data-pf="lrm" data-id="' + l.id + '" aria-label="Remove link">' + ic('trash', 'sm') + '</button></li>').join('') + '</ul>' : '')
@@ -4546,7 +4866,7 @@ function profHTML(){
   if (isTester()) h += '<div class="prof-s"><p class="cap">' + ic('hand-heart', 'sm') + 'Help improve the playbook</p><label class="sh-opt sm"><input type="checkbox" id="prof-share"' + (shareOn() ? ' checked' : '') + '><span>Share my answers with Jakub, without my name or contact details</span></label></div>';
   if (L.length) h += '<div class="prof-s"><p class="cap">' + ic('plus', 'sm') + 'Quick answers to add</p><div class="row">' + L.map(k => '<button class="chip" data-act="ob-laterq" data-k="' + k + '">' + ic(LATER_L[k][1], 'sm') + esc(LATER_L[k][0]) + '</button>').join('') + '</div></div>';
   const cm = codeMask(acGet('sp-access-code'));
-  h += '<div class="prof-s prof-out"><p class="cap">' + ic('lock-simple', 'sm') + (cm ? 'Access code ' + esc(cm) : 'Access') + '</p><div class="row"><button class="btn sm" data-pf="out">' + ic('sign-out', 'sm') + 'Log out</button></div><p class="cap prof-n">To switch code, log out and enter the other one. Your work stays with this code on this device.</p></div>';
+  h += '<div class="prof-s prof-out"><p class="cap">' + ic('lock-simple', 'sm') + (cm ? 'Access code ' + esc(cm) : 'Access') + '</p><div class="row"><button class="btn sm" data-pf="out">' + ic('sign-out', 'sm') + 'Log out</button></div><p class="cap prof-n">To switch code, log out and enter the other one. Your work stays with this code' + (store.cloud === 'on' ? ', on any device' : ' on this device') + '.</p></div>';
   h += '<div class="row prof-f"><a class="tl" href="#venture" data-pf="close">' + ic('note-pencil', 'sm') + 'All your answers</a></div><input type="file" id="prof-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>';
   return h;
 }
@@ -4594,13 +4914,11 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#dw')
 document.addEventListener('click', ev => { const r = ev.target.closest && ev.target.closest('#ob .opt.oth'); if (r && ev.target.tagName !== 'INPUT') { const i = r.querySelector('input'); if (i) i.focus(); } });
 /* ---------- guided tour ---------- */
 const TOUR = [
-  {hash:'#roadmap', sel:'#map', t:'The whole journey', p:'Six stages lead to the treasure: a profitable, scalable business. The line grows as you fill each stage’s bar.'},
-  {hash:'#roadmap', sel:'.mapc.now', t:'Where you are now', p:'Your current stage glows orange. Tap it to open it.'},
+  {hash:'#roadmap', sel:'.rm-head', t:'Your business', p:'Your business and the stage you’re in. The pencil opens all your answers.'},
+  {hash:'#roadmap', sel:'#rm-now', t:'Your next step', p:'Do it in the real world, write down what happened, then mark it done. The next step opens by itself.'},
+  {hash:'#roadmap', sel:'.rm-u.u-now .rm-bn', t:'Your stage', p:'Each stage has its steps, a reading stop and a gate. Orange is done. Tap any open step to see it.'},
   {hash:'#roadmap', sel:'.seg2', t:'Your skills', p:'Switch to Your skills to see which founder skills your work is growing. Pick up to three directions: you don’t need the whole tree.'},
-  {hash:'#stage-1', sel:'#ready', t:'Fill your bar', p:'Steps, tools and evidence fill it. When it is full, the next stage opens.'},
-  {hash:'#stage-1', sel:'.journey', t:'Take your steps', p:'Start opens your next step. Do it in the real world, write down what happened, then mark it done inside the step.'},
-  {hash:'#stage-1', sel:'#assumptions', t:'Rank your assumptions', p:'Write what must be true for the idea to work and score each one. The riskiest rises to the top.'},
-  {hash:'#stage-1', sel:'#evidence', t:'Show your evidence', p:'Write the proof for each point, then mark it proven. When every point is proven, you pass the gate.'},
+  {hash:'#tracks', sel:'#trk-top', t:'Alongside the journey', p:'Four things to look after while you work through the stages: you, money, the market, and team and legal.'},
   {hash:'#tests', sel:'#tests-top', t:'Plan each test', p:'Write the assumption, the test and the target before you run it. Add the result and your decision after.'},
   {hash:'#library', sel:'#lib-top', t:'Find a tool', p:'Every tool has a card: what it is, when to use it and what it is not for.'},
   {hash:null, sel:'#idea-btn', t:'Keep several ideas', p:'Switch between your ideas or add a new one here. Each keeps its own progress.'},
@@ -4650,6 +4968,7 @@ let armed = null;
 const newTest = text => { const id = uid(); state.experiments.items.unshift({id, assumption:text || '', test:'', target:'', due:'', result:'', why:'', decision:''}); opened.add('ex-' + id); save(); return id; };
 document.addEventListener('click', ev => {
   if (!$('#idea-menu').hidden && !ev.target.closest('.brand')) toggleMenu(false);
+  if (store.logoMenu && !ev.target.closest('.logo-w')) { store.logoMenu = false; const y = window.scrollY; render(); window.scrollTo(0, y); }
   const b = ev.target.closest('[data-act]'); if (!b) { if (ev.target.id === 'sheet') closeSheet(); return; }
   const act = b.dataset.act;
   if (act === 'open-tool') { location.hash = '#tool-' + b.dataset.tool; }
@@ -4669,6 +4988,12 @@ document.addEventListener('click', ev => {
   else if (act === 'pnb-ai') pnbAI(b);
   else if (act.indexOf('tk-') === 0) tkAction(act, b);
   else if (act === 'map-soon') soonOpen(+b.dataset.n);
+  else if (act === 'rm-open') { const k = b.dataset.k, li = b.closest('.rm-n');
+    if (li && li.classList.contains('l')) { rmSay(li, 'Opens when Stage ' + currentStage().n + ' is done'); return; }
+    if (li && li.classList.contains('s')) { soonOpen(+b.dataset.s); return; }
+    const was = store.rmOpenK; store.rmOpen = was === k ? '' : k; const y = window.scrollY; render(); window.scrollTo(0, y); if (store.rmOpen) requestAnimationFrame(rmShow); else { const nb = [...document.querySelectorAll('#rm .rm-b[data-k]')].find(x => x.dataset.k === k); if (nb) nb.focus({preventScroll:true}); } }
+  else if (act === 'rm-info') { store.rmInfo = store.rmInfo === b.dataset.s ? '' : b.dataset.s; const y = window.scrollY; render(); window.scrollTo(0, y); }
+  else if (act === 'rm-here') { store.rmOpen = null; const y = window.scrollY; render(); window.scrollTo(0, y); requestAnimationFrame(() => rmGo('', true)); }
   else if (act === 'prof-open') profOpen();
   else if (act === 'go-admin') { toggleMenu(false); location.hash = '#admin'; }
   else if (act === 'adm-key') { const i = $('#adm-key'), k = i ? i.value.trim() : ''; if (k.length < 16) { store.admErr = 'Your key is at least 16 characters.'; return render(); } try { localStorage.setItem(ADM_KEY, k); } catch(e){} store.adm = null; store.admErr = ''; render(); }
@@ -4682,8 +5007,11 @@ document.addEventListener('click', ev => {
   else if (act === 'sc-skip') scEnd();
   else if (act.indexOf('sk-') === 0 && skAction(act, b)) {}
   else if (act === 'pr-open') prOpen(b.dataset.id);
-  else if (act === 'logo-del') { delete state.venture.logo; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
-  else if (act === 'act-done') { const k = b.dataset.id, on = !state.progress.actions[k]; state.progress.actions[k] = on; if (on) { opened.delete(k); closed.add(k); const ol = b.closest('ol.journey'), nx = ol ? [...ol.querySelectorAll('[data-fold]')].map(d => d.dataset.fold).find(x => !state.progress.actions[x]) : null; if (nx) { opened.add(nx); closed.delete(nx); } } else { closed.delete(k); opened.add(k); } save(); const y = window.scrollY; render(); window.scrollTo(0, y); unlockCheck(); }
+  else if (act === 'logo-del') { delete state.venture.logo; delete state.venture.logoSq; store.logoMenu = false; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
+  else if (act === 'logo-menu') { store.logoMenu = !store.logoMenu; const y = window.scrollY; render(); window.scrollTo(0, y); }
+  else if (act === 'v-sent') { store.vSent = !store.vSent; const y = window.scrollY; render(); window.scrollTo(0, y); if (store.vSent) { const i = $('#v-customer'); if (i) i.focus({preventScroll:true}); } }
+  else if (act === 'ob-later-all') { dictStop(); if (ob) obClose(); const L = laterLeft(); if (!L.length) return; obOpen('q'); ob.only = L[0]; ob.chain = L.slice(1); ob.chainN = L.length; ob.i = 0; obRender(); }
+  else if (act === 'act-done') { const k = b.dataset.id, on = !state.progress.actions[k], onRm = !!b.closest('#rm'); state.progress.actions[k] = on; if (onRm) { if (store.rmOpen === k || on) store.rmOpen = null; store.rmGrow = on; } if (on) { opened.delete(k); closed.add(k); const ol = b.closest('ol.journey'), nx = ol ? [...ol.querySelectorAll('[data-fold]')].map(d => d.dataset.fold).find(x => !state.progress.actions[x]) : null; if (nx) { opened.add(nx); closed.delete(nx); } } else { closed.delete(k); opened.add(k); } save(); const y = window.scrollY; render(); window.scrollTo(0, y); if (onRm && on) setTimeout(rmShow, 760); unlockCheck(); }
   else if (act === 'ev-ok') { const k = b.dataset.id, lv = levelOf(); state.progress.evidence[k] = !state.progress.evidence[k]; save(); const y = window.scrollY; render(); window.scrollTo(0, y); unlockCheck(); }
   else if (act === 'unl-ok') { const v = state.venture; v.unlockSeen = Object.assign({}, v.unlockSeen, {[b.dataset.k]:1}); save(); const n = $('#unl'); if (n) n.remove(); setTimeout(fabFit, 60); if (b.dataset.go) location.hash = b.dataset.go; }
   else if (act === 'set-funding') { state.venture.funding = b.dataset.v; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -5019,13 +5347,14 @@ function acExport(){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'startup-playbook-data.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 /* Phase 27: log out / switch code. This code's work is set aside on this device (not deleted); entering the same code again brings it back. */
-const WS_EXTRA = ['startup-playbook-v0', 'sp-eg-seen', 'sp-admin-key', 'startup-playbook-other-sent', 'sp-exp-warn', 'sp-session-due'];
+const WS_EXTRA = ['startup-playbook-v0', 'sp-eg-seen', 'sp-admin-key', 'startup-playbook-other-sent', 'sp-exp-warn', 'sp-session-due', 'sp-rm-day', 'sp-ws-at'];
 const wsKeys = () => AC_KEYS.filter(k => k !== 'sp-access-code').concat(WS_EXTRA);
 const codeMask = c => { const n = String(c || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); return n.length < 4 ? '' : (n.slice(0, 2) + '-••••-' + n.slice(-4)); };
 async function logOut(){
   const code = acGet('sp-access-code');
   try { flushAll(); } catch(e){}
   if (code && window.spGate && window.spGate.hash) { const keys = {}; wsKeys().forEach(k => { keys[k] = acGet(k); }); try { localStorage.setItem('sp-ws-' + window.spGate.hash(code).slice(0, 16), JSON.stringify({at:Date.now(), keys})); } catch(e){ acToast('Not enough space on this device to keep your work. Download it first.'); return; } }
+  if (store.cloud === 'on') { store.csEdit = store.csEdit || Date.now(); await Promise.race([csPush(), new Promise(r => setTimeout(r, 4000))]); }
   window.__spOut = true;
   if (typeof AC !== 'undefined' && AC.user) return acSignOut();
   wsKeys().forEach(k => acWrite(k, null)); acWrite('sp-access-code', null);
