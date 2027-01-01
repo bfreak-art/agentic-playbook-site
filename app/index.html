@@ -1208,6 +1208,10 @@ body.ob-open #fb-fab,body.vid-on #fb-fab,body.fb-on #fb-fab{display:none}
 .fb-st.ok{display:flex!important;align-items:center;gap:8px;color:#5EE0A0;font-weight:600;padding:10px 12px;border-radius:12px;background:rgba(46,204,113,.12);border:1px solid rgba(94,224,160,.4)}
 .fb-st.ok .ic{fill:#5EE0A0;flex:none}
 .brand .fb-ic{flex:none;margin-left:-6px}
+.brand .hb{min-width:0;min-height:0;border:0;border-radius:0;background:none;padding:0;flex:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand .home{min-width:0;flex:0 1 auto}.brand .home .hl{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.brand{gap:8px}.brand .ib{width:38px;height:38px}.brand .hb{gap:6px}.brand .home{font-size:1.06rem;gap:7px;min-height:38px}.brand .mark{width:19px;height:19px}.brand .ib .ic{width:20px;height:20px}#notice{font-size:.78rem;padding:4px 10px}}
+@media (max-width:360px){.brand .ib{width:34px;height:34px}.brand .hb{gap:4px}.brand .home{font-size:.96rem}}
 .ib.fb-ic .ic{fill:#FFB24D}
 .ob-top .fb-ic.open{background:rgba(255,139,69,.16)}
 .fbp{position:fixed;left:12px;z-index:45;width:min(440px,calc(100vw - 24px));overflow:auto;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -1317,7 +1321,7 @@ a.sk-row,a.lrow2.sk-row{text-decoration:none;color:inherit}a.sk-row .ft>span:fir
   <div class="wrap">
     <div class="brand">
       <button class="ib fb-ic" id="fb-btn" data-fb="open" aria-label="Feedback: tell Jakub what works and what doesn’t" aria-expanded="false" aria-controls="fb" data-ic="chat-circle-text"></button>
-      <a class="home" href="#roadmap"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="13" width="5.5" height="9.5" rx="2"/><rect x="9.25" y="8" width="5.5" height="14.5" rx="2"/><rect class="e" x="17" y="1.5" width="5.5" height="21" rx="2"/></svg>Startup Playbook</a>
+      <a class="home" href="#roadmap"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="13" width="5.5" height="9.5" rx="2"/><rect x="9.25" y="8" width="5.5" height="14.5" rx="2"/><rect class="e" x="17" y="1.5" width="5.5" height="21" rx="2"/></svg><span class="hl">Startup Playbook</span></a>
       <span class="hb">
         <button class="ib" id="prof-btn" data-act="prof-open" aria-label="Your profile" data-ic="user-circle"></button>
         <button class="ib" id="help-btn" data-act="start-tour" aria-label="Take the guided tour" data-ic="question"></button>
