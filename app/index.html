@@ -101,7 +101,12 @@ html:not(.sp-open) body{overflow:hidden}
   if (!html.classList.contains('sp-open')) setTimeout(function(){ try { i.focus(); } catch(e) {} }, 50);
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
-    if (valid(i.value)) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} window.spGate.end = endOf(i.value); window.spGate.expired = ''; html.classList.add('sp-open'); er.textContent=''; }
+    if (valid(i.value)) {
+      // Phase 27: each code keeps its own work on this device. If this code was used here before, put its work back and reload.
+      var ws = null; try { ws = JSON.parse(localStorage.getItem('sp-ws-' + spSha(norm(i.value)).slice(0, 16)) || 'null'); } catch(e) {}
+      try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {}
+      if (ws && ws.keys) { try { Object.keys(ws.keys).forEach(function(k){ if (ws.keys[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, ws.keys[k]); }); localStorage.removeItem('sp-ws-' + spSha(norm(i.value)).slice(0, 16)); } catch(e) {} location.replace(location.pathname); return; }
+      window.spGate.end = endOf(i.value); window.spGate.expired = ''; html.classList.add('sp-open'); er.textContent=''; }
     else if (endOf(i.value) !== null) { try { localStorage.setItem(KEY, norm(i.value)); } catch(e) {} window.spGate.expired = endOf(i.value); er.textContent = ''; if (window.spGateExpired) window.spGateExpired(); }
     else { er.textContent = 'That code doesn\u2019t work. Check it, or ask Jakub for a new one.'; }
   });
@@ -1499,7 +1504,7 @@ function loadLocal(){
     return true;
   } catch(e){ ideas = {}; useIdea(null); return false; }
 }
-function saveLocal(){ try { localStorage.setItem('startup-playbook-v1', JSON.stringify({active:activeId, ideas})); return true; } catch(e){ return false; } }
+function saveLocal(){ if (window.__spOut) return true; try { localStorage.setItem('startup-playbook-v1', JSON.stringify({active:activeId, ideas})); return true; } catch(e){ return false; } }
 async function initStore(){
   try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(s => { store.sample = s || null; const u = document.getElementById('ob-upl'); if (u && s) u.hidden = false; }).catch(() => {}); else serverSample(); } catch(e){}
   let db = null, user = null, id = null;
@@ -4536,6 +4541,8 @@ function profHTML(){
     : (planDoc ? '<p class="cap prof-n">' + ic('check', 'sm') + esc(planDoc.name) + '</p>' : '') + (planN ? '<p class="cap prof-n">' + ic('pencil-simple', 'sm') + 'Template: ' + planN + ' of ' + PLAN_F.length + ' parts filled</p>' : '') + '<div class="row"><button class="btn sm" data-pf="plan-up">' + ic('file-arrow-up', 'sm') + (planDoc ? 'Replace yours' : 'Upload yours') + '</button><button class="btn sm' + (planDoc ? '' : ' primary') + '" data-pf="plan">' + ic('pencil-simple', 'sm') + (planN ? 'Edit the template' : 'Fill a template') + '</button></div>') + '</div>';
   if (isTester()) h += '<div class="prof-s"><p class="cap">' + ic('hand-heart', 'sm') + 'Help improve the playbook</p><label class="sh-opt sm"><input type="checkbox" id="prof-share"' + (shareOn() ? ' checked' : '') + '><span>Share my answers with Jakub, without my name or contact details</span></label></div>';
   if (L.length) h += '<div class="prof-s"><p class="cap">' + ic('plus', 'sm') + 'Quick answers to add</p><div class="row">' + L.map(k => '<button class="chip" data-act="ob-laterq" data-k="' + k + '">' + ic(LATER_L[k][1], 'sm') + esc(LATER_L[k][0]) + '</button>').join('') + '</div></div>';
+  const cm = codeMask(acGet('sp-access-code'));
+  h += '<div class="prof-s prof-out"><p class="cap">' + ic('lock-simple', 'sm') + (cm ? 'Access code ' + esc(cm) : 'Access') + '</p><div class="row"><button class="btn sm" data-pf="out">' + ic('sign-out', 'sm') + 'Log out</button></div><p class="cap prof-n">To switch code, log out and enter the other one. Your work stays with this code on this device.</p></div>';
   h += '<div class="row prof-f"><a class="tl" href="#venture" data-pf="close">' + ic('note-pencil', 'sm') + 'All your answers</a></div><input type="file" id="prof-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>';
   return h;
 }
@@ -4553,6 +4560,7 @@ document.addEventListener('click', ev => { const w = $('#prof'); if (!w) return;
   const a = ev.target.closest && ev.target.closest('#prof [data-act]'); if (a) { profClose(); return; }
   const b = ev.target.closest && ev.target.closest('#prof [data-pf]'); if (!b) return; const k = b.dataset.pf, v = state.venture;
   if (k === 'close') return profClose();
+  if (k === 'out') { b.disabled = true; return logOut(); }
   if (k === 'back') { render(); return profOpen(); }
   if (k === 'plan') return profOpen('plan');
   if (k === 'add' || k === 'rep' || k === 'plan-up') { const f = $('#prof-file'); if (f) { f.dataset.mode = k; f.dataset.id = b.dataset.id || ''; f.click(); } return; }
@@ -5005,6 +5013,19 @@ function acExport(){
   Object.keys(keys).forEach(k => { const o = acPJ(keys[k]); data[k] = o == null ? keys[k] : o; });
   const blob = new Blob([JSON.stringify({app:'The Startup Playbook', exported:new Date().toISOString(), account:AC.user ? AC.user.email : null, data}, null, 2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'startup-playbook-data.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+/* Phase 27: log out / switch code. This code's work is set aside on this device (not deleted); entering the same code again brings it back. */
+const WS_EXTRA = ['startup-playbook-v0', 'sp-eg-seen', 'sp-admin-key', 'startup-playbook-other-sent', 'sp-exp-warn', 'sp-session-due'];
+const wsKeys = () => AC_KEYS.filter(k => k !== 'sp-access-code').concat(WS_EXTRA);
+const codeMask = c => { const n = String(c || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); return n.length < 4 ? '' : (n.slice(0, 2) + '-••••-' + n.slice(-4)); };
+async function logOut(){
+  const code = acGet('sp-access-code');
+  try { flushAll(); } catch(e){}
+  if (code && window.spGate && window.spGate.hash) { const keys = {}; wsKeys().forEach(k => { keys[k] = acGet(k); }); try { localStorage.setItem('sp-ws-' + window.spGate.hash(code).slice(0, 16), JSON.stringify({at:Date.now(), keys})); } catch(e){ acToast('Not enough space on this device to keep your work. Download it first.'); return; } }
+  window.__spOut = true;
+  if (typeof AC !== 'undefined' && AC.user) return acSignOut();
+  wsKeys().forEach(k => acWrite(k, null)); acWrite('sp-access-code', null);
+  location.replace(location.pathname);
 }
 function acClearLocal(){ AC_KEYS.forEach(k => acWrite(k, null)); acMetaSet(null); acSubDel(); try { Object.keys(localStorage).filter(k => /^sp-auth/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){} }
 async function acSignOut(){
