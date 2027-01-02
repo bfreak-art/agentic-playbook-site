@@ -1,4 +1,4 @@
-// The Startup Playbook: the £20 a month subscription, through Stripe Checkout.
+// The Startup Playbook: the £49 a month subscription, through Stripe Checkout.
 // GET  /api/billing                      -> {accounts, configured}
 // POST /api/billing {do:'checkout'}       -> {url} to Stripe Checkout, or {active:true} if already paying
 // POST /api/billing {do:'status', ...}    -> {active, status, sub, cancelAt, ending}
